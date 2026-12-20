@@ -1,0 +1,5 @@
+{
+  "_aciklama": "Sınıflar sayfalarındaki PDF'ler (konu anlatımı, etkinlik, yaprak test, defter notu...). dosya: src/pdf/ altındaki dosya adı; link: satış sayfası varsa. İkisi de boşsa 'çok yakında' görünür.",
+  "kategoriler": ["Konu Anlatımı", "Etkinlik", "Yaprak Test", "Defter Notu"],
+  "pdfler": []
+}

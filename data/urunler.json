@@ -1,0 +1,9 @@
+{
+  "_aciklama": "PDF Kitaplar sayfasındaki ürünler. renk: turuncu | kirmizi | lacivert | sari. fiyat boşsa 'Çok yakında' yazar. link: satın alma sayfası (ör. Shopier, Gumroad). Boşsa düğme pasif olur.",
+  "urunler": [
+    { "ad": "Sayılarla Maceralar", "tur": "Yaprak Test", "sinif": 1, "ders": "Matematik", "aciklama": "Sayıları tanıyalım, sayalım, karşılaştıralım.", "renk": "turuncu", "fiyat": "", "link": "" },
+    { "ad": "Harflerin Dünyası", "tur": "Etkinlik Kitabı", "sinif": 2, "ders": "Türkçe", "aciklama": "Okuma, yazma ve anlama etkinlikleri.", "renk": "kirmizi", "fiyat": "", "link": "" },
+    { "ad": "Keşif Defteri", "tur": "Defter Notu", "sinif": 3, "ders": "Fen Bilimleri", "aciklama": "Konuların özeti, renkli ve akılda kalıcı.", "renk": "lacivert", "fiyat": "", "link": "" },
+    { "ad": "Hayatın İçinden", "tur": "Yaprak Test", "sinif": 4, "ders": "Sosyal Bilgiler", "aciklama": "Kazanım odaklı testler, QR ile cevap anahtarı.", "renk": "sari", "fiyat": "", "link": "" }
+  ]
+}
