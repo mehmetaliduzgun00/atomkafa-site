@@ -341,6 +341,21 @@ def magaza_sayfasi():
         yaz(f"urunlerimiz/{n}/index.html", sayfa(f"urunlerimiz/{n}/index.html", f"{n}. Sınıf Kitapları", govde, aktif="urun"))
 
 
+def pdf_satiri(d):
+    """Sınıf sayfasındaki tek PDF satırı. Ücretsizse tıklayınca açılır/iner, değilse satış linkine gider."""
+    ucretsiz = d.get("ucretsiz", True) and d.get("dosya")
+    if ucretsiz:
+        href = "../../pdf/" + d["dosya"]
+        rozet, eylem, ek = "Ücretsiz", "İndir ↓", ' download'
+    else:
+        href = d.get("link") or "#"
+        rozet, eylem, ek = "Kitapta", "İncele →", ' rel="noopener"'
+    return (f'<a class="pdf-satir" href="{e(href)}"{ek}>'
+            f'<span class="cs-ad">{e(d["ad"])}<small>{e(d.get("ders", ""))}</small></span>'
+            f'<span class="pdf-rozet{" pdf-ucretsiz" if ucretsiz else ""}">{rozet}</span>'
+            f'<span class="pdf-eylem">{eylem}</span></a>')
+
+
 def sinif_sayfalari():
     for n in range(1, 5):
         pdfler = [d for d in pdf_veri["pdfler"] if int(d["sinif"]) == n]
@@ -348,10 +363,7 @@ def sinif_sayfalari():
         for kat in pdf_veri["kategoriler"]:
             ogeler = [d for d in pdfler if d.get("kategori") == kat]
             if ogeler:
-                satirlar = "".join(
-                    f'''<a class="cevap-satir" href="{e(d.get('link') or ('../../pdf/' + d['dosya']))}">
-<span class="cs-kod">PDF</span><span class="cs-ad">{e(d['ad'])}<small>{e(d.get('ders', ''))}</small></span><span class="ss-ok">→</span></a>'''
-                    for d in ogeler)
+                satirlar = "".join(pdf_satiri(d) for d in ogeler)
                 icerik = f'<div class="cevap-liste">{satirlar}</div>'
             else:
                 icerik = '<p class="pdf-yakinda">Çok yakında</p>'
@@ -369,7 +381,7 @@ def sinif_sayfalari():
                       '<p class="bos">Bu sınıfın cevap anahtarları kitaplar çıktıkça burada olacak.</p>')
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">Sınıflar</p><h1 class="p-baslik">{n}. Sınıf</h1>
-<p class="p-giris">{n}. sınıf konu anlatımı, etkinlik, yaprak test ve defter notu PDF'leri.</p></div></section>
+<p class="p-giris">{n}. sınıf konu anlatımı, etkinlik, yaprak test ve defter notu PDF'leri. Çoğu ücretsiz: tıkla, indir, yazdır.</p></div></section>
 <section class="p-bolum" style="padding-top:2rem"><div class="kapsayici">
 <h2 class="p-h2" style="margin-bottom:2rem">PDF'ler</h2>{urun_html}</div></section>
 <section class="p-bolum p-beyaz"><div class="kapsayici">

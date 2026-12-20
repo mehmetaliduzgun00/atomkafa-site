@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Sınıflar sayfalarındaki PDF'ler (konu anlatımı, etkinlik, yaprak test, defter notu...). dosya: src/pdf/ altındaki dosya adı; link: satış sayfası varsa. İkisi de boşsa 'çok yakında' görünür.",
+  "_aciklama": "Sınıflar sayfalarındaki PDF'ler. Örnek: {\"ad\": \"Toplama Etkinliği\", \"sinif\": 1, \"kategori\": \"Etkinlik\", \"ders\": \"Matematik\", \"dosya\": \"1-toplama.pdf\", \"ucretsiz\": true}. dosya: src/pdf/ altında. ucretsiz varsayılan true (tıklayınca iner). ucretsiz false ise link (kitap/satış sayfası) kullanılır. Kategoride hiç PDF yoksa 'Çok yakında' yazar.",
   "kategoriler": ["Konu Anlatımı", "Etkinlik", "Yaprak Test", "Defter Notu"],
   "pdfler": []
 }

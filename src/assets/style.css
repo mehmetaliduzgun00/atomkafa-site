@@ -622,3 +622,10 @@ img { max-width: 100%; display: block; }
 .pdf-kategori .cevap-liste { border-top: 0; }
 .pdf-yakinda { color: var(--gri); margin: .4rem 0 0; }
 @media (max-width: 760px) { .pdf-izgara { grid-template-columns: 1fr; } }
+.pdf-satir { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; padding: .9rem 0;
+  border-bottom: 1px solid #ecd3ad; text-decoration: none; color: var(--lacivert); transition: padding .2s ease; }
+.pdf-satir:hover { padding-left: .5rem; }
+.pdf-satir:hover .pdf-eylem { color: var(--turuncu); }
+.pdf-rozet { font-family: "Fredoka", sans-serif; font-size: .82rem; padding: .15rem .7rem; border-radius: 999px; background: #F9C3BF; }
+.pdf-rozet.pdf-ucretsiz { background: #CFE8D5; color: #1f6b3a; }
+.pdf-eylem { font-family: "Fredoka", sans-serif; font-weight: 600; white-space: nowrap; }
