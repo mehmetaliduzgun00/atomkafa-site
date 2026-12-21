@@ -1012,6 +1012,8 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .ara-kutu svg { color: var(--turuncu); }
 .ara-simge { border: 2px solid var(--turuncu) !important; }
 .arama-katman { background: rgba(20, 33, 61, .45); }
-.arama-kutu { background: #fff; border: 2px solid var(--turuncu); box-shadow: 0 24px 60px rgba(224, 122, 18, .25); }
+.arama-kutu { background: var(--turuncu); border: 0; box-shadow: 0 24px 60px rgba(224, 122, 18, .25); }
 .arama-sonuc a:hover { background: #FFF1E2; }
 .arama-ust input:focus { outline: none; border-color: #E07A12; box-shadow: 0 0 0 4px #FFE3C4; }
+.arama-ust input, .arama-ust input:focus, .arama-ust input:focus-visible { border: 2px solid #14213D !important; outline: none !important; box-shadow: none !important; }
+.arama-sonuc:not(:empty) { background: #fff; border-radius: 18px; padding: .4rem; }
