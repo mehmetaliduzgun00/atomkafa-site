@@ -1017,3 +1017,5 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .arama-ust input:focus { outline: none; border-color: #E07A12; box-shadow: 0 0 0 4px #FFE3C4; }
 .arama-ust input, .arama-ust input:focus, .arama-ust input:focus-visible { border: 2px solid #14213D !important; outline: none !important; box-shadow: none !important; }
 .arama-sonuc:not(:empty) { background: #fff; border-radius: 18px; padding: .4rem; }
+.arama-katman { background: transparent !important; }
+.arama-kutu { background: #FFD9AE !important; box-shadow: 0 18px 50px rgba(20, 33, 61, .22) !important; }
