@@ -216,14 +216,18 @@ def kitap_kapagi(u, k=""):
 
 
 def urun_karti(u, k=""):
+    bilgi = f"""<article class="urun">{kitap_kapagi(u, k)}
+<div class="urun-bilgi"><div class="ust-bilgi"><span class="rozet rozet-turuncu">{int(u['sinif'])}. Sınıf</span><span class="rozet">{e(u['ders'])}</span></div>
+<h3>{e(u['ad'])}</h3><p>{e(u['aciklama'])}</p>"""
+    if not site.get("satis_acik"):
+        # Satış kapalı: yalnızca tanıtım (fiyat, satın al, "çok yakında" yok).
+        return bilgi + "</div></article>"
     fiyat = e(u["fiyat"]) if u.get("fiyat") else ""
     if u.get("link"):
         dugme = f'<a class="btn btn-ana" href="{e(u["link"])}" rel="noopener">Satın al</a>'
     else:
         dugme = '<span class="rozet rozet-yakinda">Çok yakında</span>'
-    return f"""<article class="urun">{kitap_kapagi(u, k)}
-<div class="urun-bilgi"><div class="ust-bilgi"><span class="rozet rozet-turuncu">{int(u['sinif'])}. Sınıf</span><span class="rozet">{e(u['ders'])}</span></div>
-<h3>{e(u['ad'])}</h3><p>{e(u['aciklama'])}</p>
+    return bilgi + f"""
 <div class="urun-alt"><span class="fiyat">{fiyat}</span>{dugme}</div></div></article>"""
 
 
