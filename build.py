@@ -137,6 +137,8 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://atomkafa.goatcounter.com; connect-src 'self' https://atomkafa.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(tam_baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
