@@ -1006,3 +1006,12 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .yasal-metin h2:first-child { margin-top: 0; }
 .yasal-metin p { margin: 0 0 .7rem; line-height: 1.7; }
 @media (max-width: 640px) { .yasal-metin { padding: 22px 20px; } .yasal { flex-wrap: wrap; gap: 10px 16px; } }
+
+/* Arama: turuncu çerçeve, açık turuncu arka plan */
+.ara-kutu { border: 2px solid var(--turuncu); color: #8a6a4a; }
+.ara-kutu svg { color: var(--turuncu); }
+.ara-simge { border: 2px solid var(--turuncu) !important; }
+.arama-katman { background: rgba(255, 227, 196, .88); backdrop-filter: blur(2px); }
+.arama-kutu { background: #fff; border: 2px solid var(--turuncu); box-shadow: 0 24px 60px rgba(224, 122, 18, .25); }
+.arama-sonuc a:hover { background: #FFF1E2; }
+.arama-ust input:focus { outline: none; border-color: #E07A12; box-shadow: 0 0 0 4px #FFE3C4; }
