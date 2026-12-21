@@ -480,30 +480,49 @@ def liste_sayfasi():
 def test_sayfalari():
     for kitap in veri["kitaplar"]:
         satirlar = []
-        for t in kitap["testler"]:
+        testler = kitap["testler"]
+        for i, t in enumerate(testler):
             kod = test_kodu(kitap, t)
-            bilgi = f"{kitap['sinif']}. Sınıf · {kitap['ders']} · Test {int(t['no'])}"
-            ekmek = (f'<nav class="ekmek"><a href="../../cevap-anahtarlari/index.html">Cevap Anahtarları</a> › '
-                     f'<a href="../../k/{kitap["kod"]}/index.html">{e(kitap["ad"])}</a></nav>')
+            no = int(t["no"])
+            bilgi = f"{kitap['sinif']}. Sınıf · {kitap['ders']} · Test {no}"
             vid = youtube_id(t.get("video", ""))
+            kitap_link = f'../../k/{kitap["kod"]}/index.html'
 
-            # Cevap anahtarı
+            onceki = testler[i - 1] if i > 0 else None
+            sonraki = testler[i + 1] if i + 1 < len(testler) else None
+            gezinme = '<nav class="ca-gezinme" aria-label="Testler arasında gezin">'
+            gezinme += (f'<a class="ca-onceki" href="../../c/{test_kodu(kitap, onceki)}/index.html"><small>← Önceki</small>'
+                        f'<b>Test {int(onceki["no"])} · {e(onceki["baslik"])}</b></a>' if onceki else '<span></span>')
+            gezinme += (f'<a class="ca-sonraki" href="../../c/{test_kodu(kitap, sonraki)}/index.html"><small>Sonraki →</small>'
+                        f'<b>Test {int(sonraki["no"])} · {e(sonraki["baslik"])}</b></a>' if sonraki else '<span></span>')
+            gezinme += '</nav>'
+
             if t.get("pdf"):
                 pdf = f"../../pdf/{e(t['pdf'])}"
+                sayfalar = pdf_gorselleri(t["pdf"])
                 gorseller = "".join(
-                    f'<img class="pdf-sayfa" src="../../{g}" alt="Cevap anahtarı, sayfa {i}" loading="lazy">'
-                    for i, g in enumerate(pdf_gorselleri(t["pdf"]), 1))
-                icerik = (gorseller +
-                          f'<div class="dugmeler alt-dugmeler"><a class="btn btn-ana" href="{pdf}" download>PDF\'i indir</a>'
-                          f'<a class="btn btn-ikincil" href="{pdf}" target="_blank" rel="noopener">PDF olarak aç</a>'
-                          + (f'<a class="btn btn-kirmizi" href="../../v/{kod}/index.html">▶ Çözüm Videosu</a>' if vid else "")
-                          + "</div>")
+                    f'<figure class="ca-kagit"><img src="../../{g}" alt="Cevap anahtarı, sayfa {j}" loading="{"eager" if j == 1 else "lazy"}">'
+                    + (f'<figcaption>Sayfa {j} / {len(sayfalar)}</figcaption>' if len(sayfalar) > 1 else '') + '</figure>'
+                    for j, g in enumerate(sayfalar, 1))
+                eylemler = (f'<a class="btn btn-lacivert" href="{pdf}" download>PDF\'i indir</a>'
+                            f'<a class="btn btn-ikincil" href="{pdf}" target="_blank" rel="noopener">Yazdır / aç</a>'
+                            + (f'<a class="btn btn-kirmizi" href="../../v/{kod}/index.html">▶ Çözüm videosu</a>' if vid
+                               else '<a class="btn btn-ikincil" href="../../youtube/index.html">▶ YouTube kanalımız</a>'))
+                icerik = f'<div class="ca-sayfalar">{gorseller}</div>'
             else:
-                icerik = ('<div class="yakinda"><div class="buyuk">⏳</div><h3>Cevap anahtarı çok yakında burada!</h3>'
-                          '<p>Bu testin cevap anahtarını hazırlıyoruz. Lütfen daha sonra tekrar bak.</p></div>')
-            govde = f"""<section class="sayfa-baslik"><div class="kapsayici">{ekmek}
-<span class="etiket">Cevap Anahtarı</span><h1>{e(t['baslik'])}</h1><p>{e(bilgi)}</p></div></section>
-<div class="kapsayici"><div class="kart icerik-kart">{icerik}</div></div>"""
+                eylemler = '<a class="btn btn-ikincil" href="../../youtube/index.html">▶ YouTube kanalımız</a>'
+                icerik = ('<div class="ca-bos"><h2 class="p-h2">Cevap anahtarı çok yakında.</h2>'
+                          '<p class="p-metin">Bu testin cevap anahtarını hazırlıyoruz. Lütfen daha sonra tekrar bak.</p></div>')
+            govde = f"""<section class="ca-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<p class="p-ust">Cevap anahtarı · Test {no}</p>
+<h1 class="ca-baslik">{e(t['baslik'])}</h1>
+<p class="ca-bilgi">{e(bilgi)}</p>
+<div class="ca-ipucu"><span>💡</span><p>Cevaplar <b class="yesil">yeşil</b> ile işaretlendi. Kendi kâğıdınla karşılaştır, yanlışlarını tekrar çöz.</p></div>
+<div class="dugmeler ca-eylemler">{eylemler}</div>
+</div></section>
+<section class="ca-govde"><div class="kapsayici">{icerik}{gezinme}
+<p class="ca-kitap"><a class="p-link" href="{kitap_link}">{e(kitap['ad'])}: tüm testler →</a></p></div></section>"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{t['baslik']} – Cevap Anahtarı",
                                              govde, aktif="sinif", aciklama=f"{bilgi} cevap anahtarı"))
 
@@ -513,25 +532,25 @@ def test_sayfalari():
                           'title="Çözüm videosu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
                           'gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
             else:
-                icerik = ('<div class="yakinda"><div class="buyuk">🎬</div><h3>Çözüm videosu çok yakında burada!</h3>'
-                          '<p>Bu testin çözüm videosunu hazırlıyoruz.</p></div>')
-            icerik += (f'<div class="dugmeler alt-dugmeler"><a class="btn btn-ana" href="../../c/{kod}/index.html">'
-                       'Cevap Anahtarı</a></div>')
-            govde = f"""<section class="sayfa-baslik"><div class="kapsayici">{ekmek}
-<span class="etiket">Çözüm Videosu</span><h1>{e(t['baslik'])}</h1><p>{e(bilgi)}</p></div></section>
-<div class="kapsayici"><div class="kart icerik-kart">{icerik}</div></div>"""
+                icerik = ('<div class="ca-bos"><h2 class="p-h2">Çözüm videosu çok yakında.</h2>'
+                          '<p class="p-metin">Bu testin çözüm videosunu hazırlıyoruz.</p></div>')
+            govde = f"""<section class="ca-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<p class="p-ust">Çözüm videosu · Test {no}</p><h1 class="ca-baslik">{e(t['baslik'])}</h1><p class="ca-bilgi">{e(bilgi)}</p>
+<div class="dugmeler ca-eylemler"><a class="btn btn-lacivert" href="../../c/{kod}/index.html">Cevap anahtarı</a></div>
+</div></section>
+<section class="ca-govde"><div class="kapsayici">{icerik}</div></section>"""
             yaz(f"v/{kod}/index.html", sayfa(f"v/{kod}/index.html", f"{t['baslik']} – Çözüm Videosu",
                                              govde, aktif="sinif", aciklama=f"{bilgi} çözüm videosu"))
 
-            satirlar.append(f"""<article class="kart test-kart"><div class="ust-bilgi"><span class="rozet">Test {int(t['no'])}</span></div>
-<h3>{e(t['baslik'])}</h3><div class="dugmeler">
-<a class="btn btn-ana" href="../../c/{kod}/index.html"{'' if t.get('pdf') else ' aria-disabled="true"'}>Cevap Anahtarı</a>
-<a class="btn btn-ikincil" href="../../v/{kod}/index.html"{'' if vid else ' aria-disabled="true"'}>Çözüm Videosu</a></div></article>""")
+            satirlar.append(f"""<a class="cevap-satir" href="../../c/{kod}/index.html">
+<span class="cs-kod">Test {no}</span><span class="cs-ad">{e(t['baslik'])}<small>{'Cevap anahtarı hazır' if t.get('pdf') else 'Çok yakında'}</small></span><span class="ss-ok">→</span></a>""")
 
-        govde = f"""<section class="sayfa-baslik"><div class="kapsayici">
-<nav class="ekmek"><a href="../../cevap-anahtarlari/index.html">Cevap Anahtarları</a></nav>
-<span class="etiket">{kitap['sinif']}. Sınıf · {e(kitap['ders'])}</span><h1>{e(kitap['ad'])}</h1></div></section>
-<section class="bolum" style="padding-top:1rem"><div class="kapsayici"><div class="test-listesi">{''.join(satirlar)}</div></div></section>"""
+        govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a></nav>
+<p class="p-ust">{kitap['sinif']}. Sınıf · {e(kitap['ders'])}</p><h1 class="p-baslik">{e(kitap['ad'])}</h1>
+<p class="p-giris">Testi seç, cevap anahtarını aç.</p></div></section>
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="cevap-liste">{''.join(satirlar)}</div></div></section>"""
         yaz(f"k/{kitap['kod']}/index.html",
             sayfa(f"k/{kitap['kod']}/index.html", kitap["ad"], govde, aktif="sinif"))
 

@@ -629,3 +629,39 @@ img { max-width: 100%; display: block; }
 .pdf-rozet { font-family: "Fredoka", sans-serif; font-size: .82rem; padding: .15rem .7rem; border-radius: 999px; background: #F9C3BF; }
 .pdf-rozet.pdf-ucretsiz { background: #CFE8D5; color: #1f6b3a; }
 .pdf-eylem { font-family: "Fredoka", sans-serif; font-weight: 600; white-space: nowrap; }
+
+/* ============ Cevap anahtarı sayfası ============ */
+.ca-ust { padding: 3.5rem 0 2rem; }
+.ca-baslik { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.05; margin: 0 0 .5rem; }
+.ca-bilgi { color: var(--gri); font-size: 1.15rem; margin: 0 0 1.6rem; }
+.ca-ipucu { display: flex; gap: .8rem; align-items: flex-start; background: #fff; border-radius: 18px; padding: 1rem 1.2rem;
+  max-width: 40rem; box-shadow: 0 4px 14px rgba(242, 140, 40, .12); margin-bottom: 1.6rem; }
+.ca-ipucu span { font-size: 1.4rem; line-height: 1.4; }
+.ca-ipucu p { margin: 0; }
+.yesil { color: #2fa35a; }
+.ca-eylemler .btn { font-size: 1rem; padding: .7rem 1.3rem; }
+.ca-govde { padding: 1rem 0 5rem; }
+.ca-sayfalar { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+.ca-kagit { margin: 0; width: min(860px, 100%); background: #fff; padding: clamp(.4rem, 1.5vw, 1rem); border-radius: 6px;
+  box-shadow: 0 1px 0 #ecd3ad, 0 30px 50px -30px rgba(20, 33, 61, .4); }
+.ca-kagit img { width: 100%; height: auto; }
+.ca-kagit figcaption { text-align: center; color: var(--gri); font-size: .9rem; padding-top: .6rem; }
+.ca-bos { background: #fff; border-radius: 28px; padding: 3rem 2rem; text-align: center; max-width: 860px; margin: 0 auto;
+  border: 2px dashed var(--turuncu); }
+.ca-bos .p-metin { margin: 1rem auto 0; }
+.ca-gezinme { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(860px, 100%); margin: 3rem auto 0; }
+.ca-gezinme a { display: flex; flex-direction: column; gap: .2rem; padding: 1.1rem 1.3rem; background: #fff; border-radius: 18px;
+  text-decoration: none; color: var(--lacivert); box-shadow: 0 4px 14px rgba(242, 140, 40, .12); transition: transform .2s ease; }
+.ca-gezinme a:hover { transform: translateY(-3px); }
+.ca-gezinme small { color: var(--turuncu); font-family: "Fredoka", sans-serif; font-weight: 600; }
+.ca-gezinme b { font-family: "Fredoka", sans-serif; }
+.ca-sonraki { text-align: right; }
+.ca-kitap { text-align: center; margin: 2.5rem 0 0; }
+@media (max-width: 560px) {
+  .ca-ust { padding-top: 2rem; }
+  .ca-eylemler { gap: .5rem; }
+  .ca-eylemler .btn { font-size: .88rem; padding: .5rem .9rem; }
+  .ca-ipucu { padding: .8rem 1rem; font-size: .95rem; margin-bottom: 1.2rem; }
+  .ca-gezinme { grid-template-columns: 1fr; }
+  .ca-sonraki { text-align: left; }
+}
