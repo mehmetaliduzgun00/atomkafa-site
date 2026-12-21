@@ -35,6 +35,9 @@ BASE_URL = f"https://{ALAN}"
 
 e = html.escape
 
+VARSAYILAN_ACIKLAMA = ("AtomKafa Eğitim Yayınları: ilkokul 1, 2, 3 ve 4. sınıflar için Maarif Modeli (TYMM) uyumlu "
+                       "etkinlik, yaprak test, defter notu ve konu anlatımı. Ücretsiz PDF indir, yazdır; QR ile cevap anahtarına ulaş.")
+
 ATOM_SVG = """<svg class="atom" viewBox="0 0 100 100" aria-hidden="true">
 <circle cx="50" cy="50" r="46" fill="#FDEFD6"/>
 <g fill="none" stroke="#14213D" stroke-width="5">
@@ -109,17 +112,42 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
     if not sosyal:
         sosyal = "<li>Yakında</li>"
     robots = '<meta name="robots" content="noindex">' if noindex else ""
-    tam_baslik = f"{baslik} | {site['site_adi']}" if baslik else site["site_adi"]
+    tam_baslik = (f"{baslik} | {site['site_adi']}" if baslik else
+                  "AtomKafa Eğitim Yayınları | İlkokul Etkinlik, Yaprak Test ve Defter Notları")
+    aciklama = aciklama or VARSAYILAN_ACIKLAMA
+    kanonik = BASE_URL + "/" + (yol[:-len("index.html")] if yol.endswith("index.html") else yol)
+    sema = ""
+    if yol == "index.html":
+        sema = ('<script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org", "@type": "EducationalOrganization",
+            "name": site["site_adi"], "alternateName": "AtomKafa", "url": BASE_URL + "/",
+            "logo": BASE_URL + "/assets/favicon-512.png", "description": VARSAYILAN_ACIKLAMA,
+            "founder": {"@type": "Person", "name": site["yazar"]},
+            "sameAs": [u for u in (site.get("instagram"), site.get("youtube")) if u],
+        }, ensure_ascii=False) + "</script>")
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(tam_baslik)}</title>
-<meta name="description" content="{e(aciklama or 'AtomKafa Eğitim Yayınları: 1-4. sınıflar için Maarif Modeli uyumlu etkinlik, yaprak test ve defter notları.')}">
+<meta name="description" content="{e(aciklama)}">
+<link rel="canonical" href="{e(kanonik)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(site['site_adi'])}">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="{e(tam_baslik)}">
+<meta property="og:description" content="{e(aciklama)}">
+<meta property="og:url" content="{e(kanonik)}">
+<meta property="og:image" content="{BASE_URL}/assets/paylasim.png">
+<meta name="twitter:card" content="summary">
+{sema}
 {robots}
 <meta name="theme-color" content="#FDEFD6">
-<link rel="icon" href="{k}assets/favicon.png" type="image/png">
+<link rel="icon" href="{k}favicon.ico" sizes="any">
+<link rel="icon" href="{k}assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="{k}assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="{k}assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{k}assets/apple-touch-icon.png">
 {FONT}
 <link rel="stylesheet" href="{k}assets/style.css">
@@ -386,7 +414,8 @@ def sinif_sayfalari():
 <h2 class="p-h2" style="margin-bottom:2rem">PDF'ler</h2>{urun_html}</div></section>
 <section class="p-bolum p-beyaz"><div class="kapsayici">
 <h2 class="p-h2" style="margin-bottom:2rem">Cevap anahtarları</h2>{cevap_html}</div></section>"""
-        yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf", govde, aktif="sinif"))
+        yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf Etkinlik, Yaprak Test ve Defter Notları", govde, aktif="sinif",
+                  aciklama=f"{n}. sınıf ücretsiz etkinlik, yaprak test, defter notu ve konu anlatımı PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. Cevap anahtarları AtomKafa'da."))
 
 
 def bilgi_sayfalari():
@@ -602,7 +631,8 @@ def diger():
     # 404 her derinlikte açılabildiği için kök-mutlak linkler kullanılır.
     s = sayfa("404.html", "Sayfa bulunamadı", govde, noindex=True)
     s = s.replace('href="assets/', 'href="/assets/').replace('href="index.html', 'href="/index.html') \
-         .replace('href="cevap-anahtarlari/', 'href="/cevap-anahtarlari/')
+         .replace('href="cevap-anahtarlari/', 'href="/cevap-anahtarlari/') \
+         .replace('href="favicon.ico', 'href="/favicon.ico')
     yaz("404.html", s)
     yt = site.get("youtube", "").strip()
     if yt:
