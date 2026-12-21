@@ -12,6 +12,7 @@ kodları üretir:
 
 Kullanım:  python3 build.py
 """
+import hashlib
 import html
 import json
 import re
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import qrcode
 from qrcode.image.svg import SvgPathImage
+CSS_SURUM = hashlib.md5((Path(__file__).parent / "src/assets/style.css").read_bytes()).hexdigest()[:8]
 
 KOK = Path(__file__).resolve().parent
 SRC = KOK / "src"
@@ -160,7 +162,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <link rel="icon" href="{k}assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{k}assets/apple-touch-icon.png">
 {FONT}
-<link rel="stylesheet" href="{k}assets/style.css">
+<link rel="stylesheet" href="{k}assets/style.css?v={CSS_SURUM}">
 <script data-goatcounter="https://atomkafa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
