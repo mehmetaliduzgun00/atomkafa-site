@@ -1,5 +1,4 @@
 {
-  "_aciklama": "Sınıflar sayfalarındaki PDF'ler. Örnek: {\"ad\": \"Toplama Etkinliği\", \"sinif\": 1, \"kategori\": \"Etkinlik\", \"ders\": \"Matematik\", \"dosya\": \"1-toplama.pdf\", \"ucretsiz\": true}. dosya: src/pdf/ altında. ucretsiz varsayılan true (tıklayınca iner). ucretsiz false ise link (kitap/satış sayfası) kullanılır. Kategoride hiç PDF yoksa 'Çok yakında' yazar.",
-  "kategoriler": ["Konu Anlatımı", "Etkinlik", "Yaprak Test", "Defter Notu"],
+  "_aciklama": "Defter Notları, Etkinlikler ve Testler sayfalarındaki PDF'ler. Örnek: {\"ad\": \"Toplama\", \"sinif\": 1, \"tur\": \"etkinlik\", \"ders\": \"Matematik\", \"dosya\": \"1-toplama.pdf\"}. tur: defter-notu (konu anlatımı dahil) | etkinlik | test. Testlerde alt_tur: yaprak (varsayılan) | yeni-nesil. dosya src/pdf/ altında. ucretsiz varsayılan true; false ise link kullanılır.",
   "pdfler": []
 }
