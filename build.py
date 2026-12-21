@@ -107,7 +107,10 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
     mega = "".join(
         f'<div class="mega-sinif" style="--p:{SINIF_PASTEL[n]}"><a class="mega-baslik" href="{k}sinif/{n}/index.html">{n}. Sınıf</a>'
         + "".join(f'<a class="mega-oge" href="{k}{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>'
-                  for kl, ad, _, _ in TURLER) + '</div>' for n in range(1, 5))
+                  for kl, ad, _, _ in TURLER)
+        + f'<div class="mega-ek" tabindex="0"><span class="mega-oge mega-ek-bas"><i style="background:#FFE3C4">🎁</i>Ek Çalışmalar<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
+        + "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
+        + '</div></div></div>' for n in range(1, 5))
     icerik_aktif = aktif in [t[0] for t in TURLER] or aktif in ("sinif", CEVAP_TURU)
     menu = f"""<a href="{k}index.html"{cur("ana")}>Ana Sayfa</a>
 <a href="{k}urunlerimiz/index.html"{cur("urun")}>Kitaplarımız</a>
@@ -547,6 +550,11 @@ OGRETMEN_SAYFALARI = [
     ("yillik-planlar", "Yıllık Planlar", "📅", "#FFD8B0", "Tüm yılın ünite ve kazanımları"),
     ("belirli-gun-ve-haftalar", "Belirli Gün ve Haftalar", "🎉", "#DED1F7", "Pano ve sınıf süsleme malzemeleri"),
 ]
+EK_CALISMALAR = [
+    ("hafta-sonu-calismalari", "Hafta Sonu Çalışmaları", "🚀", "#DED1F7", "Hafta sonu için kısa, keyifli tekrar çalışmaları."),
+    ("ara-tatil-calismalari", "Ara Tatil Çalışmaları", "🏕️", "#CDEFDD", "Bir haftalık ara tatiller için hazırlanan çalışma paketleri."),
+    ("donem-sonu-calismalari", "Dönem Sonu Çalışmaları", "🎓", "#CFE0FB", "Sömestr ve yaz tatili için dönemin genel tekrarı."),
+]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
     ("oyunlar", "Oyunlar", "🎲", "#C7EDD9", "Oynayarak öğren"),
@@ -652,6 +660,15 @@ def kart_sayfasi(yol, ust, baslik, giris, ogeler, aktif, aciklama):
     yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", ust, govde, aktif=aktif, aciklama=aciklama))
 
 
+def ek_calisma_sayfalari():
+    for y, ad, sm, pr, acik in EK_CALISMALAR:
+        for n in range(1, 5):
+            yol = f"ek-calismalar/{y}/{n}/index.html"
+            govde = ust_bolum(f"{n}. Sınıf · Ek Çalışmalar", ad, acik) + \
+                f'<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{yakinda_kutu(f"{n}. sınıf {ad.lower()} çok yakında burada.")}</div></section>'
+            yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
+
+
 def bilgi_sayfalari():
     # Öğretmenler İçin
     kart_sayfasi("ogretmenler", "Öğretmenler İçin", "Sınıfınız için<br>hazır kaynaklar.",
@@ -723,8 +740,9 @@ YASAL = [
         ("1. Kullanım amacı", ["Sitedeki konu anlatımı, defter notu, etkinlik kağıdı, test ve diğer içerikler kişisel kullanım ve sınıf içi eğitim için ücretsiz olarak sunulur.",
                                "Öğretmenler içerikleri kendi sınıflarında çoğaltıp dağıtabilir; veliler kendi çocukları için yazdırabilir.",
                                "İçeriklerin satılması, ücretli olarak dağıtılması, başka sitelerde, uygulamalarda veya sosyal medya hesaplarında dosya olarak yeniden yayımlanması yasaktır."]),
-        ("2. Fikri mülkiyet", ["Sitedeki tüm metin, görsel, çizim ve dokümanların telif hakları 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında {yazar}'e aittir.",
-                               "İçerikler hakkında paylaşım yaparken atomkafatv.com adresini kaynak olarak göstermeniz rica edilir. Dosyanın kendisi yerine sayfanın bağlantısını paylaşabilirsiniz."]),
+        ("2. Fikri mülkiyet", ["Sitedeki tüm metin, görsel, çizim ve dokümanların telif hakları, aşağıda belirtilen üçüncü taraf görseller dışında, 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında {yazar}'e aittir.",
+                               "İçerikler hakkında paylaşım yaparken atomkafatv.com adresini kaynak olarak göstermeniz rica edilir. Dosyanın kendisi yerine sayfanın bağlantısını paylaşabilirsiniz.",
+                               "İçeriklerde kullanılan bazı görseller, kullanım izni veren üçüncü taraf kaynaklardan (ör. ücretsiz görsel kütüphaneleri) alınmıştır ve bu görsellerin hakları kendi sahiplerine aittir. Bir görselin size ait olduğunu ve izinsiz kullanıldığını düşünüyorsanız Bize Ulaşın sayfasından bildirin. İnceleyip en kısa sürede kaldırırız."]),
         ("3. Sorumluluk", ["İçerikler özenle hazırlanır ve kontrol edilir. Yine de bir hata fark ederseniz Bize Ulaşın sayfasından bildirmeniz bizi çok mutlu eder.",
                            "Siteden verilen dış bağlantıların (YouTube, Instagram vb.) içeriğinden ilgili platformlar sorumludur."]),
         ("4. Değişiklikler", ["Bu koşullar gerektiğinde güncellenebilir. Güncel hâli her zaman bu sayfadadır."]),
@@ -970,6 +988,7 @@ def diger():
     dizin += [{"b": ad, "a": "Öğretmenler İçin", "u": f"ogretmenler/{y}/index.html"} for y, ad, _, _, _ in OGRETMEN_SAYFALARI]
     dizin += [{"b": "Öğrenciler İçin", "a": "Boyama ve oyunlar", "u": "ogrenciler/index.html"}]
     dizin += [{"b": ad, "a": "Öğrenciler İçin", "u": f"ogrenciler/{y}/index.html"} for y, ad, _, _, _ in OGRENCI_SAYFALARI]
+    dizin += [{"b": f"{n}. Sınıf {ad}", "a": "Ek Çalışmalar", "u": f"ek-calismalar/{y}/{n}/index.html"} for y, ad, _, _, _ in EK_CALISMALAR for n in range(1, 5)]
     dizin += [{"b": "Cevap Anahtarları", "a": "Tüm testler", "u": "cevap-anahtarlari/index.html"},
               {"b": "Hakkımızda", "a": "AtomKafa Eğitim", "u": "hakkimizda/index.html"},
               {"b": "Bizimle İletişime Geçin", "a": "Bize Ulaşın · Instagram, YouTube", "u": "iletisim/index.html", "e": "iletisim bize ulasin"}]
@@ -1012,6 +1031,7 @@ def main():
     tur_sayfalari()
     bilgi_sayfalari()
     yasal_sayfalar()
+    ek_calisma_sayfalari()
     liste_sayfasi()
     test_sayfalari()
     qr_kodlari()
