@@ -545,6 +545,7 @@ OGRETMEN_SAYFALARI = [
     ("haftalik-ders-defteri", "Haftalık Ders Defteri", "📓", "#C9DCFB", "Haftanın ders defteri yazıları"),
     ("gunluk-planlar", "Günlük Planlar", "🗓️", "#C7EDD9", "Her ders için hazır plan"),
     ("yillik-planlar", "Yıllık Planlar", "📅", "#FFD8B0", "Tüm yılın ünite ve kazanımları"),
+    ("belirli-gun-ve-haftalar", "Belirli Gün ve Haftalar", "🎉", "#DED1F7", "Pano ve sınıf süsleme malzemeleri"),
 ]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
@@ -654,7 +655,7 @@ def kart_sayfasi(yol, ust, baslik, giris, ogeler, aktif, aciklama):
 def bilgi_sayfalari():
     # Öğretmenler İçin
     kart_sayfasi("ogretmenler", "Öğretmenler İçin", "Sınıfınız için<br>hazır kaynaklar.",
-                 "Haftalık ders defteri, günlük ve yıllık planlar tek yerde.", OGRETMEN_SAYFALARI, "ogr",
+                 "Haftalık ders defteri, günlük ve yıllık planlar, belirli gün ve hafta panoları tek yerde.", OGRETMEN_SAYFALARI, "ogr",
                  "İlkokul öğretmenleri için Maarif Modeli uyumlu haftalık ders defteri, günlük planlar ve yıllık planlar.")
     for yol, ad, sm, pr, alt in OGRETMEN_SAYFALARI:
         siniflar = "".join(f'<span class="sinif-cip">{n}. Sınıf</span>' for n in range(1, 5))
