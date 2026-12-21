@@ -951,12 +951,27 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .hk-d h3 { font-size: 22px; margin: 8px 0; }
 .hk-d p { font-size: 16.5px; line-height: 1.5; margin: 0; }
 
+/* Orta genişlik: menü sıkışır ama açık kalır */
+@media (max-width: 1279px) {
+  .tepe-ic { gap: 8px; padding: 10px 12px 4px; }
+  .ana-nav > a, .sag-nav > a:not(.ulas-dugme), .dd-dugme { font-size: 14.5px; padding: 8px 7px; }
+  .ulas-dugme { font-size: 14px; padding: 9px 13px; }
+  .marka-logo b { font-size: 12.5px; }
+  .marka-logo img { width: 54px; height: 54px; }
+  .ara-kutu { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+  .ara-kutu span { display: none; }
+  .dd-panel.mega { width: 900px; left: -160px; gap: 10px; padding: 16px; }
+  .mega-oge { font-size: 14px; white-space: nowrap; gap: 8px; }
+}
 /* Tablet ve telefon */
-@media (max-width: 1260px) {
+@media (max-width: 1079px) {
   .tepe-ic { flex-wrap: wrap; justify-content: space-between; padding: 8px 14px 4px; }
   .menu-ac, .ara-simge { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; font-size: 22px; }
-  .menu-ac { background: #fff; color: var(--lacivert); }
-  .ara-simge { background: var(--turuncu); color: var(--lacivert); }
+  .menu-ac { background: var(--turuncu); padding: 0; }
+  .menu-ac .cizgiler { display: flex; flex-direction: column; justify-content: space-between; width: 20px; height: 15px; }
+  .menu-ac .cizgiler i { display: block; height: 3px; border-radius: 2px; background: var(--lacivert); }
+  .menu-ac[aria-expanded="true"] { background: #E07A12; }
+  .ara-simge { background: #fff; color: var(--lacivert); }
   .marka-logo img { width: 52px; height: 52px; }
   .menuler { display: none; order: 5; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 0 12px; }
   .menuler.acik { display: flex; }

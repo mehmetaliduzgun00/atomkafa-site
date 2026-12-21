@@ -160,7 +160,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 </head>
 <body>
 <header class="tepe"><div class="tepe-ic">
-<button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menü"><span aria-hidden="true">☰</span></button>
+<button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menü"><span class="cizgiler" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <a class="marka-logo" href="{k}index.html"><img src="{k}assets/logo.png" alt="" width="62" height="62"><b>AtomKafa Eğitim</b></a>
 <div class="menuler" id="ana-menu">
 <nav class="ana-nav" aria-label="Ana menü">{menu}</nav>
