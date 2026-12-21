@@ -1,4 +1,4 @@
-# AtomKafa Eğitim Yayınları web sitesi
+# AtomKafa Eğitim web sitesi
 
 Statik site. `main` dalına her gönderimde GitHub Actions siteyi üretir ve GitHub Pages'e yayınlar.
 

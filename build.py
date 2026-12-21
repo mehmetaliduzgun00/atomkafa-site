@@ -35,7 +35,7 @@ BASE_URL = f"https://{ALAN}"
 
 e = html.escape
 
-VARSAYILAN_ACIKLAMA = ("AtomKafa Eğitim Yayınları: ilkokul 1, 2, 3 ve 4. sınıflar için Maarif Modeli (TYMM) uyumlu "
+VARSAYILAN_ACIKLAMA = ("AtomKafa Eğitim: ilkokul 1, 2, 3 ve 4. sınıflar için Maarif Modeli (TYMM) uyumlu "
                        "etkinlik, yaprak test, defter notu ve konu anlatımı. Ücretsiz PDF indir, yazdır; QR ile cevap anahtarına ulaş.")
 
 ATOM_SVG = """<svg class="atom" viewBox="0 0 100 100" aria-hidden="true">
@@ -113,16 +113,15 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
         sosyal = "<li>Yakında</li>"
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     tam_baslik = (f"{baslik} | {site['site_adi']}" if baslik else
-                  "AtomKafa Eğitim Yayınları | İlkokul Etkinlik, Yaprak Test ve Defter Notları")
+                  "AtomKafa Eğitim | İlkokul Etkinlik, Yaprak Test ve Defter Notları")
     aciklama = aciklama or VARSAYILAN_ACIKLAMA
     kanonik = BASE_URL + "/" + (yol[:-len("index.html")] if yol.endswith("index.html") else yol)
     sema = ""
     if yol == "index.html":
         sema = ('<script type="application/ld+json">' + json.dumps({
-            "@context": "https://schema.org", "@type": "EducationalOrganization",
+            "@context": "https://schema.org", "@type": "WebSite",
             "name": site["site_adi"], "alternateName": "AtomKafa", "url": BASE_URL + "/",
             "logo": BASE_URL + "/assets/favicon-512.png", "description": VARSAYILAN_ACIKLAMA,
-            "founder": {"@type": "Person", "name": site["yazar"]},
             "sameAs": [u for u in (site.get("instagram"), site.get("youtube")) if u],
         }, ensure_ascii=False) + "</script>")
     return f"""<!DOCTYPE html>
@@ -231,7 +230,7 @@ def urun_karti(u, k=""):
 def kitap_maket(u, sinif_ek=""):
     """Kapağı ve sırtı olan üç boyutlu kitap maketi (gerçek kapak görseli gelince değişir)."""
     return f"""<div class="kitap {sinif_ek}"><div class="kitap-ic kapak-{e(u['renk'])}">
-<span class="km-ust">AtomKafa Eğitim Yayınları</span>
+<span class="km-ust">AtomKafa Eğitim</span>
 <span class="km-sinif">{int(u['sinif'])}<small>. sınıf</small></span>
 <span class="km-ad">{e(u['ad'])}</span>
 <span class="km-tur">{e(u['tur'])} · {e(u['ders'])}</span>
@@ -249,11 +248,11 @@ def ana_sayfa():
     govde = f"""
 <section class="p-kahraman"><div class="kapsayici p-kahraman-izgara">
 <div>
-<p class="p-ust">AtomKafa Eğitim Yayınları</p>
+<p class="p-ust">AtomKafa Eğitim</p>
 <h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1>
 <p class="p-giris">İlkokul 1-4. sınıflar için Türkiye Yüzyılı Maarif Modeli'ne uygun etkinlik, yaprak test ve defter notları. Basılı ve PDF olarak.</p>
 <div class="dugmeler">
-<a class="btn btn-lacivert" href="urunlerimiz/index.html">Yayınlarımızı inceleyin</a>
+<a class="btn btn-lacivert" href="urunlerimiz/index.html">Kitaplarımızı inceleyin</a>
 <a class="p-link" href="cevap-anahtarlari/index.html">Cevap anahtarları →</a>
 </div>
 </div>
@@ -265,7 +264,7 @@ def ana_sayfa():
 </div></section>
 
 <section class="p-bolum"><div class="kapsayici">
-<div class="p-bolum-ust"><div><p class="p-ust">Yayınlarımız</p><h2 class="p-h2">Sınıfta ve evde<br>güvenle kullanılan kaynaklar</h2></div>
+<div class="p-bolum-ust"><div><p class="p-ust">Kitaplarımız</p><h2 class="p-h2">Sınıfta ve evde<br>güvenle kullanılan kaynaklar</h2></div>
 <a class="p-link" href="urunlerimiz/index.html">Tümünü gör →</a></div>
 <div class="yayin-izgara">{vitrin}</div>
 </div></section>
@@ -299,7 +298,7 @@ def ana_sayfa():
 <section class="p-bolum p-alinti-bolum"><div class="kapsayici">
 <p class="p-ust">Hakkımızda</p>
 <blockquote class="p-alinti">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz. Her sayfayı bir öğrencinin gözünden, bir öğretmenin titizliğiyle hazırlıyoruz.”</blockquote>
-<p class="p-imza"><b>{e(site['yazar'])}</b><br>Yazar, AtomKafa Eğitim Yayınları</p>
+<p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p>
 <p style="margin-top:1.5rem"><a class="p-link" href="hakkimizda/index.html">Hakkımızda →</a></p>
 </div></section>
 
@@ -310,7 +309,7 @@ def ana_sayfa():
 </div></section>
 
 <section class="p-son"><div class="kapsayici p-son-ic">
-<h2 class="p-h2">Yeni yayınlardan<br>ilk siz haberdar olun.</h2>
+<h2 class="p-h2">Yeni içeriklerden<br>ilk siz haberdar olun.</h2>
 <div class="dugmeler">
 <a class="btn btn-ana" href="{e(site.get('instagram') or '#')}" rel="noopener">Instagram</a>
 <a class="btn btn-ikincil" href="youtube/index.html">YouTube</a>
@@ -341,7 +340,7 @@ def magaza_sayfasi():
 <a class="p-link" href="{n}/index.html">Yalnızca {n}. sınıf →</a></div>{icerik}</section>""")
     govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">Ürünlerimiz</p><h1 class="p-baslik">Ürünlerimiz</h1>
-<p class="p-giris">AtomKafa Eğitim Yayınları kitapları, sınıflara göre.</p>
+<p class="p-giris">AtomKafa kitapları, sınıflara göre.</p>
 <div class="filtreler urun-sekmeler">{sekmeler}</div></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{"".join(gruplar)}</div></section>
 <script>
@@ -363,7 +362,7 @@ def magaza_sayfasi():
                   '<p class="bos" style="text-align:left">Bu sınıfın kitapları çok yakında.</p>')
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">Ürünlerimiz</p><h1 class="p-baslik">{n}. Sınıf Kitapları</h1>
-<p class="p-giris">AtomKafa Eğitim Yayınları {n}. sınıf kitapları.</p></div></section>
+<p class="p-giris">AtomKafa {n}. sınıf kitapları.</p></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}
 <p style="margin-top:2.5rem"><a class="p-link" href="../index.html">Tüm kitaplar →</a></p></div></section>"""
         yaz(f"urunlerimiz/{n}/index.html", sayfa(f"urunlerimiz/{n}/index.html", f"{n}. Sınıf Kitapları", govde, aktif="urun"))
@@ -442,10 +441,10 @@ def bilgi_sayfalari():
     hak = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">Hakkımızda</p><h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1></div></section>
 <section class="p-bolum" style="padding-top:2rem"><div class="kapsayici p-ikili">
-<div><p class="p-metin" style="margin-top:0">AtomKafa Eğitim Yayınları, {e(site['yazar'])} tarafından ilkokul öğrencilerinin merakını canlı tutmak ve öğrenmeyi keyifli hâle getirmek için kuruldu.</p>
+<div><p class="p-metin" style="margin-top:0">AtomKafa, ilkokul öğrencilerinin merakını canlı tutmak ve öğrenmeyi keyifli hâle getirmek için {e(site['yazar'])} tarafından hazırlanan bir eğitim içerikleri projesidir.</p>
 <p class="p-metin">Tüm etkinlik, yaprak test ve defter notlarımız Türkiye Yüzyılı Maarif Modeli öğretim programlarına göre hazırlanır. Her sayfada bir QR kod bulunur; öğrenci cevaplarını kendi kâğıdıyla birebir karşılaştırabilir.</p></div>
 <div><blockquote class="p-alinti" style="text-align:left;margin:0 0 1.2rem">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz.”</blockquote>
-<p class="p-imza"><b>{e(site['yazar'])}</b><br>Yazar, AtomKafa Eğitim Yayınları</p></div>
+<p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p></div>
 </div></section>"""
     yaz("hakkimizda/index.html", sayfa("hakkimizda/index.html", "Hakkımızda", hak, aktif="hak"))
 
