@@ -66,7 +66,7 @@ KAHRAMAN_SVG = """<svg viewBox="0 0 400 400" role="img" aria-label="Gülümseyen
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700'
-        '&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">')
+        '&family=Caveat:wght@700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">')
 
 
 def test_kodu(kitap, test):
@@ -162,11 +162,19 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <link rel="stylesheet" href="{k}assets/style.css">
 </head>
 <body>
-<header class="ust"><div class="kapsayici">
-<a class="logo" href="{k}index.html"><img class="logo-resim" src="{k}assets/logo.png" alt="" width="52" height="52"><span>Atom<b>Kafa</b></span></a>
-<button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu">☰ Menü</button>
+<header class="ust"><div class="kapsayici ust-ic">
+<button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu"><span aria-hidden="true">☰</span><span class="menu-ac-yazi">Menü</span></button>
+<a class="logo" href="{k}index.html">{daire_logo(k)}</a>
+<div class="ust-sag">
+<button class="ara-ac" type="button" aria-label="Sitede ara"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="ara-yazi">Ara</span></button>
+<a class="ust-ulas" href="{k}iletisim/index.html">Bize Ulaşın</a>
+</div>
 <nav class="menu" id="ana-menu" aria-label="Ana menü">{menu}</nav>
 </div></header>
+<div class="arama-katman" id="arama" hidden><div class="arama-kutu" role="dialog" aria-label="Sitede ara">
+<div class="arama-ust"><input id="arama-girdi" type="search" placeholder="Ne arıyorsunuz? ör. 3. sınıf yaprak test, m3-01" autocomplete="off">
+<button class="arama-kapat" type="button" aria-label="Kapat">✕</button></div>
+<ul class="arama-sonuc" id="arama-sonuc"></ul></div></div>
 <script>
 (function () {{
   var d = document.querySelector(".menu-ac"), m = document.getElementById("ana-menu");
@@ -174,6 +182,34 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
     var acik = m.classList.toggle("acik");
     d.setAttribute("aria-expanded", String(acik));
   }});
+  var kok = "{k}", kutu = document.getElementById("arama"), girdi = document.getElementById("arama-girdi"),
+      liste = document.getElementById("arama-sonuc"), dizin = null;
+  function sade(t) {{
+    return t.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+      .replace(/ö/g, "o").replace(/ç/g, "c").replace(/[.]/g, " ").replace(/\\s+/g, " ").trim();
+  }}
+  function goster() {{
+    var q = sade(girdi.value);
+    liste.textContent = "";
+    if (!q || !dizin) return;
+    var kel = q.split(" "), n = 0;
+    for (var i = 0; i < dizin.length && n < 12; i++) {{
+      var o = dizin[i], t = sade(o.b + " " + o.a + " " + (o.e || ""));
+      if (!kel.every(function (w) {{ return t.indexOf(w) > -1; }})) continue;
+      var li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), sm = document.createElement("small");
+      a.href = kok + o.u; b.textContent = o.b; sm.textContent = o.a; a.appendChild(b); a.appendChild(sm); li.appendChild(a); liste.appendChild(li); n++;
+    }}
+    if (!n) {{ var li = document.createElement("li"); li.className = "arama-yok"; li.textContent = "Sonuç bulunamadı."; liste.appendChild(li); }}
+  }}
+  function ac() {{
+    kutu.hidden = false; girdi.focus();
+    if (!dizin) fetch(kok + "arama.json").then(function (r) {{ return r.json(); }}).then(function (j) {{ dizin = j; goster(); }});
+  }}
+  document.querySelector(".ara-ac").addEventListener("click", ac);
+  document.querySelector(".arama-kapat").addEventListener("click", function () {{ kutu.hidden = true; }});
+  kutu.addEventListener("click", function (ev) {{ if (ev.target === kutu) kutu.hidden = true; }});
+  document.addEventListener("keydown", function (ev) {{ if (ev.key === "Escape") kutu.hidden = true; }});
+  girdi.addEventListener("input", goster);
 }})();
 </script>
 <main>
@@ -313,6 +349,18 @@ def kahraman_cizim():
 </svg>"""
 
 
+def daire_logo(k):
+    """Atom Kafa logosu; çevresinde el yazısıyla dairesel 'AtomKafa Eğitim' yazısı."""
+    return f"""<svg class="daire-logo" viewBox="0 0 200 200" role="img" aria-label="AtomKafa Eğitim ana sayfa">
+<defs><path id="logo-yol" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+<clipPath id="logo-kirp"><circle cx="100" cy="100" r="55"/></clipPath></defs>
+<circle cx="100" cy="100" r="97" fill="#fff"/><circle cx="100" cy="100" r="97" fill="none" stroke="#F28C28" stroke-width="4"/>
+<text font-family="Caveat, cursive" font-weight="700" font-size="31" fill="#14213D" letter-spacing="1">
+<textPath href="#logo-yol" textLength="470" lengthAdjust="spacing">AtomKafa Eğitim ✦ AtomKafa Eğitim ✦</textPath></text>
+<circle cx="100" cy="100" r="56" fill="#FDEFD6"/><image href="{k}assets/logo.png" x="28" y="28" width="144" height="144" clip-path="url(#logo-kirp)"/>
+</svg>"""
+
+
 def ana_sayfa():
     vitrin = "".join(f"""<a class="yayin" href="urunlerimiz/index.html">{kitap_maket(u)}
 <span class="yayin-sinif">{int(u['sinif'])}. Sınıf · {e(u['ders'])}</span>
@@ -331,7 +379,7 @@ def ana_sayfa():
     besli = "".join(f'<a class="p-madde" style="--vurgu:{TUR_RENK[kl]}" href="{kl}/index.html"><span class="p-num">0{i}</span><h3>{e(ad)}</h3><p>{tanim[kl]}</p></a>'
                     for i, (kl, ad, _, _) in enumerate(TURLER, 1))
     govde = f"""
-<section class="p-kahraman"><div class="kapsayici p-kahraman-izgara">
+<section class="p-kahraman bant-desen"><div class="kapsayici p-kahraman-izgara">
 <div>
 <p class="p-ust">AtomKafa Eğitim</p>
 <h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1>
@@ -358,7 +406,7 @@ def ana_sayfa():
 <div class="p-bolum-ust"><div><p class="p-ust">İçeriklerimiz</p><h2 class="p-h2">Beş içerik türü,<br>tek bir yaklaşım.</h2></div></div>
 <div class="p-besli">{besli}</div></div></section>
 
-<section class="p-bolum"><div class="kapsayici p-ikili">
+<section class="p-bolum bant-mavi"><div class="kapsayici p-ikili">
 <div class="p-telefon" aria-hidden="true"><div class="p-telefon-ekran">
 <div class="pt-ust">atomkafatv.com</div>
 <div class="pt-sayfa"><span class="pt-baslik"></span><span class="pt-satir"></span><span class="pt-satir kisa"></span>
@@ -377,14 +425,14 @@ def ana_sayfa():
 </div>
 </div></section>
 
-<section class="p-bolum p-alinti-bolum"><div class="kapsayici">
+<section class="p-bolum p-alinti-bolum bant-yesil"><div class="kapsayici">
 <p class="p-ust">Hakkımızda</p>
 <blockquote class="p-alinti">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz. Her sayfayı bir öğrencinin gözünden, bir öğretmenin titizliğiyle hazırlıyoruz.”</blockquote>
 <p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p>
 <p style="margin-top:1.5rem"><a class="p-link" href="hakkimizda/index.html">Hakkımızda →</a></p>
 </div></section>
 
-<section class="p-bolum p-beyaz"><div class="kapsayici p-ikili p-ikili-ters">
+<section class="p-bolum bant-mor"><div class="kapsayici p-ikili p-ikili-ters">
 <div><p class="p-ust">Ücretsiz PDF'ler</p><h2 class="p-h2">Ne arıyorsunuz?</h2>
 <p class="p-metin">Türü ve sınıfı seçin; indirip hemen yazdırın.</p></div>
 <div class="tur-liste">{siniflar}</div>
@@ -818,6 +866,29 @@ def diger():
     if site.get("ozel_alan_adi_aktif"):
         yaz("CNAME", ALAN + "\n")
     yaz(".nojekyll", "")
+    dizin = [{"b": ad, "a": "Tüm sınıflar", "u": f"{kl}/index.html"} for kl, ad, _, _ in TURLER]
+    dizin += [{"b": f"{n}. Sınıf {ad}", "a": ad, "u": f"{kl}/{n}/index.html", "e": ifade} for kl, ad, _, ifade in TURLER for n in range(1, 5)]
+    tur_kl = {t: kl for kl, _, t, _ in TURLER}
+    for d in pdf_veri.get("pdfler", []):
+        kl = tur_kl.get(d.get("tur"))
+        if kl:
+            dizin.append({"b": d["ad"], "a": f"{d.get('sinif')}. Sınıf · {d.get('ders', '')}", "u": f"{kl}/{d.get('sinif')}/index.html"})
+    for kitap in veri["kitaplar"]:
+        for t in kitap["testler"]:
+            kod = test_kodu(kitap, t)
+            dizin.append({"b": f"{t['baslik']} – Cevap Anahtarı", "a": f"{kitap['ad']} · {kitap['sinif']}. Sınıf · {kod}",
+                          "u": f"c/{kod}/index.html", "e": f"{kod} cevap anahtari test {kitap['ders']}"})
+    for u in urunler:
+        dizin.append({"b": u["ad"], "a": f"Kitap · {u['sinif']}. Sınıf · {u.get('ders', '')}", "u": f"urunlerimiz/{u['sinif']}/index.html", "e": u.get("tur", "")})
+    dizin += [{"b": "Öğretmenler İçin", "a": "Planlar ve panolar", "u": "ogretmenler/index.html"},
+              {"b": "Yıllık Planlar", "a": "Öğretmenler İçin", "u": "ogretmenler/yillik-planlar/index.html"},
+              {"b": "Günlük Planlar", "a": "Öğretmenler İçin", "u": "ogretmenler/gunluk-planlar/index.html"},
+              {"b": "Panolar", "a": "Öğretmenler İçin", "u": "ogretmenler/panolar/index.html"}]
+    dizin += [{"b": pa, "a": "Pano", "u": f"ogretmenler/panolar/{pk}/index.html", "e": pd} for pk, pa, pd in PANOLAR]
+    dizin += [{"b": "Cevap Anahtarları", "a": "Tüm testler", "u": "cevap-anahtarlari/index.html"},
+              {"b": "Hakkımızda", "a": "AtomKafa Eğitim", "u": "hakkimizda/index.html"},
+              {"b": "Bize Ulaşın", "a": "İletişim, Instagram, YouTube", "u": "iletisim/index.html", "e": "iletisim"}]
+    yaz("arama.json", json.dumps(dizin, ensure_ascii=False))
     yaz("robots.txt", f"User-agent: *\nDisallow: /qr/\nSitemap: {BASE_URL}/sitemap.xml\n")
     urller = (["/", "/urunlerimiz/"] + [f"/urunlerimiz/{n}/" for n in range(1, 5)]
               + [u for klasor, _, _, _ in TURLER for u in [f"/{klasor}/"] + [f"/{klasor}/{n}/" for n in range(1, 5)]]

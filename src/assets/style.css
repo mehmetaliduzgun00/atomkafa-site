@@ -777,3 +777,53 @@ img { max-width: 100%; display: block; }
 .sinif-cip { background: #fff; border-radius: 999px; padding: .45rem 1rem; font-family: "Fredoka", sans-serif; font-weight: 600; }
 @media (max-width: 900px) { .ogr-izgara { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .ogr-izgara { grid-template-columns: 1fr; } }
+
+
+/* ============ Başlık: dairesel logo + arama ============ */
+.ust-ic { display: grid !important; grid-template-columns: 1fr auto 1fr; grid-template-areas: "sol logo sag" "menu menu menu";
+  align-items: center; gap: .4rem 1rem; }
+.ust-ic .menu-ac { grid-area: sol; justify-self: start; }
+.ust-ic .logo { grid-area: logo; }
+.ust-sag { grid-area: sag; justify-self: end; display: flex; align-items: center; gap: .6rem; }
+.ust-ic .menu { grid-area: menu; }
+.daire-logo { width: 116px; height: 116px; display: block; transition: transform .4s ease; }
+.logo:hover .daire-logo { transform: rotate(-8deg); }
+.ara-ac { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-family: "Fredoka", sans-serif; font-weight: 600;
+  color: var(--lacivert); background: #fff; border: 2px solid #f3d3a6; border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+.ara-ac:hover { border-color: var(--turuncu); }
+.ust-ulas { font-family: "Fredoka", sans-serif; font-weight: 600; text-decoration: none; color: var(--lacivert);
+  background: var(--turuncu); border-radius: 999px; padding: .55rem 1.2rem; }
+.ust-ulas:hover { background: var(--lacivert); color: var(--krem); }
+@media (min-width: 901px) {
+  .ust-ic { padding: .6rem 0 .5rem !important; }
+  .menu .menu-ulas { display: none; }
+}
+@media (max-width: 900px) {
+  .ust-ic { padding: .5rem 0 !important; }
+  .daire-logo { width: 80px; height: 80px; }
+  .menu-ac { padding: .5rem .8rem; font-size: 1.25rem; line-height: 1; }
+  .menu-ac-yazi, .ara-yazi, .ust-ulas { display: none; }
+  .ara-ac { padding: .55rem; }
+}
+.arama-katman { position: fixed; inset: 0; background: rgba(20, 33, 61, .45); z-index: 100; display: flex; justify-content: center; padding: 8vh 1rem 1rem; }
+.arama-katman[hidden] { display: none; }
+.arama-kutu { background: var(--krem); width: min(640px, 100%); border-radius: 24px; padding: 1rem; align-self: flex-start;
+  box-shadow: 0 24px 60px rgba(20, 33, 61, .3); max-height: 80vh; overflow: auto; }
+.arama-ust { display: flex; gap: .5rem; }
+.arama-ust input { flex: 1; font: inherit; font-size: 1.1rem; border: 2px solid var(--turuncu); border-radius: 999px; padding: .7rem 1.2rem; background: #fff; }
+.arama-kapat { border: 0; background: #fff; border-radius: 50%; width: 3rem; font-size: 1.1rem; cursor: pointer; }
+.arama-sonuc { list-style: none; margin: .6rem 0 0; padding: 0; }
+.arama-sonuc a { display: flex; flex-direction: column; padding: .7rem 1rem; border-radius: 14px; text-decoration: none; color: var(--lacivert); }
+.arama-sonuc a:hover { background: #fff; }
+.arama-sonuc b { font-family: "Fredoka", sans-serif; }
+.arama-sonuc small { color: var(--gri); }
+.arama-yok { padding: .7rem 1rem; color: var(--gri); }
+
+/* ============ Renkli bantlar + desen ============ */
+.bant-desen { background-color: #FFE3BF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2314213D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.09'%3E %3Cpath d='M20 50 l30 -30 8 8 -30 30 -11 3 z'/%3E%3Cpath d='M150 30 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 z'/%3E %3Ccircle cx='180' cy='140' r='14'/%3E%3Cpath d='M60 150 h24 M72 138 v24'/%3E%3Cpath d='M110 100 q10 -20 20 0 t20 0'/%3E %3Crect x='20' y='170' width='30' height='24' rx='3'/%3E%3Cpath d='M35 170 v24'/%3E%3Cpath d='M120 190 l10 -18 10 18 z'/%3E%3C/g%3E %3Ctext x='95' y='62' font-family='Arial' font-weight='700' font-size='26' fill='%2314213D' opacity='.08'%3Ea%3C/text%3E %3Ctext x='160' y='96' font-family='Arial' font-weight='700' font-size='22' fill='%2314213D' opacity='.08'%3E7%3C/text%3E%3C/svg%3E"); background-size: 220px 220px; }
+.p-sayfa-ust { background-color: #FFE3BF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2314213D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.09'%3E %3Cpath d='M20 50 l30 -30 8 8 -30 30 -11 3 z'/%3E%3Cpath d='M150 30 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 z'/%3E %3Ccircle cx='180' cy='140' r='14'/%3E%3Cpath d='M60 150 h24 M72 138 v24'/%3E%3Cpath d='M110 100 q10 -20 20 0 t20 0'/%3E %3Crect x='20' y='170' width='30' height='24' rx='3'/%3E%3Cpath d='M35 170 v24'/%3E%3Cpath d='M120 190 l10 -18 10 18 z'/%3E%3C/g%3E %3Ctext x='95' y='62' font-family='Arial' font-weight='700' font-size='26' fill='%2314213D' opacity='.08'%3Ea%3C/text%3E %3Ctext x='160' y='96' font-family='Arial' font-weight='700' font-size='22' fill='%2314213D' opacity='.08'%3E7%3C/text%3E%3C/svg%3E"); background-size: 220px 220px; padding-bottom: 3rem; margin-bottom: 1rem; }
+.bant-mavi { background: #E1EEFB; }
+.bant-yesil { background: #E2F3E7; }
+.bant-mor { background: #EEE7FA; }
+.bant-desen::before { display: none; }
+.p-kahraman .cizim > circle:first-of-type { fill: #fff; opacity: .55; }
