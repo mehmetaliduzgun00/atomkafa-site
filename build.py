@@ -88,19 +88,29 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
         cur = ' aria-current="page"' if aktif == anahtar else ""
         return f'<a href="{k}{href}"{cur}>{ad}</a>'
 
-    def acilir(ad, anahtar, klasor, ilk=""):
+    def acilir(ad, anahtar, klasor, ilk="", ogeler=None, renk=""):
         cur = ' aria-current="page"' if aktif == anahtar else ""
-        ogeler = ilk + "".join(f'<a href="{k}{klasor}/{n}/index.html">{n}. Sınıf</a>' for n in range(1, 5))
+        ilk = ilk or f'<a href="{k}{klasor}/index.html">Tüm sınıflar</a>'
+        if ogeler is None:
+            ogeler = ilk + "".join(f'<a href="{k}{klasor}/{n}/index.html">{n}. Sınıf</a>' for n in range(1, 5))
+        if renk:
+            ad = f'<i class="tur-nokta" style="background:{renk}"></i>{ad}'
         return (f'<div class="acilir"><button class="acilir-dugme" type="button" aria-haspopup="true"{cur}>{ad} '
                 f'<span aria-hidden="true">▾</span></button><div class="acilir-menu">{ogeler}</div></div>')
 
     menu = "".join([
         m("index.html", "Ana Sayfa", "ana"),
-        acilir("Ürünlerimiz", "urun", "urunlerimiz", f'<a href="{k}urunlerimiz/index.html">Tüm kitaplar</a>'),
-        acilir("Sınıflar", "sinif", "sinif"),
-        m("planlar/index.html", "Planlar", "plan"),
-        m("iletisim/index.html", "İletişim", "iletisim"),
+        acilir("Kitaplarımız", "urun", "urunlerimiz", f'<a href="{k}urunlerimiz/index.html">Tüm kitaplar</a>'),
+        *[acilir(ad, klasor, klasor, renk=TUR_RENK[klasor]) for klasor, ad, _, _ in TURLER],
+        acilir("Öğretmenler İçin", "ogr", "ogretmenler", ogeler=(
+            f'<a href="{k}ogretmenler/yillik-planlar/index.html">Yıllık Planlar</a>'
+            f'<a href="{k}ogretmenler/gunluk-planlar/index.html">Günlük Planlar</a>'
+            f'<div class="alt-acilir"><a href="{k}ogretmenler/panolar/index.html">Panolar <span aria-hidden="true">▸</span></a>'
+            f'<div class="alt-acilir-menu">'
+            + "".join(f'<a href="{k}ogretmenler/panolar/{pk}/index.html">{pa}</a>' for pk, pa, _ in PANOLAR)
+            + '</div></div>')),
         m("hakkimizda/index.html", "Hakkımızda", "hak"),
+        f'<a class="menu-ulas" href="{k}iletisim/index.html"{" aria-current=\"page\"" if aktif == "ilet" else ""}>Bize Ulaşın</a>',
     ])
     sosyal = ""
     if site.get("instagram"):
@@ -154,19 +164,30 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <body>
 <header class="ust"><div class="kapsayici">
 <a class="logo" href="{k}index.html"><img class="logo-resim" src="{k}assets/logo.png" alt="" width="52" height="52"><span>Atom<b>Kafa</b></span></a>
-<nav class="menu" aria-label="Ana menü">{menu}</nav>
+<button class="menu-ac" type="button" aria-expanded="false" aria-controls="ana-menu">☰ Menü</button>
+<nav class="menu" id="ana-menu" aria-label="Ana menü">{menu}</nav>
 </div></header>
+<script>
+(function () {{
+  var d = document.querySelector(".menu-ac"), m = document.getElementById("ana-menu");
+  d.addEventListener("click", function () {{
+    var acik = m.classList.toggle("acik");
+    d.setAttribute("aria-expanded", String(acik));
+  }});
+}})();
+</script>
 <main>
 {govde}
 </main>
 <footer class="altbilgi"><div class="kapsayici">
 <div><h4>{e(site['site_adi'])}</h4><p>1-4. sınıflar için Maarif Modeli (TYMM) uyumlu etkinlik, yaprak test ve defter notları.</p></div>
 <div><h4>Sayfalar</h4><ul>
-<li><a href="{k}urunlerimiz/index.html">Ürünlerimiz</a></li>
+<li><a href="{k}urunlerimiz/index.html">Kitaplarımız</a></li>
+{"".join(f'<li><a href="{k}{kl}/index.html">{ad}</a></li>' for kl, ad, _, _ in TURLER)}
 <li><a href="{k}cevap-anahtarlari/index.html">Cevap Anahtarları</a></li>
-<li><a href="{k}planlar/index.html">Planlar</a></li>
-<li><a href="{k}iletisim/index.html">İletişim</a></li>
-<li><a href="{k}hakkimizda/index.html">Hakkımızda</a></li></ul></div>
+<li><a href="{k}ogretmenler/index.html">Öğretmenler İçin</a></li>
+<li><a href="{k}hakkimizda/index.html">Hakkımızda</a></li>
+<li><a href="{k}iletisim/index.html">Bize Ulaşın</a></li></ul></div>
 <div><h4>Bizi takip edin</h4><ul>{sosyal}</ul></div>
 <p class="telif">© {e(site['site_adi'])} · Yazar: {e(site['yazar'])}</p>
 </div></footer>
@@ -241,26 +262,86 @@ def kitap_maket(u, sinif_ek=""):
 <img class="km-logo" src="assets/logo.png" alt=""></div></div>"""
 
 
+
+def cocuk(x, y, ten, sac, gomlek, poz="kitap", sac_tip="kisa", olcek=1.0):
+    """Basit, düz çizim bir çocuk karakteri (SVG grubu). x,y = ayakların ortası."""
+    kol_sol = '<path d="M-30 -92 Q-52 -60 -40 -40" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
+    if poz == "el":      # el kaldırıyor
+        kol_sag = '<path d="M30 -92 Q52 -130 44 -170" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="44" cy="-174" r="9" fill="{t}"/>'
+        esya = ""
+    elif poz == "kalem":
+        kol_sag = '<path d="M30 -92 Q58 -78 62 -56" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        esya = '<g transform="translate(64 -60) rotate(-30)"><rect x="-5" y="-38" width="10" height="44" rx="2" fill="#F2C230"/><path d="M-5 6 L0 18 L5 6 Z" fill="#F5D9B0"/><rect x="-5" y="-44" width="10" height="7" rx="2" fill="#D64541"/></g>'
+    else:                # kitap tutuyor
+        kol_sol = '<path d="M-30 -92 Q-40 -64 -16 -58" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        kol_sag = '<path d="M30 -92 Q40 -64 16 -58" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        esya = '<g transform="translate(0 -62)"><path d="M-34 -22 L0 -16 L34 -22 L34 14 L0 20 L-34 14 Z" fill="#fff" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><path d="M0 -16 V20" stroke="#14213D" stroke-width="3"/><path d="M-26 -10 H-8 M-26 -2 H-8 M8 -10 H26 M8 -2 H26" stroke="#F28C28" stroke-width="3" stroke-linecap="round"/></g>'
+    if sac_tip == "uzun":
+        sac_ust = f'<path d="M-36 -150 Q-40 -196 0 -200 Q40 -196 36 -150 L40 -112 Q30 -118 28 -140 Q0 -160 -28 -140 Q-30 -118 -40 -112 Z" fill="{sac}"/>'
+    elif sac_tip == "topuz":
+        sac_ust = f'<circle cx="0" cy="-206" r="14" fill="{sac}"/><path d="M-36 -150 Q-38 -196 0 -198 Q38 -196 36 -150 Q20 -176 -8 -172 Q-28 -168 -36 -150 Z" fill="{sac}"/>'
+    else:
+        sac_ust = f'<path d="M-36 -150 Q-40 -198 0 -200 Q40 -198 36 -150 Q26 -172 4 -170 Q-6 -180 -20 -170 Q-30 -166 -36 -150 Z" fill="{sac}"/>'
+    g = f"""<g transform="translate({x} {y}) scale({olcek})">
+<ellipse cx="0" cy="4" rx="46" ry="8" fill="#14213D" opacity=".08"/>
+<rect x="-24" y="-52" width="18" height="54" rx="9" fill="#14213D"/><rect x="6" y="-52" width="18" height="54" rx="9" fill="#14213D"/>
+<rect x="-34" y="-108" width="68" height="66" rx="24" fill="{gomlek}"/>
+{kol_sol}{kol_sag}{esya}
+<rect x="-8" y="-122" width="16" height="16" fill="{ten}"/>
+<circle cx="0" cy="-150" r="36" fill="{ten}"/>
+{sac_ust}
+<circle cx="-12" cy="-148" r="4" fill="#14213D"/><circle cx="12" cy="-148" r="4" fill="#14213D"/>
+<circle cx="-21" cy="-136" r="6" fill="#F29C9C" opacity=".6"/><circle cx="21" cy="-136" r="6" fill="#F29C9C" opacity=".6"/>
+<path d="M-10 -132 Q0 -122 10 -132" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</g>"""
+    return g.replace("{t}", ten)
+
+
+def kahraman_cizim():
+    return f"""<svg class="cizim" viewBox="0 0 560 470" role="img" aria-label="Atom Kafa ve kitap okuyan çocuklar">
+<circle cx="290" cy="235" r="205" fill="#FFE2BC"/>
+<circle cx="290" cy="235" r="150" fill="#FFD29A" opacity=".6"/>
+<g class="yuz yuz-1"><circle cx="70" cy="90" r="28" fill="#2F7FD1"/><text x="70" y="101" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="32" fill="#fff">A</text></g>
+<g class="yuz yuz-2"><circle cx="500" cy="80" r="26" fill="#2E9E5B"/><text x="500" y="91" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="30" fill="#fff">3</text></g>
+<g class="yuz yuz-3"><circle cx="520" cy="300" r="22" fill="#8A63D2"/><text x="520" y="310" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="28" fill="#fff">+</text></g>
+<g class="yuz yuz-2"><path d="M40 270 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3 Z" fill="#F2C230"/></g>
+<g class="yuz yuz-1"><path d="M430 30 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 Z" fill="#D64541"/></g>
+<defs><clipPath id="logo-daire"><circle cx="290" cy="130" r="84"/></clipPath></defs><circle cx="290" cy="134" r="86" fill="#14213D" opacity=".08"/><image href="assets/logo.png" x="200" y="40" width="180" height="180" clip-path="url(#logo-daire)"/>
+{cocuk(150, 440, "#F1C29A", "#3B2A20", "#F28C28", "kitap", "uzun", 1.0)}
+{cocuk(300, 452, "#C98B5E", "#1F1A17", "#2F7FD1", "el", "kisa", 1.05)}
+{cocuk(440, 440, "#F6D0AE", "#8A4B22", "#2E9E5B", "kalem", "topuz", .95)}
+</svg>"""
+
+
 def ana_sayfa():
     vitrin = "".join(f"""<a class="yayin" href="urunlerimiz/index.html">{kitap_maket(u)}
 <span class="yayin-sinif">{int(u['sinif'])}. Sınıf · {e(u['ders'])}</span>
 <span class="yayin-ad">{e(u['ad'])}</span>
 <span class="yayin-tur">{e(u['tur'])}</span></a>""" for u in urunler[:4])
     yigin = "".join(kitap_maket(u, f"yigin-{i}") for i, u in enumerate(urunler[:3]))
-    siniflar = "".join(f"""<a class="sinif-satir" href="sinif/{n}/index.html">
-<span class="ss-no">{n}</span><span class="ss-ad">{n}. Sınıf</span><span class="ss-ok">→</span></a>""" for n in range(1, 5))
+    siniflar = "".join(f"""<div class="tur-kart" style="--vurgu:{TUR_RENK[klasor]}"><h3>{e(ad)}</h3><p>{ifade.capitalize()}</p>
+<div class="tur-siniflar">{"".join(f'<a href="{klasor}/{n}/index.html">{n}<small>. sınıf</small></a>' for n in range(1, 5))}</div></div>""" for klasor, ad, _, ifade in TURLER)
+    tanim = {
+        "konu-anlatimi": "Konuyu görsellerle, adım adım ve ayrıntılı anlatan sayfalar.",
+        "defter-notlari": "Çocuğun deftere kolayca yazabileceği kısa ve sade özetler.",
+        "etkinlik-kagitlari": "Kazanımları oyunla buluşturan, renkli ve uygulamalı sayfalar.",
+        "yeni-nesil-sorular": "Okuduğunu anlama ve akıl yürütmeyi geliştiren beceri soruları.",
+        "yaprak-testler": "Her kazanım için ölçme sayfaları; her testte QR ile cevap anahtarı.",
+    }
+    besli = "".join(f'<a class="p-madde" style="--vurgu:{TUR_RENK[kl]}" href="{kl}/index.html"><span class="p-num">0{i}</span><h3>{e(ad)}</h3><p>{tanim[kl]}</p></a>'
+                    for i, (kl, ad, _, _) in enumerate(TURLER, 1))
     govde = f"""
 <section class="p-kahraman"><div class="kapsayici p-kahraman-izgara">
 <div>
 <p class="p-ust">AtomKafa Eğitim</p>
 <h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1>
-<p class="p-giris">İlkokul 1-4. sınıflar için Türkiye Yüzyılı Maarif Modeli'ne uygun etkinlik, yaprak test ve defter notları. Basılı ve PDF olarak.</p>
+<p class="p-giris">İlkokul 1-4. sınıflar için Türkiye Yüzyılı Maarif Modeli'ne uygun konu anlatımı, defter notu, etkinlik kağıdı ve testler. Basılı ve PDF olarak.</p>
 <div class="dugmeler">
 <a class="btn btn-lacivert" href="urunlerimiz/index.html">Kitaplarımızı inceleyin</a>
 <a class="p-link" href="cevap-anahtarlari/index.html">Cevap anahtarları →</a>
 </div>
 </div>
-<div class="p-yigin" aria-hidden="true">{yigin}</div>
+<div class="p-cizim">{kahraman_cizim()}</div>
 </div></section>
 
 <section class="p-serit"><div class="kapsayici p-serit-ic">
@@ -273,12 +354,9 @@ def ana_sayfa():
 <div class="yayin-izgara">{vitrin}</div>
 </div></section>
 
-<section class="p-bolum p-beyaz"><div class="kapsayici p-uclu">
-<div class="p-uclu-baslik"><p class="p-ust">Ürün ailesi</p><h2 class="p-h2">Üç ürün,<br>tek bir yaklaşım.</h2></div>
-<div class="p-madde"><span class="p-num">01</span><h3>Etkinlikler</h3><p>Kazanımları oyunla buluşturan, renkli ve uygulamalı etkinlik sayfaları.</p></div>
-<div class="p-madde"><span class="p-num">02</span><h3>Yaprak Testler</h3><p>Her kazanım için ölçme sayfaları. Her testte kendi cevap anahtarına giden bir QR kod.</p></div>
-<div class="p-madde"><span class="p-num">03</span><h3>Defter Notları</h3><p>Konuları sade, düzenli ve akılda kalıcı biçimde özetleyen notlar.</p></div>
-</div></section>
+<section class="p-bolum p-beyaz"><div class="kapsayici">
+<div class="p-bolum-ust"><div><p class="p-ust">İçeriklerimiz</p><h2 class="p-h2">Beş içerik türü,<br>tek bir yaklaşım.</h2></div></div>
+<div class="p-besli">{besli}</div></div></section>
 
 <section class="p-bolum"><div class="kapsayici p-ikili">
 <div class="p-telefon" aria-hidden="true"><div class="p-telefon-ekran">
@@ -307,9 +385,9 @@ def ana_sayfa():
 </div></section>
 
 <section class="p-bolum p-beyaz"><div class="kapsayici p-ikili p-ikili-ters">
-<div><p class="p-ust">Sınıflar</p><h2 class="p-h2">Sınıfınızı seçin.</h2>
-<p class="p-metin">Her sınıfın ürünlerine ve cevap anahtarlarına tek sayfadan ulaşın.</p></div>
-<div class="sinif-liste">{siniflar}</div>
+<div><p class="p-ust">Ücretsiz PDF'ler</p><h2 class="p-h2">Ne arıyorsunuz?</h2>
+<p class="p-metin">Türü ve sınıfı seçin; indirip hemen yazdırın.</p></div>
+<div class="tur-liste">{siniflar}</div>
 </div></section>
 
 <section class="p-son"><div class="kapsayici p-son-ic">
@@ -343,7 +421,7 @@ def magaza_sayfasi():
 <div class="urun-grup-ust"><h2 class="p-h2"><span class="ug-no">{n}</span>. Sınıf</h2>
 <a class="p-link" href="{n}/index.html">Yalnızca {n}. sınıf →</a></div>{icerik}</section>""")
     govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">Ürünlerimiz</p><h1 class="p-baslik">Ürünlerimiz</h1>
+<p class="p-ust">Kitaplarımız</p><h1 class="p-baslik">Kitaplarımız</h1>
 <p class="p-giris">AtomKafa kitapları, sınıflara göre.</p>
 <div class="filtreler urun-sekmeler">{sekmeler}</div></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{"".join(gruplar)}</div></section>
@@ -358,14 +436,14 @@ def magaza_sayfasi():
   var m = location.hash.match(/sinif-(\\d)/); if (m) sec(m[1]);
 }})();
 </script>"""
-    yaz("urunlerimiz/index.html", sayfa("urunlerimiz/index.html", "Ürünlerimiz", govde, aktif="urun"))
+    yaz("urunlerimiz/index.html", sayfa("urunlerimiz/index.html", "Kitaplarımız", govde, aktif="urun"))
 
     for n in range(1, 5):
         urun = [u for u in urunler if int(u["sinif"]) == n]
         icerik = (f'<div class="urun-izgara">{"".join(urun_karti(u, "../../") for u in urun)}</div>' if urun else
                   '<p class="bos" style="text-align:left">Bu sınıfın kitapları çok yakında.</p>')
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">Ürünlerimiz</p><h1 class="p-baslik">{n}. Sınıf Kitapları</h1>
+<p class="p-ust">Kitaplarımız</p><h1 class="p-baslik">{n}. Sınıf Kitapları</h1>
 <p class="p-giris">AtomKafa {n}. sınıf kitapları.</p></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}
 <p style="margin-top:2.5rem"><a class="p-link" href="../index.html">Tüm kitaplar →</a></p></div></section>"""
@@ -387,70 +465,159 @@ def pdf_satiri(d):
             f'<span class="pdf-eylem">{eylem}</span></a>')
 
 
-def sinif_sayfalari():
-    for n in range(1, 5):
-        pdfler = [d for d in pdf_veri["pdfler"] if int(d["sinif"]) == n]
-        kategoriler = []
-        for kat in pdf_veri["kategoriler"]:
-            ogeler = [d for d in pdfler if d.get("kategori") == kat]
-            if ogeler:
-                satirlar = "".join(pdf_satiri(d) for d in ogeler)
-                icerik = f'<div class="cevap-liste">{satirlar}</div>'
-            else:
-                icerik = '<p class="pdf-yakinda">Çok yakında</p>'
-            kategoriler.append(f'<div class="pdf-kategori"><h3>{e(kat)}</h3>{icerik}</div>')
-        urun_html = f'<div class="pdf-izgara">{"".join(kategoriler)}</div>'
-        satir = []
-        for kitap in veri["kitaplar"]:
-            if int(kitap["sinif"]) != n:
-                continue
-            for t in kitap["testler"]:
-                kod = test_kodu(kitap, t)
-                satir.append(f'''<a class="cevap-satir" href="../../c/{kod}/index.html">
-<span class="cs-kod">{kod}</span><span class="cs-ad">{e(t['baslik'])}<small>{e(kitap['ad'])}</small></span><span class="ss-ok">→</span></a>''')
-        cevap_html = (f'<div class="cevap-liste">{"".join(satir)}</div>' if satir else
-                      '<p class="bos">Bu sınıfın cevap anahtarları kitaplar çıktıkça burada olacak.</p>')
+TURLER = [
+    # klasör, menü adı, pdfler.json "tur" değeri, açıklamadaki ifade
+    ("konu-anlatimi", "Konu Anlatımı", "konu-anlatimi", "konu anlatımı"),
+    ("defter-notlari", "Defter Notları", "defter-notu", "defter notu"),
+    ("etkinlik-kagitlari", "Etkinlik Kağıtları", "etkinlik", "etkinlik kağıdı"),
+    ("yeni-nesil-sorular", "Yeni Nesil Sorular", "yeni-nesil", "yeni nesil soru"),
+    ("yaprak-testler", "Yaprak Testler", "yaprak-test", "yaprak test"),
+]
+# Her içerik türünün kendi rengi (menü noktası, kart şeridi, sınıf düğmeleri)
+TUR_RENK = {
+    "konu-anlatimi": "#F28C28", "defter-notlari": "#2E9E5B", "etkinlik-kagitlari": "#8A63D2",
+    "yeni-nesil-sorular": "#2F7FD1", "yaprak-testler": "#D64541",
+}
+PANOLAR = [
+    ("belirli-gun-ve-haftalar", "Belirli Gün ve Haftalar", "Cumhuriyet Bayramı, Atatürk Haftası, Öğretmenler Günü, 23 Nisan ve daha fazlası için pano malzemeleri."),
+    ("sinif-kurallari", "Sınıf Kuralları", "Sınıf kurallarını çocukların diliyle anlatan renkli afişler."),
+    ("degerler-egitimi", "Değerler Eğitimi", "Saygı, sevgi, sorumluluk ve diğer değerler için aylık pano setleri."),
+    ("aylar-ve-mevsimler", "Aylar ve Mevsimler", "Aylar, mevsimler, hava durumu ve takvim panoları."),
+    ("okuma-kosesi", "Okuma Köşesi", "Okuma takip çizelgeleri ve kitap köşesi süslemeleri."),
+    ("dogum-gunu-panosu", "Doğum Günü Panosu", "Sınıfın doğum günlerini gösteren pano şablonları."),
+]
+CEVAP_TURU = "yaprak-testler"  # kitap testlerinin cevap anahtarı listesi bu sayfalarda durur
+
+
+def yonlendirme(yol, hedef):
+    """Eski adresleri yenisine taşır (basılı bağlantılar ve Google için)."""
+    k = "../" * yol.count("/")
+    yaz(yol, f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={k}{hedef}"><link rel="canonical" href="{BASE_URL}/{hedef.replace('index.html', '')}">
+<title>Yönlendiriliyor…</title></head><body><a href="{k}{hedef}">Devam et</a></body></html>""")
+
+
+def tur_sayfalari():
+    for klasor, ad, tur, ifade in TURLER:
+        kartlar = "".join(f"""<a class="sinif-satir" href="{n}/index.html">
+<span class="ss-no">{n}</span><span class="ss-ad">{n}. Sınıf {e(ad)}</span><span class="ss-ok">→</span></a>""" for n in range(1, 5))
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">Sınıflar</p><h1 class="p-baslik">{n}. Sınıf</h1>
-<p class="p-giris">{n}. sınıf konu anlatımı, etkinlik, yaprak test ve defter notu PDF'leri. Çoğu ücretsiz: tıkla, indir, yazdır.</p></div></section>
-<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici">
-<h2 class="p-h2" style="margin-bottom:2rem">PDF'ler</h2>{urun_html}</div></section>
-<section class="p-bolum p-beyaz"><div class="kapsayici">
-<h2 class="p-h2" style="margin-bottom:2rem">Cevap anahtarları</h2>{cevap_html}</div></section>"""
-        yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf Etkinlik, Yaprak Test ve Defter Notları", govde, aktif="sinif",
-                  aciklama=f"{n}. sınıf ücretsiz etkinlik, yaprak test, defter notu ve konu anlatımı PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. Cevap anahtarları AtomKafa'da."))
+<p class="p-ust">{e(ad)}</p><h1 class="p-baslik">{e(ad)}</h1>
+<p class="p-giris">İlkokul 1-4. sınıflar için Maarif Modeli uyumlu {ifade} PDF'leri. Sınıfını seç.</p></div></section>
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="sinif-liste">{kartlar}</div></div></section>"""
+        yaz(f"{klasor}/index.html", sayfa(f"{klasor}/index.html", f"İlkokul {ad}", govde, aktif=klasor,
+            aciklama=f"İlkokul 1, 2, 3 ve 4. sınıf ücretsiz {ifade} PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır."))
+
+        for n in range(1, 5):
+            ogeler = [d for d in pdf_veri["pdfler"] if int(d["sinif"]) == n and d.get("tur") == tur]
+
+            def liste(ogeler):
+                if not ogeler:
+                    return '<p class="pdf-yakinda">Bu bölüme yakında yeni PDF\'ler eklenecek.</p>'
+                return f'<div class="cevap-liste">{"".join(pdf_satiri(d) for d in ogeler)}</div>'
+
+            icerik = liste(ogeler)
+            ek = ""
+            if klasor == CEVAP_TURU:
+                satir = []
+                for kitap in veri["kitaplar"]:
+                    if int(kitap["sinif"]) != n:
+                        continue
+                    for t in kitap["testler"]:
+                        kod = test_kodu(kitap, t)
+                        satir.append(f'''<a class="cevap-satir" href="../../c/{kod}/index.html">
+<span class="cs-kod">{kod}</span><span class="cs-ad">{e(t['baslik'])}<small>{e(kitap['ad'])}</small></span><span class="ss-ok">→</span></a>''')
+                if satir:
+                    ek = f"""<section class="p-bolum p-beyaz"><div class="kapsayici">
+<h2 class="p-h2" style="margin-bottom:2rem">Kitap testlerinin cevap anahtarları</h2><div class="cevap-liste">{"".join(satir)}</div></div></section>"""
+
+            diger_siniflar = "".join(
+                f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>'
+                for m in range(1, 5))
+            govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
+<p class="p-ust">{e(ad)}</p><h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
+<p class="p-giris">{n}. sınıf {ifade} PDF'leri. Çoğu ücretsiz: tıkla, indir, yazdır.</p>
+<div class="filtreler sinif-gecis">{diger_siniflar}</div></div></section>
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}</div></section>{ek}"""
+            yaz(f"{klasor}/{n}/index.html", sayfa(f"{klasor}/{n}/index.html", f"{n}. Sınıf {ad}", govde, aktif=klasor,
+                aciklama=f"{n}. sınıf ücretsiz {ifade} PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. AtomKafa Eğitim."))
+
+    # Eski "Sınıflar" ve "İletişim" adresleri yeni sayfalara gider.
+    for n in range(1, 5):
+        yonlendirme(f"sinif/{n}/index.html", f"{CEVAP_TURU}/{n}/index.html")
+    yonlendirme("planlar/index.html", "ogretmenler/index.html")
+
+
+def yakinda_kutu(metin):
+    return f'<div class="yakinda"><h3>{metin}</h3><p>Yeni içerikler eklendiğinde Instagram hesabımızdan duyuracağız.</p></div>'
+
+
+def ust_bolum(ust, baslik, giris="", renk=""):
+    stil = f' style="--vurgu:{renk}"' if renk else ""
+    giris = f'<p class="p-giris">{giris}</p>' if giris else ""
+    return f"""<section class="p-sayfa-ust"{stil}><div class="kapsayici">
+<p class="p-ust">{ust}</p><h1 class="p-baslik">{baslik}</h1>{giris}</div></section>"""
 
 
 def bilgi_sayfalari():
-    planlar = """<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">Planlar</p><h1 class="p-baslik">Planlar</h1>
-<p class="p-giris">Öğretmenlerimiz için Maarif Modeli'ne uygun yıllık ve haftalık planlar.</p></div></section>
-<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici">
-<div class="yakinda"><h3>Planlar çok yakında burada.</h3><p>Yeni planlar eklendiğinde Instagram hesabımızdan duyuracağız.</p></div>
-</div></section>"""
-    yaz("planlar/index.html", sayfa("planlar/index.html", "Planlar", planlar, aktif="plan"))
+    # Öğretmenler İçin
+    kartlar = [
+        ("yillik-planlar/index.html", "Yıllık Planlar", "1-4. sınıflar için Maarif Modeli'ne uygun yıllık planlar.", "#2F7FD1"),
+        ("gunluk-planlar/index.html", "Günlük Planlar", "Derse hazır, sade günlük ders planları.", "#2E9E5B"),
+        ("panolar/index.html", "Panolar", "Belirli gün ve haftalar, sınıf kuralları, değerler eğitimi ve daha fazlası.", "#F28C28"),
+    ]
+    izgara = "".join(f'<a class="ogr-kart" style="--vurgu:{r}" href="{h}"><h3>{a}</h3><p>{d}</p><span class="p-link">İncele →</span></a>'
+                     for h, a, d, r in kartlar)
+    govde = ust_bolum("Öğretmenler İçin", "Sınıfınız için<br>hazır kaynaklar.", "Planlar ve pano malzemeleri tek yerde.") + \
+        f'<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici"><div class="ogr-izgara">{izgara}</div></div></section>'
+    yaz("ogretmenler/index.html", sayfa("ogretmenler/index.html", "Öğretmenler İçin", govde, aktif="ogr",
+        aciklama="İlkokul öğretmenleri için Maarif Modeli uyumlu yıllık planlar, günlük planlar ve sınıf panoları."))
 
+    for yol, ad, giris in (("yillik-planlar", "Yıllık Planlar", "1-4. sınıflar için Maarif Modeli'ne uygun yıllık planlar."),
+                           ("gunluk-planlar", "Günlük Planlar", "Derse hazır, sade günlük ders planları.")):
+        siniflar = "".join(f'<span class="sinif-cip">{n}. Sınıf</span>' for n in range(1, 5))
+        govde = ust_bolum("Öğretmenler İçin", ad, giris) + \
+            f'<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="cip-satir">{siniflar}</div>{yakinda_kutu(ad + " çok yakında burada.")}</div></section>'
+        yaz(f"ogretmenler/{yol}/index.html", sayfa(f"ogretmenler/{yol}/index.html", ad, govde, aktif="ogr",
+            aciklama=f"İlkokul 1-4. sınıf {ad.lower()}: Maarif Modeli (TYMM) uyumlu, ücretsiz PDF."))
+
+    renkler = ["#F28C28", "#D64541", "#8A63D2", "#2F7FD1", "#2E9E5B", "#E0A21B"]
+    pano_kart = "".join(f'<a class="ogr-kart" style="--vurgu:{renkler[i % 6]}" href="{pk}/index.html"><h3>{pa}</h3><p>{pd}</p><span class="p-link">İncele →</span></a>'
+                        for i, (pk, pa, pd) in enumerate(PANOLAR))
+    govde = ust_bolum("Öğretmenler İçin", "Panolar", "Sınıf ve okul panoları için yazdırmaya hazır malzemeler.") + \
+        f'<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici"><div class="ogr-izgara">{pano_kart}</div></div></section>'
+    yaz("ogretmenler/panolar/index.html", sayfa("ogretmenler/panolar/index.html", "Panolar", govde, aktif="ogr",
+        aciklama="Belirli gün ve haftalar, sınıf kuralları, değerler eğitimi panoları. İlkokul için ücretsiz PDF."))
+    for i, (pk, pa, pd) in enumerate(PANOLAR):
+        govde = ust_bolum("Panolar", pa, pd, renkler[i % 6]) + \
+            f'<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{yakinda_kutu(pa + " panoları çok yakında burada.")}</div></section>'
+        yaz(f"ogretmenler/panolar/{pk}/index.html", sayfa(f"ogretmenler/panolar/{pk}/index.html", f"{pa} Panosu" if "Pano" not in pa else pa,
+            govde, aktif="ogr", aciklama=f"İlkokul {pa.lower()} panosu: {pd}"))
+
+    # Hakkımızda
+    hak = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+<p class="p-ust">Hakkımızda</p><h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1></div></section>
+<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici p-ikili">
+<div><p class="p-metin" style="margin-top:0">AtomKafa, ilkokul öğrencilerinin merakını canlı tutmak ve öğrenmeyi keyifli hâle getirmek için {e(site['yazar'])} tarafından hazırlanan bir eğitim içerikleri projesidir.</p>
+<p class="p-metin">Tüm konu anlatımı, defter notu, etkinlik kağıdı ve testlerimiz Türkiye Yüzyılı Maarif Modeli öğretim programlarına göre hazırlanır. Her sayfada bir QR kod bulunur; öğrenci cevaplarını kendi kâğıdıyla birebir karşılaştırabilir.</p>
+<p style="margin-top:1.5rem"><a class="btn btn-lacivert" href="../iletisim/index.html">Bizimle iletişime geçin</a></p></div>
+<div><blockquote class="p-alinti" style="text-align:left;margin:0 0 1.2rem">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz.”</blockquote>
+<p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p></div>
+</div></section>"""
+    yaz("hakkimizda/index.html", sayfa("hakkimizda/index.html", "Hakkımızda", hak, aktif="hak"))
+
+    # Bize Ulaşın
     kanallar = []
     if site.get("eposta"):
         kanallar.append(f'<a class="iletisim-kart" href="mailto:{e(site["eposta"])}"><span class="p-ust">E-posta</span><b>{e(site["eposta"])}</b></a>')
     if site.get("instagram"):
         kanallar.append(f'<a class="iletisim-kart" href="{e(site["instagram"])}" rel="noopener"><span class="p-ust">Instagram</span><b>@atomkafatv</b></a>')
     kanallar.append('<a class="iletisim-kart" href="../youtube/index.html"><span class="p-ust">YouTube</span><b>AtomKafa kanalı</b></a>')
-    iletisim = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">İletişim</p><h1 class="p-baslik">Bize ulaşın.</h1>
-<p class="p-giris">Soru, öneri ve toplu sipariş talepleriniz için bize yazabilirsiniz.</p></div></section>
-<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici"><div class="iletisim-izgara">{"".join(kanallar)}</div></div></section>"""
-    yaz("iletisim/index.html", sayfa("iletisim/index.html", "İletişim", iletisim, aktif="iletisim"))
-
-    hak = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<p class="p-ust">Hakkımızda</p><h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1></div></section>
-<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici p-ikili">
-<div><p class="p-metin" style="margin-top:0">AtomKafa, ilkokul öğrencilerinin merakını canlı tutmak ve öğrenmeyi keyifli hâle getirmek için {e(site['yazar'])} tarafından hazırlanan bir eğitim içerikleri projesidir.</p>
-<p class="p-metin">Tüm etkinlik, yaprak test ve defter notlarımız Türkiye Yüzyılı Maarif Modeli öğretim programlarına göre hazırlanır. Her sayfada bir QR kod bulunur; öğrenci cevaplarını kendi kâğıdıyla birebir karşılaştırabilir.</p></div>
-<div><blockquote class="p-alinti" style="text-align:left;margin:0 0 1.2rem">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz.”</blockquote>
-<p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p></div>
-</div></section>"""
-    yaz("hakkimizda/index.html", sayfa("hakkimizda/index.html", "Hakkımızda", hak, aktif="hak"))
+    ilet = ust_bolum("Bize Ulaşın", "Bizimle iletişime<br>geçin.", "Soru, öneri ve iş birliği için bize yazabilirsiniz. Instagram'dan mesaj atmanız en hızlı yol.") + \
+        f'<section class="p-bolum" style="padding-top:2rem"><div class="kapsayici"><div class="iletisim-izgara">{"".join(kanallar)}</div></div></section>'
+    yaz("iletisim/index.html", sayfa("iletisim/index.html", "Bize Ulaşın", ilet, aktif="ilet",
+        aciklama="AtomKafa Eğitim ile iletişime geçin: Instagram, YouTube ve e-posta."))
 
 
 def liste_sayfasi():
@@ -506,7 +673,7 @@ def liste_sayfasi():
 </script>
 """
     yaz("cevap-anahtarlari/index.html",
-        sayfa("cevap-anahtarlari/index.html", "Cevap Anahtarları", govde, aktif="sinif"))
+        sayfa("cevap-anahtarlari/index.html", "Cevap Anahtarları", govde, aktif=CEVAP_TURU))
 
 
 def test_sayfalari():
@@ -546,7 +713,7 @@ def test_sayfalari():
                 icerik = ('<div class="ca-bos"><h2 class="p-h2">Cevap anahtarı çok yakında.</h2>'
                           '<p class="p-metin">Bu testin cevap anahtarını hazırlıyoruz. Lütfen daha sonra tekrar bak.</p></div>')
             govde = f"""<section class="ca-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
 <p class="p-ust">Cevap anahtarı · Test {no}</p>
 <h1 class="ca-baslik">{e(t['baslik'])}</h1>
 <p class="ca-bilgi">{e(bilgi)}</p>
@@ -556,7 +723,7 @@ def test_sayfalari():
 <section class="ca-govde"><div class="kapsayici">{icerik}{gezinme}
 <p class="ca-kitap"><a class="p-link" href="{kitap_link}">{e(kitap['ad'])}: tüm testler →</a></p></div></section>"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{t['baslik']} – Cevap Anahtarı",
-                                             govde, aktif="sinif", aciklama=f"{bilgi} cevap anahtarı"))
+                                             govde, aktif=CEVAP_TURU, aciklama=f"{bilgi} cevap anahtarı"))
 
             # Çözüm videosu
             if vid:
@@ -567,24 +734,24 @@ def test_sayfalari():
                 icerik = ('<div class="ca-bos"><h2 class="p-h2">Çözüm videosu çok yakında.</h2>'
                           '<p class="p-metin">Bu testin çözüm videosunu hazırlıyoruz.</p></div>')
             govde = f"""<section class="ca-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
 <p class="p-ust">Çözüm videosu · Test {no}</p><h1 class="ca-baslik">{e(t['baslik'])}</h1><p class="ca-bilgi">{e(bilgi)}</p>
 <div class="dugmeler ca-eylemler"><a class="btn btn-lacivert" href="../../c/{kod}/index.html">Cevap anahtarı</a></div>
 </div></section>
 <section class="ca-govde"><div class="kapsayici">{icerik}</div></section>"""
             yaz(f"v/{kod}/index.html", sayfa(f"v/{kod}/index.html", f"{t['baslik']} – Çözüm Videosu",
-                                             govde, aktif="sinif", aciklama=f"{bilgi} çözüm videosu"))
+                                             govde, aktif=CEVAP_TURU, aciklama=f"{bilgi} çözüm videosu"))
 
             satirlar.append(f"""<a class="cevap-satir" href="../../c/{kod}/index.html">
 <span class="cs-kod">Test {no}</span><span class="cs-ad">{e(t['baslik'])}<small>{'Cevap anahtarı hazır' if t.get('pdf') else 'Çok yakında'}</small></span><span class="ss-ok">→</span></a>""")
 
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../sinif/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf</a></nav>
+<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a></nav>
 <p class="p-ust">{kitap['sinif']}. Sınıf · {e(kitap['ders'])}</p><h1 class="p-baslik">{e(kitap['ad'])}</h1>
 <p class="p-giris">Testi seç, cevap anahtarını aç.</p></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="cevap-liste">{''.join(satirlar)}</div></div></section>"""
         yaz(f"k/{kitap['kod']}/index.html",
-            sayfa(f"k/{kitap['kod']}/index.html", kitap["ad"], govde, aktif="sinif"))
+            sayfa(f"k/{kitap['kod']}/index.html", kitap["ad"], govde, aktif=CEVAP_TURU))
 
 
 def qr_kodlari():
@@ -652,7 +819,11 @@ def diger():
         yaz("CNAME", ALAN + "\n")
     yaz(".nojekyll", "")
     yaz("robots.txt", f"User-agent: *\nDisallow: /qr/\nSitemap: {BASE_URL}/sitemap.xml\n")
-    urller = ["/", "/urunlerimiz/"] + [f"/urunlerimiz/{n}/" for n in range(1, 5)] + [ "/cevap-anahtarlari/", "/planlar/", "/iletisim/", "/hakkimizda/"] + [f"/sinif/{n}/" for n in range(1, 5)]
+    urller = (["/", "/urunlerimiz/"] + [f"/urunlerimiz/{n}/" for n in range(1, 5)]
+              + [u for klasor, _, _, _ in TURLER for u in [f"/{klasor}/"] + [f"/{klasor}/{n}/" for n in range(1, 5)]]
+              + ["/cevap-anahtarlari/", "/ogretmenler/", "/ogretmenler/yillik-planlar/", "/ogretmenler/gunluk-planlar/",
+                 "/ogretmenler/panolar/"] + [f"/ogretmenler/panolar/{pk}/" for pk, _, _ in PANOLAR]
+              + ["/hakkimizda/", "/iletisim/"])
     for kitap in veri["kitaplar"]:
         urller.append(f"/k/{kitap['kod']}/")
         for t in kitap["testler"]:
@@ -682,7 +853,7 @@ def main():
     shutil.copytree(SRC, DIST)
     ana_sayfa()
     magaza_sayfasi()
-    sinif_sayfalari()
+    tur_sayfalari()
     bilgi_sayfalari()
     liste_sayfasi()
     test_sayfalari()
