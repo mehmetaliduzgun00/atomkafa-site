@@ -160,6 +160,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <link rel="apple-touch-icon" href="{k}assets/apple-touch-icon.png">
 {FONT}
 <link rel="stylesheet" href="{k}assets/style.css">
+<script data-goatcounter="https://atomkafa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="ust"><div class="kapsayici ust-ic">
