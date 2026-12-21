@@ -233,7 +233,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <a class="ulas-dugme" href="{k}iletisim/index.html">Bize Ulaşın</a></div>
 </div>
 <div class="taban-alt"><span>© 2026 {e(site['site_adi'])} · {e(site['yazar'])} — Tüm hakları saklıdır.</span>
-<nav class="yasal" aria-label="Alt bağlantılar"><a href="{k}hakkimizda/index.html">Hakkımızda</a><a href="{k}iletisim/index.html">İletişim</a></nav></div>
+<nav class="yasal" aria-label="Alt bağlantılar"><a href="{k}hakkimizda/index.html">Hakkımızda</a><a href="{k}kullanim-kosullari/index.html">Kullanım Koşulları</a><a href="{k}gizlilik/index.html">Gizlilik</a><a href="{k}cerezler/index.html">Çerezler</a></nav></div>
 </footer>
 <a class="basa-don" href="#"><span aria-hidden="true">↑</span>Başa dön</a>
 </body>
@@ -716,6 +716,42 @@ def bilgi_sayfalari():
         aciklama="AtomKafa Eğitim ile iletişime geçin: Instagram, YouTube ve e-posta."))
 
 
+YASAL_TARIH = "22 Aralık 2026"
+YASAL = [
+    ("kullanim-kosullari", "Kullanım Koşulları", "atomkafatv.com'daki içeriklerin kullanım koşulları.", [
+        ("1. Kullanım amacı", ["Sitedeki konu anlatımı, defter notu, etkinlik kağıdı, test ve diğer içerikler kişisel kullanım ve sınıf içi eğitim için ücretsiz olarak sunulur.",
+                               "Öğretmenler içerikleri kendi sınıflarında çoğaltıp dağıtabilir; veliler kendi çocukları için yazdırabilir.",
+                               "İçeriklerin satılması, ücretli olarak dağıtılması, başka sitelerde, uygulamalarda veya sosyal medya hesaplarında dosya olarak yeniden yayımlanması yasaktır."]),
+        ("2. Fikri mülkiyet", ["Sitedeki tüm metin, görsel, çizim ve dokümanların telif hakları 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında {yazar}'e aittir.",
+                               "İçerikler hakkında paylaşım yaparken atomkafatv.com adresini kaynak olarak göstermeniz rica edilir. Dosyanın kendisi yerine sayfanın bağlantısını paylaşabilirsiniz."]),
+        ("3. Sorumluluk", ["İçerikler özenle hazırlanır ve kontrol edilir. Yine de bir hata fark ederseniz Bize Ulaşın sayfasından bildirmeniz bizi çok mutlu eder.",
+                           "Siteden verilen dış bağlantıların (YouTube, Instagram vb.) içeriğinden ilgili platformlar sorumludur."]),
+        ("4. Değişiklikler", ["Bu koşullar gerektiğinde güncellenebilir. Güncel hâli her zaman bu sayfadadır."]),
+    ]),
+    ("gizlilik", "Gizlilik Politikası", "atomkafatv.com'un kişisel verilere yaklaşımı ve KVKK aydınlatma metni.", [
+        ("Kısaca", ["atomkafatv.com'da üyelik, form veya ödeme yoktur. Sizden ad, e-posta, telefon gibi bir bilgi istemeyiz ve toplamayız."]),
+        ("Ziyaret istatistikleri", ["Kaç kişinin hangi sayfaları ziyaret ettiğini görmek için GoatCounter adlı istatistik aracını kullanıyoruz. GoatCounter çerez kullanmaz ve sizi kişi olarak tanımaz; yalnızca sayfa adı, ziyaretin nereden geldiği, ülke/şehir ve cihaz türü gibi toplu bilgileri gösterir.",
+                                    "Reklam veya kişiye özel takip aracı kullanmıyoruz."]),
+        ("Barındırma ve yazı tipleri", ["Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts'tan yüklenir. Bu hizmetler, her web sitesinde olduğu gibi, sayfayı size ulaştırabilmek için IP adresiniz gibi teknik bilgileri kendi gizlilik politikalarına göre işleyebilir."]),
+        ("Haklarınız", ["6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızla ilgili her türlü soru için Bize Ulaşın sayfasındaki kanallardan bize yazabilirsiniz."]),
+    ]),
+    ("cerezler", "Çerez Politikası", "atomkafatv.com çerez kullanır mı?", [
+        ("Çerez nedir?", ["Çerez, bir sitenin tarayıcınıza bıraktığı küçük bir metin dosyasıdır. Genellikle oturum açık tutmak, tercihleri hatırlamak veya reklam ve takip amacıyla kullanılır."]),
+        ("Sitemiz çerez kullanmaz", ["atomkafatv.com hiçbir çerez yerleştirmez. Ziyaret istatistikleri için kullandığımız GoatCounter da çerezsiz çalışır. Bu yüzden sitemizde çerez onay penceresi göstermiyoruz."]),
+        ("Değişiklikler", ["İleride çerez kullanan bir araç eklersek bu sayfayı güncelleyecek ve sizden onay isteyeceğiz."]),
+    ]),
+]
+
+
+def yasal_sayfalar():
+    for yol, baslik, aciklama, bolumler in YASAL:
+        icerik = "".join(f"<h2>{b}</h2>" + "".join(f"<p>{e(x.format(yazar=site['yazar']))}</p>" for x in paragraflar)
+                         for b, paragraflar in bolumler)
+        govde = ust_bolum("AtomKafa Eğitim", baslik, f"Son güncelleme: {YASAL_TARIH}") + \
+            f'<section class="p-bolum" style="padding-top:1rem"><div class="kapsayici"><article class="yasal-metin">{icerik}</article></div></section>'
+        yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", baslik, govde, aciklama=aciklama))
+
+
 def liste_sayfasi():
     kartlar = []
     for kitap in veri["kitaplar"]:
@@ -942,7 +978,7 @@ def diger():
               + [u for klasor, _, _, _ in TURLER for u in [f"/{klasor}/"] + [f"/{klasor}/{n}/" for n in range(1, 5)]]
               + ["/cevap-anahtarlari/", "/ogretmenler/", "/ogrenciler/"] + [f"/sinif/{n}/" for n in range(1, 5)]
               + [f"/ogretmenler/{y}/" for y, *_ in OGRETMEN_SAYFALARI] + [f"/ogrenciler/{y}/" for y, *_ in OGRENCI_SAYFALARI]
-              + ["/hakkimizda/", "/iletisim/"])
+              + ["/hakkimizda/", "/iletisim/"] + [f"/{y}/" for y, *_ in YASAL])
     for kitap in veri["kitaplar"]:
         urller.append(f"/k/{kitap['kod']}/")
         for t in kitap["testler"]:
@@ -974,6 +1010,7 @@ def main():
     magaza_sayfasi()
     tur_sayfalari()
     bilgi_sayfalari()
+    yasal_sayfalar()
     liste_sayfasi()
     test_sayfalari()
     qr_kodlari()
