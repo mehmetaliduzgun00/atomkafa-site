@@ -229,7 +229,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
     kutu.hidden = false; girdi.focus();
     if (!dizin) fetch(kok + "arama.json").then(function (r) {{ return r.json(); }}).then(function (j) {{ dizin = j; goster(); }});
   }}
-  document.querySelectorAll(".ara-ac").forEach(function (b) {{ b.addEventListener("click", ac); }});
+  document.addEventListener("click", function (ev) {{ if (ev.target.closest(".ara-ac")) ac(); }});
   document.querySelector(".arama-kapat").addEventListener("click", function () {{ kutu.hidden = true; }});
   kutu.addEventListener("click", function (ev) {{ if (ev.target === kutu) kutu.hidden = true; }});
   document.addEventListener("keydown", function (ev) {{ if (ev.key === "Escape") kutu.hidden = true; }});
@@ -242,7 +242,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <svg class="taban-dalga" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C240 0 480 56 720 30S1200 4 1440 34V60Z"/></svg>
 <footer class="taban"><div class="taban-ust">
 <div class="taban-marka"><img src="{k}assets/logo.png" alt="" width="84" height="84" loading="lazy"><div><b>AtomKafa Eğitim</b>
-<p>Merak eden çocuklar, emek veren öğretmenler ve evde destek olan veliler için hazırlanan, Maarif Modeli uyumlu ücretsiz eğitim içerikleri.</p></div></div>
+<p>Merak eden çocuklar, emek veren öğretmenler ve evde destek olan veliler için hazırlanan, Maarif Modeli uyumlu ücretsiz eğitim içerikleri, eğlenceli etkinlikler ve çok yakında oyunlar.</p></div></div>
 <div class="taban-sag"><h4>Bizi takip edin</h4><div class="sosyal">
 <a href="{e(site.get('instagram') or '#')}" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
 <a href="{e(site.get('youtube') or k + 'youtube/index.html')}" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#DCE7F7"/></svg></a></div>
@@ -313,170 +313,93 @@ def urun_karti(u, k=""):
 <div class="urun-alt"><span class="fiyat">{fiyat}</span>{dugme}</div></div></article>"""
 
 
-def kitap_maket(u, sinif_ek=""):
-    """Kapağı ve sırtı olan üç boyutlu kitap maketi (gerçek kapak görseli gelince değişir)."""
-    return f"""<div class="kitap {sinif_ek}"><div class="kitap-ic kapak-{e(u['renk'])}">
-<span class="km-ust">AtomKafa Eğitim</span>
-<span class="km-sinif">{int(u['sinif'])}<small>. sınıf</small></span>
-<span class="km-ad">{e(u['ad'])}</span>
-<span class="km-tur">{e(u['tur'])} · {e(u['ders'])}</span>
-<img class="km-logo" src="assets/logo.png" alt=""></div></div>"""
+# Ana sayfadaki sınıf kartları: zemin, kenar, yazı rengi
+SINIF_KART = {1: ("#FFEEDB", "#FFD8B0", "#B85A08"), 2: ("#E6EEFD", "#C9DCFB", "#2459B8"),
+              3: ("#E6F6ED", "#C1E9D3", "#1C7A4C"), 4: ("#F0EAFB", "#DED1F7", "#6640B0")}
+KITAP_KART = {1: ("#F28C28", "#14213D"), 2: ("#D64541", "#fff"), 3: ("#14213D", "#fff"), 4: ("#E8B425", "#14213D")}
+BUYUTEC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#F28C28" stroke-width="2.6"/><path d="M15.5 15.5 L21 21" stroke="#F28C28" stroke-width="2.6" stroke-linecap="round"/></svg>'
+_qr_kose = lambda x, y: f'<path d="M{x} {y}h28v28h-28z" fill="none" stroke="#14213D" stroke-width="8"/><path d="M{x+9} {y+9}h10v10h-10z"/>'
+QR_SIMGE = f'<svg viewBox="0 0 120 120" fill="#14213D" aria-hidden="true">{_qr_kose(8,8)}{_qr_kose(84,8)}{_qr_kose(8,84)}<path d="M52 6h10v10H52zM62 20h10v12H62zM50 38h12v10H50zM6 52h12v10H6zM26 50h12v10H26zM44 56h12v12H44zM64 50h10v10H64zM84 52h10v12H84zM102 50h12v10h-12zM54 74h12v10H54zM74 68h12v12H74zM94 74h20v10H94zM50 94h10v20H50zM68 90h12v10H68zM86 94h12v10H86zM102 100h12v14h-12zM74 106h14v8H74z"/></svg>'
 
 
-
-def cocuk(x, y, ten, sac, gomlek, poz="kitap", sac_tip="kisa", olcek=1.0):
-    """Basit, düz çizim bir çocuk karakteri (SVG grubu). x,y = ayakların ortası."""
-    kol_sol = '<path d="M-30 -92 Q-52 -60 -40 -40" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
-    if poz == "el":      # el kaldırıyor
-        kol_sag = '<path d="M30 -92 Q52 -130 44 -170" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="44" cy="-174" r="9" fill="{t}"/>'
-        esya = ""
-    elif poz == "kalem":
-        kol_sag = '<path d="M30 -92 Q58 -78 62 -56" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
-        esya = '<g transform="translate(64 -60) rotate(-30)"><rect x="-5" y="-38" width="10" height="44" rx="2" fill="#F2C230"/><path d="M-5 6 L0 18 L5 6 Z" fill="#F5D9B0"/><rect x="-5" y="-44" width="10" height="7" rx="2" fill="#D64541"/></g>'
-    else:                # kitap tutuyor
-        kol_sol = '<path d="M-30 -92 Q-40 -64 -16 -58" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
-        kol_sag = '<path d="M30 -92 Q40 -64 16 -58" stroke="{t}" stroke-width="13" stroke-linecap="round" fill="none"/>'
-        esya = '<g transform="translate(0 -62)"><path d="M-34 -22 L0 -16 L34 -22 L34 14 L0 20 L-34 14 Z" fill="#fff" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/><path d="M0 -16 V20" stroke="#14213D" stroke-width="3"/><path d="M-26 -10 H-8 M-26 -2 H-8 M8 -10 H26 M8 -2 H26" stroke="#F28C28" stroke-width="3" stroke-linecap="round"/></g>'
-    if sac_tip == "uzun":
-        sac_ust = f'<path d="M-36 -150 Q-40 -196 0 -200 Q40 -196 36 -150 L40 -112 Q30 -118 28 -140 Q0 -160 -28 -140 Q-30 -118 -40 -112 Z" fill="{sac}"/>'
-    elif sac_tip == "topuz":
-        sac_ust = f'<circle cx="0" cy="-206" r="14" fill="{sac}"/><path d="M-36 -150 Q-38 -196 0 -198 Q38 -196 36 -150 Q20 -176 -8 -172 Q-28 -168 -36 -150 Z" fill="{sac}"/>'
-    else:
-        sac_ust = f'<path d="M-36 -150 Q-40 -198 0 -200 Q40 -198 36 -150 Q26 -172 4 -170 Q-6 -180 -20 -170 Q-30 -166 -36 -150 Z" fill="{sac}"/>'
-    g = f"""<g transform="translate({x} {y}) scale({olcek})">
-<ellipse cx="0" cy="4" rx="46" ry="8" fill="#14213D" opacity=".08"/>
-<rect x="-24" y="-52" width="18" height="54" rx="9" fill="#14213D"/><rect x="6" y="-52" width="18" height="54" rx="9" fill="#14213D"/>
-<rect x="-34" y="-108" width="68" height="66" rx="24" fill="{gomlek}"/>
-{kol_sol}{kol_sag}{esya}
-<rect x="-8" y="-122" width="16" height="16" fill="{ten}"/>
-<circle cx="0" cy="-150" r="36" fill="{ten}"/>
-{sac_ust}
-<circle cx="-12" cy="-148" r="4" fill="#14213D"/><circle cx="12" cy="-148" r="4" fill="#14213D"/>
-<circle cx="-21" cy="-136" r="6" fill="#F29C9C" opacity=".6"/><circle cx="21" cy="-136" r="6" fill="#F29C9C" opacity=".6"/>
-<path d="M-10 -132 Q0 -122 10 -132" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-</g>"""
-    return g.replace("{t}", ten)
-
-
-def kahraman_cizim():
-    return f"""<svg class="cizim" viewBox="0 0 560 470" role="img" aria-label="Atom Kafa ve kitap okuyan çocuklar">
-<circle cx="290" cy="235" r="205" fill="#FFE2BC"/>
-<circle cx="290" cy="235" r="150" fill="#FFD29A" opacity=".6"/>
-<g class="yuz yuz-1"><circle cx="70" cy="90" r="28" fill="#2F7FD1"/><text x="70" y="101" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="32" fill="#fff">A</text></g>
-<g class="yuz yuz-2"><circle cx="500" cy="80" r="26" fill="#2E9E5B"/><text x="500" y="91" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="30" fill="#fff">3</text></g>
-<g class="yuz yuz-3"><circle cx="520" cy="300" r="22" fill="#8A63D2"/><text x="520" y="310" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="28" fill="#fff">+</text></g>
-<g class="yuz yuz-2"><path d="M40 270 l9 18 20 3 -14 14 3 20 -18 -9 -18 9 3 -20 -14 -14 20 -3 Z" fill="#F2C230"/></g>
-<g class="yuz yuz-1"><path d="M430 30 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 Z" fill="#D64541"/></g>
-<defs><clipPath id="logo-daire"><circle cx="290" cy="130" r="84"/></clipPath></defs><circle cx="290" cy="134" r="86" fill="#14213D" opacity=".08"/><image href="assets/logo.png" x="200" y="40" width="180" height="180" clip-path="url(#logo-daire)"/>
-{cocuk(150, 440, "#F1C29A", "#3B2A20", "#F28C28", "kitap", "uzun", 1.0)}
-{cocuk(300, 452, "#C98B5E", "#1F1A17", "#2F7FD1", "el", "kisa", 1.05)}
-{cocuk(440, 440, "#F6D0AE", "#8A4B22", "#2E9E5B", "kalem", "topuz", .95)}
-</svg>"""
-
-
-def daire_logo(k):
-    """Atom Kafa logosu; çevresinde el yazısıyla dairesel 'AtomKafa Eğitim' yazısı."""
-    return f"""<svg class="daire-logo" viewBox="0 0 200 200" role="img" aria-label="AtomKafa Eğitim ana sayfa">
-<defs><path id="logo-yol" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
-<clipPath id="logo-kirp"><circle cx="100" cy="100" r="55"/></clipPath></defs>
-<circle cx="100" cy="100" r="97" fill="#fff"/><circle cx="100" cy="100" r="97" fill="none" stroke="#F28C28" stroke-width="4"/>
-<text font-family="Caveat, cursive" font-weight="700" font-size="31" fill="#14213D" letter-spacing="1">
-<textPath href="#logo-yol" textLength="470" lengthAdjust="spacing">AtomKafa Eğitim ✦ AtomKafa Eğitim ✦</textPath></text>
-<circle cx="100" cy="100" r="56" fill="#FDEFD6"/><image href="{k}assets/logo.png" x="28" y="28" width="144" height="144" clip-path="url(#logo-kirp)"/>
-</svg>"""
+def son_eklenenler(adet=4):
+    """pdfler.json'daki en yeni PDF'ler. Hiç PDF yoksa boş döner ve bölüm ana sayfada görünmez.
+    Sıra: "tarih" (YYYY-AA-GG) yeniden eskiye; tarihi olmayanlar sonda, dosyada en alttaki önce."""
+    turler = {t: (kl, ad) for kl, ad, t, _ in TURLER}
+    ogeler = [d for d in reversed(pdf_veri["pdfler"]) if d.get("tur") in turler]
+    ogeler.sort(key=lambda d: d.get("tarih", ""), reverse=True)
+    satirlar = []
+    for d in ogeler[:adet]:
+        kl, ad = turler[d["tur"]]
+        alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders", ""), ad) if x)
+        satirlar.append(f'<a class="as-satir" href="{kl}/{int(d["sinif"])}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>'
+                        f'<span><b>{e(d["ad"])}</b><small>{e(alt)}</small></span><em data-tarih="{e(d.get("tarih", ""))}" hidden>Yeni</em></a>')
+    return "".join(satirlar)
 
 
 def ana_sayfa():
-    vitrin = "".join(f"""<a class="yayin" href="urunlerimiz/index.html">{kitap_maket(u)}
-<span class="yayin-sinif">{int(u['sinif'])}. Sınıf · {e(u['ders'])}</span>
-<span class="yayin-ad">{e(u['ad'])}</span>
-<span class="yayin-tur">{e(u['tur'])}</span></a>""" for u in urunler[:4])
-    yigin = "".join(kitap_maket(u, f"yigin-{i}") for i, u in enumerate(urunler[:3]))
-    siniflar = "".join(f"""<div class="tur-kart" style="--vurgu:{TUR_RENK[klasor]}"><h3>{e(ad)}</h3><p>{ifade.capitalize()}</p>
-<div class="tur-siniflar">{"".join(f'<a href="{klasor}/{n}/index.html">{n}<small>. sınıf</small></a>' for n in range(1, 5))}</div></div>""" for klasor, ad, _, ifade in TURLER)
-    tanim = {
-        "konu-anlatimi": "Konuyu görsellerle, adım adım ve ayrıntılı anlatan sayfalar.",
-        "defter-notlari": "Çocuğun deftere kolayca yazabileceği kısa ve sade özetler.",
-        "etkinlik-kagitlari": "Kazanımları oyunla buluşturan, renkli ve uygulamalı sayfalar.",
-        "yeni-nesil-sorular": "Okuduğunu anlama ve akıl yürütmeyi geliştiren beceri soruları.",
-        "yaprak-testler": "Her kazanım için ölçme sayfaları; her testte QR ile cevap anahtarı.",
-    }
-    besli = "".join(f'<a class="p-madde" style="--vurgu:{TUR_RENK[kl]}" href="{kl}/index.html"><span class="p-num">0{i}</span><h3>{e(ad)}</h3><p>{tanim[kl]}</p></a>'
-                    for i, (kl, ad, _, _) in enumerate(TURLER, 1))
-    govde = f"""
-<section class="p-kahraman bant-desen"><div class="kapsayici p-kahraman-izgara">
-<div>
-<p class="p-ust">AtomKafa Eğitim</p>
-<h1 class="p-baslik">Merakla öğrenen<br>çocuklar için.</h1>
-<p class="p-giris">İlkokul 1-4. sınıflar için Türkiye Yüzyılı Maarif Modeli'ne uygun konu anlatımı, defter notu, etkinlik kağıdı ve testler. Basılı ve PDF olarak.</p>
-<div class="dugmeler">
-<a class="btn btn-lacivert" href="urunlerimiz/index.html">Kitaplarımızı inceleyin</a>
-<a class="p-link" href="cevap-anahtarlari/index.html">Cevap anahtarları →</a>
+    siniflar = "".join(
+        f'<div class="as-sinif" style="--z:{z};--k:{kenar};--y:{yazi}"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
+        + "".join(f'<a class="as-oge" href="{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>' for kl, ad, _, _ in TURLER)
+        + f'<a class="as-tum" href="sinif/{n}/index.html">Tümünü gör →</a></div>' for n, (z, kenar, yazi) in SINIF_KART.items())
+
+    def satirlar(klasor, ogeler):
+        return "".join(f'<a class="as-satir" href="{klasor}/{y}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span></a>'
+                       for y, ad, sm, pr, alt in ogeler)
+
+    ek = "".join(
+        f'<div class="as-k as-ek" style="background:{zemin}"><i>{sm}</i><span><b>{ad}</b><small>{alt}</small><span class="as-ek-s">'
+        + "".join(f'<a href="ek-calismalar/{y}/{n}/index.html" aria-label="{n}. Sınıf {ad}">{n}</a>' for n in range(1, 5))
+        + '</span></span></div>' for (y, ad, sm, _, alt), zemin in zip(EK_CALISMALAR, ("#F0EAFB", "#E6F6ED", "#F3F7FF")))
+    kitaplar = "".join(f'<a class="as-kitap" style="background:{z};color:{y}" href="urunlerimiz/{n}/index.html"><small>AtomKafa Eğitim</small>'
+                       f'<strong>{n}<span>. sınıf</span></strong><b>Kitapları</b></a>' for n, (z, y) in KITAP_KART.items())
+    son = son_eklenenler()
+    son_kart = (f'<div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son eklenenler</h2><div class="as-liste">{son}</div></div>'
+                if son else "")
+    govde = f"""<div class="as">
+<section class="as-giris"><div class="kapsayici"><p class="as-ust">İLKOKUL 1-4 · MAARİF MODELİ</p>
+<h1>Sınıfını seç,<br>hemen başla.</h1>
+<p>Ders de var, eğlence de: konu anlatımı, defter notu, etkinlik, test, boyama sayfaları ve çok yakında oyunlar. Çoğu ücretsiz.</p>
+<button class="as-ara ara-ac" type="button">{BUYUTEC}Ne arıyorsun? ör. 3. sınıf yaprak test</button></div></section>
+<section class="kapsayici as-siniflar" aria-label="Sınıflar">{siniflar}</section>
+<section class="as-bant"><div class="kapsayici as-moz">
+{son_kart}
+<div class="as-k {"as-5" if son else "as-12"} as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
+<div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div>
+<form class="as-kod" action="#" autocomplete="off"><label for="test-kodu">QR'ın altındaki kodu da yazabilirsin</label>
+<div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button type="submit">Aç</button></div>
+<p class="as-kod-yok" role="status" hidden>Bu kodu bulamadık. QR'ın altındaki kodu bir daha kontrol eder misin?</p></form></div>
+<div class="as-k as-7 as-ogr"><p class="as-ust" style="color:#2459B8">ÖĞRETMENLER İÇİN</p><h2>Planlar ve panolar</h2>
+<div class="as-liste as-iki">{satirlar("ogretmenler", OGRETMEN_SAYFALARI)}</div></div>
+<div class="as-k as-5 as-ogc"><p class="as-ust">ÖĞRENCİLER İÇİN</p><h2>Boya, oyna, öğren</h2>
+<div class="as-liste">{satirlar("ogrenciler", OGRENCI_SAYFALARI)}</div></div>
+{ek}
+</div></section>
+<section class="as-kitaplar"><div class="kapsayici"><div class="as-bas"><div><p class="as-ust">KİTAPLARIMIZ</p><h2>Sınıfta ve evde güvenle</h2></div>
+<a href="urunlerimiz/index.html">Tümünü gör →</a></div><div class="as-kiz">{kitaplar}</div></div></section>
+<section class="kapsayici as-takip"><div class="as-takip-yazi"><h2>Yeni içerikleri ilk sen gör.</h2><p>Instagram ve YouTube'da @atomkafatv</p></div>
+<div><a href="{e(site.get('instagram') or '#')}" rel="noopener">Instagram</a><a href="{e(site.get('youtube') or 'youtube/index.html')}" rel="noopener">YouTube</a></div></section>
 </div>
-</div>
-<div class="p-cizim">{kahraman_cizim()}</div>
-</div></section>
-
-<section class="p-serit"><div class="kapsayici p-serit-ic">
-<span>Maarif Modeli uyumlu</span><span>1-4. sınıf</span><span>QR ile cevap anahtarı</span><span>Basılı ve PDF</span>
-</div></section>
-
-<section class="p-bolum"><div class="kapsayici">
-<div class="p-bolum-ust"><div><p class="p-ust">Kitaplarımız</p><h2 class="p-h2">Sınıfta ve evde<br>güvenle kullanılan kaynaklar</h2></div>
-<a class="p-link" href="urunlerimiz/index.html">Tümünü gör →</a></div>
-<div class="yayin-izgara">{vitrin}</div>
-</div></section>
-
-<section class="p-bolum p-beyaz"><div class="kapsayici">
-<div class="p-bolum-ust"><div><p class="p-ust">İçeriklerimiz</p><h2 class="p-h2">Beş içerik türü,<br>tek bir yaklaşım.</h2></div></div>
-<div class="p-besli">{besli}</div></div></section>
-
-<section class="p-bolum bant-mavi"><div class="kapsayici p-ikili">
-<div class="p-telefon" aria-hidden="true"><div class="p-telefon-ekran">
-<div class="pt-ust">atomkafatv.com</div>
-<div class="pt-sayfa"><span class="pt-baslik"></span><span class="pt-satir"></span><span class="pt-satir kisa"></span>
-<span class="pt-kutu"><i></i><i class="y"></i><i></i><i></i></span><span class="pt-satir"></span>
-<span class="pt-kutu"><i></i><i></i><i class="y"></i><i></i></span><span class="pt-satir kisa"></span>
-<span class="pt-kutu"><i class="y"></i><i></i><i></i><i></i></span></div>
-</div></div>
-<div>
-<p class="p-ust">Cevap anahtarı</p>
-<h2 class="p-h2">Okut, karşılaştır,<br>öğren.</h2>
-<p class="p-metin">Her sayfanın üzerindeki QR kod, o sayfanın cevapları yeşille işlenmiş hâlini telefonda açar. Öğrenci kendi kâğıdını birebir karşılaştırır; veli ve öğretmen kontrolü saniyeler sürer.</p>
-<form class="p-kod" action="#" autocomplete="off">
-<label for="test-kodu">QR'ın altındaki kod</label>
-<div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button class="btn btn-lacivert" type="submit">Aç</button></div>
-</form>
-</div>
-</div></section>
-
-<section class="p-bolum p-alinti-bolum bant-yesil"><div class="kapsayici">
-<p class="p-ust">Hakkımızda</p>
-<blockquote class="p-alinti">“Çocuklara ezberlemeyi değil, merak etmeyi öğretmek istiyoruz. Her sayfayı bir öğrencinin gözünden, bir öğretmenin titizliğiyle hazırlıyoruz.”</blockquote>
-<p class="p-imza"><b>{e(site['yazar'])}</b><br>AtomKafa Eğitim</p>
-<p style="margin-top:1.5rem"><a class="p-link" href="hakkimizda/index.html">Hakkımızda →</a></p>
-</div></section>
-
-<section class="p-bolum bant-mor"><div class="kapsayici p-ikili p-ikili-ters">
-<div><p class="p-ust">Ücretsiz PDF'ler</p><h2 class="p-h2">Ne arıyorsunuz?</h2>
-<p class="p-metin">Türü ve sınıfı seçin; indirip hemen yazdırın.</p></div>
-<div class="tur-liste">{siniflar}</div>
-</div></section>
-
-<section class="p-son"><div class="kapsayici p-son-ic">
-<h2 class="p-h2">Yeni içeriklerden<br>ilk siz haberdar olun.</h2>
-<div class="dugmeler">
-<a class="btn btn-ana" href="{e(site.get('instagram') or '#')}" rel="noopener">Instagram</a>
-<a class="btn btn-ikincil" href="youtube/index.html">YouTube</a>
-</div></div></section>
-
 <script>
-document.querySelector(".p-kod").addEventListener("submit", function (ev) {{
-  ev.preventDefault();
-  var kod = document.getElementById("test-kodu").value.trim().toLocaleLowerCase("tr")
-    .replace(/ı/g, "i").replace(/\\s+/g, "").replace(/[^a-z0-9-]/g, "");
-  if (kod) location.href = "c/" + kod + "/index.html";
-}});
+(function () {{
+  // "Yeni" rozeti ekleme tarihinden sonra 14 gün görünür
+  document.querySelectorAll(".as-satir em").forEach(function (r) {{
+    var gun = (Date.now() - Date.parse(r.dataset.tarih)) / 864e5;
+    if (gun < 14) r.hidden = false;
+  }});
+  var form = document.querySelector(".as-kod"), yok = form.querySelector(".as-kod-yok");
+  form.addEventListener("submit", function (ev) {{
+    ev.preventDefault();
+    var kod = document.getElementById("test-kodu").value.trim().toLocaleLowerCase("tr")
+      .replace(/ı/g, "i").replace(/\\s+/g, "").replace(/[^a-z0-9-]/g, "");
+    yok.hidden = true;
+    if (!kod) {{ yok.hidden = false; return; }}
+    var adres = "c/" + kod + "/index.html";
+    fetch(adres, {{ method: "HEAD" }}).then(function (y) {{
+      if (y.status === 404) yok.hidden = false; else location.href = adres;
+    }}, function () {{ location.href = adres; }});
+  }});
+}})();
 </script>
 """
     yaz("index.html", sayfa("index.html", "", govde, aktif="ana"))

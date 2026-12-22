@@ -8,7 +8,7 @@ Statik site. `main` dalına her gönderimde GitHub Actions siteyi üretir ve Git
 |---|---|
 | Kitaplar (Ürünlerimiz) | `data/urunler.json` |
 | Testler ve cevap anahtarları | `data/kitaplar.json` + PDF'ler `src/pdf/` |
-| Sınıf PDF'leri | `data/pdfler.json` |
+| Sınıf PDF'leri (ana sayfadaki "Son eklenenler" de buradan gelir; `tarih`: `2026-12-22`) | `data/pdfler.json` |
 | Alan adı, sosyal medya | `data/site.json` |
 
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
