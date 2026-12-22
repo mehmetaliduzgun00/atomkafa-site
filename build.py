@@ -129,8 +129,9 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
                   ANA_BASLIK)
     aciklama = aciklama or VARSAYILAN_ACIKLAMA
     kanonik = BASE_URL + "/" + (yol[:-len("index.html")] if yol.endswith("index.html") else yol)
-    sema = ""
+    sema = yandex = ""
     if yol == "index.html":
+        yandex = '<meta name="yandex-verification" content="e8776f004e4d34c7">'
         sema = ('<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "WebSite",
             "name": site["site_adi"], "alternateName": "AtomKafa", "url": BASE_URL + "/",
@@ -156,6 +157,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <meta property="og:image" content="{BASE_URL}/assets/paylasim.png">
 <meta name="twitter:card" content="summary">
 {sema}
+{yandex}
 {robots}
 <meta name="theme-color" content="#DCE7F7">
 <link rel="icon" href="{k}assets/atomkafa-simge.ico" sizes="16x16 32x32 48x48">
