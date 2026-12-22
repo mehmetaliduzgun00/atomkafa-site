@@ -110,7 +110,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
         f'<div class="mega-sinif" style="--p:{SINIF_PASTEL[n]}"><a class="mega-baslik" href="{k}sinif/{n}/index.html">{n}. Sınıf</a>'
         + "".join(f'<a class="mega-oge" href="{k}{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>'
                   for kl, ad, _, _ in TURLER)
-        + f'<div class="mega-ek" tabindex="0"><span class="mega-oge mega-ek-bas"><i style="background:#FFE3C4">🎁</i>Ek Çalışmalar<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
+        + f'<div class="mega-ek"><span class="mega-oge mega-ek-bas" tabindex="0"><i style="background:#FFE3C4">🎁</i>Ek Çalışmalar<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
         + "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
         + '</div></div></div>' for n in range(1, 5))
     icerik_aktif = aktif in [t[0] for t in TURLER] or aktif in ("sinif", CEVAP_TURU)
@@ -192,6 +192,15 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
       var dd = b.parentNode, acik = !dd.classList.contains("acik");
       document.querySelectorAll(".dd.acik").forEach(function (x) {{ x.classList.remove("acik"); x.firstElementChild.setAttribute("aria-expanded", "false"); }});
       if (acik) {{ dd.classList.add("acik"); b.setAttribute("aria-expanded", "true"); }}
+    }});
+  }});
+  document.querySelectorAll(".mega-ek-bas").forEach(function (b) {{
+    b.setAttribute("role", "button");
+    b.addEventListener("click", function (ev) {{
+      ev.stopPropagation();
+      var ek = b.parentNode;
+      ek.classList.toggle("acik");
+      if (!ek.classList.contains("acik")) ek.blur();
     }});
   }});
   document.addEventListener("click", function (ev) {{

@@ -1027,9 +1027,14 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .mega-ek-alt { display: none; margin: 4px 9px 2px 14px; padding-left: 6px; border-left: 3px solid #F28C28; }
 .mega-ek-alt a { display: block; padding: 6px 8px; border-radius: 10px; text-decoration: none; color: var(--lacivert); font-size: 14px; white-space: nowrap; }
 .mega-ek-alt a:hover { background: #FFF1E2; color: #C9620A; }
-.mega-ek:hover .mega-ek-alt, .mega-ek:focus-within .mega-ek-alt { display: block; }
-.mega-ek:hover .mega-ek-bas, .mega-ek:focus-within .mega-ek-bas { background: #FFE3C4; color: #C9620A; }
-.mega-ek:hover em, .mega-ek:focus-within em { transform: rotate(90deg); }
+.mega-ek.acik .mega-ek-alt { display: block; }
+.mega-ek.acik .mega-ek-bas { background: #FFE3C4; color: #C9620A; }
+.mega-ek.acik em { transform: rotate(90deg); }
+@media (hover: hover) {
+  .mega-ek:hover .mega-ek-alt, .mega-ek:focus-within .mega-ek-alt { display: block; }
+  .mega-ek:hover .mega-ek-bas, .mega-ek:focus-within .mega-ek-bas { background: #FFE3C4; color: #C9620A; }
+  .mega-ek:hover em, .mega-ek:focus-within em { transform: rotate(90deg); }
+}
 .mega-ek-alt { border-left: 0 !important; margin: 4px 9px 2px !important; padding: 0 !important; }
 .mega-ek-alt a { display: flex !important; align-items: center; gap: 8px; background: #fff; margin-top: 6px; font-weight: 700; font-size: 13.5px !important; padding: 6px 7px !important; white-space: nowrap; letter-spacing: -.1px; }
 .mega-ek-alt a i { font-style: normal; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; flex: none; }
