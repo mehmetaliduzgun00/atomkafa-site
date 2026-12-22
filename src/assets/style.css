@@ -1034,3 +1034,8 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .mega-ek-alt a { display: flex !important; align-items: center; gap: 8px; background: #fff; margin-top: 6px; font-weight: 700; font-size: 13.5px !important; padding: 6px 7px !important; white-space: nowrap; letter-spacing: -.1px; }
 .mega-ek-alt a i { font-style: normal; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; flex: none; }
 .mega-ek-alt a { font-size: 13px !important; gap: 6px; padding: 5px 5px !important; } .mega-ek-alt a i { width: 26px; height: 26px; font-size: 14px; } .mega-ek-alt { margin: 4px 7px 2px !important; }
+.ara-simge { padding: 0 !important; line-height: 0; } .ara-simge svg { display: block; margin: 0; }
+/* Mobil menü açıkken üst kısım yapışkan olmasın: uzun menü rahat kaysın */
+@media (max-width:1079px) {
+  .tepe:has(.menuler.acik) { position: relative; }
+}
