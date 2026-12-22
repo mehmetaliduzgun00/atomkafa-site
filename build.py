@@ -242,7 +242,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <svg class="taban-dalga" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C240 0 480 56 720 30S1200 4 1440 34V60Z"/></svg>
 <footer class="taban"><div class="taban-ust">
 <div class="taban-marka"><img src="{k}assets/logo.png" alt="" width="84" height="84" loading="lazy"><div><b>AtomKafa Eğitim</b>
-<p>Merak eden çocuklar, emek veren öğretmenler ve evde destek olan veliler için hazırlanan, Maarif Modeli uyumlu ücretsiz eğitim içerikleri, eğlenceli etkinlikler ve çok yakında oyunlar.</p></div></div>
+<p>Merak eden çocuklar, emek veren öğretmenler ve evde destek olan veliler için hazırlanan, Maarif Modeli uyumlu ücretsiz eğitim içerikleri. Eğlenceli etkinlikler ve keyifli oyunlar yolda!</p></div></div>
 <div class="taban-sag"><h4>Bizi takip edin</h4><div class="sosyal">
 <a href="{e(site.get('instagram') or '#')}" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
 <a href="{e(site.get('youtube') or k + 'youtube/index.html')}" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#DCE7F7"/></svg></a></div>
@@ -322,19 +322,31 @@ _qr_kose = lambda x, y: f'<path d="M{x} {y}h28v28h-28z" fill="none" stroke="#142
 QR_SIMGE = f'<svg viewBox="0 0 120 120" fill="#14213D" aria-hidden="true">{_qr_kose(8,8)}{_qr_kose(84,8)}{_qr_kose(8,84)}<path d="M52 6h10v10H52zM62 20h10v12H62zM50 38h12v10H50zM6 52h12v10H6zM26 50h12v10H26zM44 56h12v12H44zM64 50h10v10H64zM84 52h10v12H84zM102 50h12v10h-12zM54 74h12v10H54zM74 68h12v12H74zM94 74h20v10H94zM50 94h10v20H50zM68 90h12v10H68zM86 94h12v10H86zM102 100h12v14h-12zM74 106h14v8H74z"/></svg>'
 
 
+# "Son eklenenler"de yeterince PDF yokken boş yerleri dolduran satırlar
+YAKINDA_SATIRLARI = [
+    ("yaprak-testler", "📝", "#FAD4D4", "Yaprak Testler", "İlk testler hazırlanıyor"),
+    ("etkinlik-kagitlari", "✂️", "#FFE0BF", "Etkinlik Kağıtları", "Kes, yapıştır, keşfet"),
+    ("ogrenciler/boyama-sayfalari", "🖍️", "#CDEFDD", "Boyama Sayfaları", "Boyalarını hazırla"),
+    ("ogrenciler/oyunlar", "🎲", "#DED1F7", "Oyunlar", "Oynarken öğreten oyunlar yolda"),
+]
+
+
 def son_eklenenler(adet=4):
-    """pdfler.json'daki en yeni PDF'ler. Hiç PDF yoksa boş döner ve bölüm ana sayfada görünmez.
+    """pdfler.json'daki en yeni PDF'ler; yer kalırsa "Yakında" satırlarıyla tamamlanır.
     Sıra: "tarih" (YYYY-AA-GG) yeniden eskiye; tarihi olmayanlar sonda, dosyada en alttaki önce."""
     turler = {t: (kl, ad) for kl, ad, t, _ in TURLER}
     ogeler = [d for d in reversed(pdf_veri["pdfler"]) if d.get("tur") in turler]
     ogeler.sort(key=lambda d: d.get("tarih", ""), reverse=True)
-    satirlar = []
+    satirlar, gosterilen = [], set()
     for d in ogeler[:adet]:
         kl, ad = turler[d["tur"]]
+        gosterilen.add(kl)
         alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders", ""), ad) if x)
         satirlar.append(f'<a class="as-satir" href="{kl}/{int(d["sinif"])}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>'
                         f'<span><b>{e(d["ad"])}</b><small>{e(alt)}</small></span><em data-tarih="{e(d.get("tarih", ""))}" hidden>Yeni</em></a>')
-    return "".join(satirlar)
+    satirlar += [f'<a class="as-satir" href="{yol}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span>'
+                 f'<em class="as-yakinda">Yakında</em></a>' for yol, sm, pr, ad, alt in YAKINDA_SATIRLARI if yol not in gosterilen]
+    return "".join(satirlar[:adet])
 
 
 def ana_sayfa():
@@ -353,18 +365,15 @@ def ana_sayfa():
         + '</span></span></div>' for (y, ad, sm, _, alt), zemin in zip(EK_CALISMALAR, ("#F0EAFB", "#E6F6ED", "#F3F7FF")))
     kitaplar = "".join(f'<a class="as-kitap" style="background:{z};color:{y}" href="urunlerimiz/{n}/index.html"><small>AtomKafa Eğitim</small>'
                        f'<strong>{n}<span>. sınıf</span></strong><b>Kitapları</b></a>' for n, (z, y) in KITAP_KART.items())
-    son = son_eklenenler()
-    son_kart = (f'<div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son eklenenler</h2><div class="as-liste">{son}</div></div>'
-                if son else "")
     govde = f"""<div class="as">
-<section class="as-giris"><div class="kapsayici"><p class="as-ust">İLKOKUL 1-4 · MAARİF MODELİ</p>
+<section class="as-giris"><div class="kapsayici"><p class="as-uyum">Türkiye Yüzyılı Maarif Modeli ile uyumlu ilkokul çalışmaları</p>
 <h1>Sınıfını seç,<br>hemen başla.</h1>
-<p>Ders de var, eğlence de: konu anlatımı, defter notu, etkinlik, test, boyama sayfaları ve çok yakında oyunlar. Çoğu ücretsiz.</p>
+<p>Merak eden, keşfeden, oynarken öğrenen çocuklar için rengârenk etkinlikler, eğlenceli içerikler ve kolay anlaşılır konu anlatımları. Birbirinden keyifli oyunlar da yolda!</p>
 <button class="as-ara ara-ac" type="button">{BUYUTEC}Ne arıyorsun? ör. 3. sınıf yaprak test</button></div></section>
 <section class="kapsayici as-siniflar" aria-label="Sınıflar">{siniflar}</section>
 <section class="as-bant"><div class="kapsayici as-moz">
-{son_kart}
-<div class="as-k {"as-5" if son else "as-12"} as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
+<div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son eklenenler</h2><div class="as-liste">{son_eklenenler()}</div></div>
+<div class="as-k as-5 as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
 <div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div>
 <form class="as-kod" action="#" autocomplete="off"><label for="test-kodu">QR'ın altındaki kodu da yazabilirsin</label>
 <div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button type="submit">Aç</button></div>
@@ -383,7 +392,7 @@ def ana_sayfa():
 <script>
 (function () {{
   // "Yeni" rozeti ekleme tarihinden sonra 14 gün görünür
-  document.querySelectorAll(".as-satir em").forEach(function (r) {{
+  document.querySelectorAll(".as-satir em[data-tarih]").forEach(function (r) {{
     var gun = (Date.now() - Date.parse(r.dataset.tarih)) / 864e5;
     if (gun < 14) r.hidden = false;
   }});
