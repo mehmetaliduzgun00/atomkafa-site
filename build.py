@@ -37,8 +37,10 @@ BASE_URL = f"https://{ALAN}"
 
 e = html.escape
 
-VARSAYILAN_ACIKLAMA = ("AtomKafa Eğitim: ilkokul 1, 2, 3 ve 4. sınıflar için Maarif Modeli (TYMM) uyumlu "
-                       "etkinlik, yaprak test, defter notu ve konu anlatımı. Ücretsiz PDF indir, yazdır; QR ile cevap anahtarına ulaş.")
+# Google'da görünen başlık ve açıklama. Uzun olursa Google sonunu keser (başlık ~60, açıklama ~155 karakter).
+ANA_BASLIK = "AtomKafa Eğitim | Eğlenceli İlkokul Etkinlikleri ve Testleri"
+VARSAYILAN_ACIKLAMA = ("Atom Kafa ile öğrenmek bir maceraya dönüşüyor! 🚀 1-4. sınıflar için rengârenk etkinlikler, "
+                       "yaprak testler, defter notları ve oyunlar. Maarif Modeli ile uyumlu!")
 
 ATOM_SVG = """<svg class="atom" viewBox="0 0 100 100" aria-hidden="true">
 <circle cx="50" cy="50" r="46" fill="#FDEFD6"/>
@@ -124,7 +126,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <div class="dd-panel liste">{liste_menu("ogrenciler", OGRENCI_SAYFALARI)}</div></div>"""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     tam_baslik = (f"{baslik} | {site['site_adi']}" if baslik else
-                  "AtomKafa Eğitim | İlkokul Etkinlik, Yaprak Test ve Defter Notları")
+                  ANA_BASLIK)
     aciklama = aciklama or VARSAYILAN_ACIKLAMA
     kanonik = BASE_URL + "/" + (yol[:-len("index.html")] if yol.endswith("index.html") else yol)
     sema = ""
@@ -156,10 +158,10 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 {sema}
 {robots}
 <meta name="theme-color" content="#DCE7F7">
-<link rel="icon" href="{k}favicon.ico" sizes="any">
-<link rel="icon" href="{k}assets/favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="{k}assets/favicon-96.png" type="image/png" sizes="96x96">
-<link rel="icon" href="{k}assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="{k}assets/atomkafa-simge.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{k}assets/atomkafa-simge-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="{k}assets/atomkafa-simge-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="{k}assets/atomkafa-simge-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{k}assets/apple-touch-icon.png">
 {FONT}
 <link rel="stylesheet" href="{k}assets/style.css?v={CSS_SURUM}">
@@ -897,8 +899,7 @@ def diger():
     # 404 her derinlikte açılabildiği için kök-mutlak linkler kullanılır.
     s = sayfa("404.html", "Sayfa bulunamadı", govde, noindex=True)
     s = s.replace('href="assets/', 'href="/assets/').replace('href="index.html', 'href="/index.html') \
-         .replace('href="cevap-anahtarlari/', 'href="/cevap-anahtarlari/') \
-         .replace('href="favicon.ico', 'href="/favicon.ico')
+         .replace('href="cevap-anahtarlari/', 'href="/cevap-anahtarlari/')
     yaz("404.html", s)
     yt = site.get("youtube", "").strip()
     if yt:
