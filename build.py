@@ -243,7 +243,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <footer class="taban"><div class="taban-ust">
 <div class="taban-marka"><img src="{k}assets/logo.png" alt="" width="84" height="84" loading="lazy"><div><b>AtomKafa Eğitim</b>
 <p>Merak eden çocuklar, emek veren öğretmenler ve evde destek olan veliler için hazırlanan, Maarif Modeli uyumlu ücretsiz eğitim içerikleri. Eğlenceli etkinlikler ve keyifli oyunlar yolda!</p></div></div>
-<div class="taban-sag"><h4>Bizi takip edin</h4><div class="sosyal">
+<div class="taban-sag"><h4>Bizi Takip Edin</h4><div class="sosyal">
 <a href="{e(site.get('instagram') or '#')}" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
 <a href="{e(site.get('youtube') or k + 'youtube/index.html')}" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#DCE7F7"/></svg></a></div>
 <a class="ulas-dugme" href="{k}iletisim/index.html">Bize Ulaşın</a></div>
@@ -364,27 +364,27 @@ def ana_sayfa():
         + "".join(f'<a href="ek-calismalar/{y}/{n}/index.html" aria-label="{n}. Sınıf {ad}">{n}</a>' for n in range(1, 5))
         + '</span></span></div>' for (y, ad, sm, _, alt), zemin in zip(EK_CALISMALAR, ("#F0EAFB", "#E6F6ED", "#F3F7FF")))
     kitaplar = "".join(f'<a class="as-kitap" style="background:{z};color:{y}" href="urunlerimiz/{n}/index.html"><small>AtomKafa Eğitim</small>'
-                       f'<strong>{n}<span>. sınıf</span></strong><b>Kitapları</b></a>' for n, (z, y) in KITAP_KART.items())
+                       f'<strong>{n}<span>. Sınıf</span></strong><b>Kitapları</b></a>' for n, (z, y) in KITAP_KART.items())
     govde = f"""<div class="as">
-<section class="as-giris"><div class="kapsayici"><p class="as-uyum">Türkiye Yüzyılı Maarif Modeli ile uyumlu ilkokul çalışmaları</p>
+<section class="as-giris"><div class="kapsayici"><p class="as-uyum">Türkiye Yüzyılı Maarif Modeli ile Uyumlu İlkokul Çalışmaları</p>
 <h1>Sınıfını seç,<br>hemen başla.</h1>
 <p>Merak eden, keşfeden, oynarken öğrenen çocuklar için rengârenk etkinlikler, eğlenceli içerikler ve kolay anlaşılır konu anlatımları. Birbirinden keyifli oyunlar da yolda!</p>
 <button class="as-ara ara-ac" type="button">{BUYUTEC}Ne arıyorsun? ör. 3. sınıf yaprak test</button></div></section>
 <section class="kapsayici as-siniflar" aria-label="Sınıflar">{siniflar}</section>
 <section class="as-bant"><div class="kapsayici as-moz">
-<div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son eklenenler</h2><div class="as-liste">{son_eklenenler()}</div></div>
+<div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son Eklenenler</h2><div class="as-liste">{son_eklenenler()}</div></div>
 <div class="as-k as-5 as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
 <div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div>
 <form class="as-kod" action="#" autocomplete="off"><label for="test-kodu">QR'ın altındaki kodu da yazabilirsin</label>
 <div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button type="submit">Aç</button></div>
 <p class="as-kod-yok" role="status" hidden>Bu kodu bulamadık. QR'ın altındaki kodu bir daha kontrol eder misin?</p></form></div>
-<div class="as-k as-7 as-ogr"><p class="as-ust" style="color:#2459B8">ÖĞRETMENLER İÇİN</p><h2>Planlar ve panolar</h2>
+<div class="as-k as-7 as-ogr"><p class="as-ust" style="color:#2459B8">ÖĞRETMENLER İÇİN</p><h2>Planlar ve Panolar</h2>
 <div class="as-liste as-iki">{satirlar("ogretmenler", OGRETMEN_SAYFALARI)}</div></div>
-<div class="as-k as-5 as-ogc"><p class="as-ust">ÖĞRENCİLER İÇİN</p><h2>Boya, oyna, öğren</h2>
+<div class="as-k as-5 as-ogc"><p class="as-ust">ÖĞRENCİLER İÇİN</p><h2>Boya, Oyna, Öğren</h2>
 <div class="as-liste">{satirlar("ogrenciler", OGRENCI_SAYFALARI)}</div></div>
 {ek}
 </div></section>
-<section class="as-kitaplar"><div class="kapsayici"><div class="as-bas"><div><p class="as-ust">KİTAPLARIMIZ</p><h2>Sınıfta ve evde güvenle</h2></div>
+<section class="as-kitaplar"><div class="kapsayici"><div class="as-bas"><div><p class="as-ust">KİTAPLARIMIZ</p><h2>Sınıfta ve Evde Güvenle</h2></div>
 <a href="urunlerimiz/index.html">Tümünü gör →</a></div><div class="as-kiz">{kitaplar}</div></div></section>
 <section class="kapsayici as-takip"><div class="as-takip-yazi"><h2>Yeni içerikleri ilk sen gör.</h2><p>Instagram ve YouTube'da @atomkafatv</p></div>
 <div><a href="{e(site.get('instagram') or '#')}" rel="noopener">Instagram</a><a href="{e(site.get('youtube') or 'youtube/index.html')}" rel="noopener">YouTube</a></div></section>
