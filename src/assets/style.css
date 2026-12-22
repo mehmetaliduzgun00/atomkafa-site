@@ -1044,3 +1044,68 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 @media (max-width:1079px) {
   .tepe:has(.menuler.acik) { position: relative; }
 }
+
+/* ============ Ana sayfa (sınıfını seç + kart mozaiği) ============ */
+.as-ust{font-size:14px;font-weight:700;letter-spacing:2px;color:#B85A08;margin:0}
+.as h1,.as h2,.as h3,.as p{margin:0}.as a{text-decoration:none;color:inherit}
+.as-giris{text-align:center;padding:44px 0 34px}
+.as-giris h1{font-size:clamp(2.5rem,6vw,4.1rem);line-height:1.1;margin:8px 0 12px}
+.as-giris .as-uyum{display:inline-block;background:#FFE3C4;color:#8A4206;font-weight:700;font-size:17px;line-height:1.35;border-radius:999px;padding:8px 20px}
+.as-giris p:not(.as-uyum){font-size:19px;color:#46506A;max-width:680px;margin:0 auto 22px}
+.as-ara{display:flex;align-items:center;gap:12px;width:min(560px,100%);margin:0 auto;padding:15px 22px;background:#fff;border:3px solid #FFD9AE;border-radius:999px;font:400 18px Andika,sans-serif;color:#5b6478;cursor:pointer;text-align:left}
+.as-siniflar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:56px}
+.as-sinif{background:var(--z);border:3px solid var(--k);border-radius:26px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:9px}
+.as-sinif h2{font-size:30px;line-height:1.2;color:var(--y);margin-bottom:4px}
+.as-oge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;font-size:16px;font-weight:700;line-height:1.2}
+.as i{font-style:normal;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-size:17px}
+.as .as-tum{color:var(--y);font-weight:700;font-size:17px;padding:4px 2px 0}
+.as-bant{background:#DCE7F7;padding:54px 0}
+.as-moz{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.as-k{border-radius:26px;padding:26px}
+.as-k h2{font-size:30px;line-height:1.2;margin:4px 0 16px}
+.as-7{grid-column:span 7}.as-5{grid-column:span 5}
+.as-liste{display:grid;gap:10px}.as-iki{grid-template-columns:1fr 1fr}
+.as-satir{display:flex;align-items:center;gap:13px;background:#fff;border-radius:16px;padding:11px 14px}
+.as-satir i{width:42px;height:42px;font-size:22px;border-radius:12px}
+.as-satir span{flex:1;min-width:0}.as-satir b,.as-satir small,.as-ek b,.as-ek small{display:block;line-height:1.3}
+.as-satir b{font-size:17px}.as-satir small,.as-ek small{font-size:15px;color:#46506A}
+.as-satir em{font-style:normal;font-size:14px;font-weight:700;background:#1C7A4C;color:#fff;border-radius:999px;padding:3px 11px}
+.as-satir .as-yakinda{background:#FFE3C4;color:#8A4206}
+.as-son{background:#fff}.as-son .as-satir{background:#F3F6FC}
+.as-qr{background:#14213D;color:#fff;display:flex;flex-direction:column}
+.as-qr .as-ust{color:#F7A541}.as-qr h2{color:#fff;margin-bottom:16px}
+.as-qr-ic{display:flex;gap:18px;align-items:center;margin-bottom:auto}
+.as-qr-ic svg{flex:none;width:124px;background:#fff;border-radius:18px;padding:12px}
+.as-qr-ic p{font-size:17px;line-height:1.5}
+.as-kod label{display:block;font-size:15px;margin:18px 0 6px}
+.as-kod div{display:flex;gap:8px}
+.as-kod input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 18px;font:400 17px Andika,sans-serif}
+.as-kod button{border:0;border-radius:999px;padding:12px 24px;background:#F28C28;color:#14213D;font:700 17px Andika,sans-serif}
+.as-ogr{background:#EDF3FE}.as-ogc{background:#FFEEDB}
+.as-ek{grid-column:span 4;display:flex;gap:14px;align-items:flex-start;padding:20px}
+.as-ek i{width:54px;height:54px;font-size:36px}.as-ek b{font-size:19px}
+.as-kitaplar{background:#fff;padding:54px 0}
+.as-bas{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.as-bas h2{font-size:36px;line-height:1.2}.as-bas>a{color:#B85A08;font-weight:700;white-space:nowrap}
+.as-kiz{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.as-kitap{border-radius:8px 20px 20px 8px;padding:20px;min-height:230px;display:flex;flex-direction:column;box-shadow:inset 10px 0 0 rgba(0,0,0,.12),6px 8px 0 #E1E6EF;padding-left:28px}
+.as-kitap small{font-size:14px}.as-kitap strong{font-size:58px;line-height:1.1;margin-top:auto}.as-kitap strong span{font-size:19px}.as-kitap b{font-size:19px;line-height:1.3}
+.as-takip{margin:54px auto 40px;background:#F28C28;border-radius:26px;padding:30px 38px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.as-takip h2{font-size:32px;line-height:1.2}.as-takip div{display:flex;gap:12px}.as-takip .as-takip-yazi{display:block}
+.as-takip div a{border-radius:999px;padding:13px 26px;font-weight:700;background:#fff}.as-takip div a:first-child{background:#14213D;color:#fff}
+.as a:focus-visible,.as button:focus-visible,.as input:focus-visible{outline:3px solid #2459B8;outline-offset:2px}
+.as-oge:hover,.as-satir:hover{background:#FFE3C4}.as-son .as-satir:hover{background:#FFE3C4}
+.as-ara:hover{border-color:#F28C28}
+.as-ek>span{flex:1}.as-ek-s{display:flex;gap:8px;margin-top:10px}
+.as-ek-s a{width:44px;height:44px;display:grid;place-items:center;background:#fff;border-radius:50%;font-weight:700;font-size:17px}.as-ek-s a:hover{background:#FFE3C4}
+.as-kod-yok{font-size:15px;margin-top:10px!important;color:#FFD9AE}
+@media(max-width:1000px){.as-siniflar{grid-template-columns:1fr 1fr}.as-7,.as-5,.as-ek{grid-column:span 12}.as-kiz{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.as-giris{padding:22px 0 24px}.as-giris p:not(.as-uyum){font-size:17px}.as-giris .as-uyum{font-size:15px;border-radius:18px}
+.as-ara{font-size:16px;padding:13px 18px}
+.as-siniflar{gap:10px;padding-bottom:36px}.as-sinif{padding:14px 9px 12px;border-radius:20px;gap:6px}.as-sinif h2{font-size:24px;padding-left:4px}
+.as-oge{font-size:14px;gap:7px;padding:8px 7px;border-radius:11px}.as-oge i{width:26px;height:26px;font-size:14px}.as .as-tum{font-size:15px;padding-left:4px}
+.as-bant,.as-kitaplar{padding:34px 0}.as-moz{gap:12px}.as-k{padding:18px 16px;border-radius:22px}.as-k h2,.as-bas h2{font-size:26px}
+.as-iki{grid-template-columns:1fr}.as-qr-ic svg{width:96px}
+.as-kiz{gap:14px}.as-kitap{min-height:180px;padding:14px 12px 14px 22px}.as-kitap b{font-size:16px}.as-kitap strong{font-size:44px}
+.as-takip{flex-direction:column;align-items:flex-start;padding:24px;margin:34px auto 24px}.as-takip h2{font-size:26px}}
