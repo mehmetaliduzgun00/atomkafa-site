@@ -1,0 +1,12 @@
+{
+  "_aciklama": "Dağıtılan kâğıtların cevaplı yaprakları. Her yaprağın kendi QR'ı var: /c/<kod>-<harf><yaprak>/ (e: etkinlik, t: yaprak test, n: yeni nesil). Görseller src/c/<kod>-<harf><yaprak>/1.jpg (ön) ve 2.jpg (arka). yapraklar: o türde kaç yaprak olduğu. Kâğıt basıldıktan sonra kod ve yaprak numarası DEĞİŞTİRİLMEZ.",
+  "konular": [
+    {
+      "kod": "3-mat-paralar",
+      "konu": "Madenî ve Kâğıt Paralar",
+      "sinif": 3,
+      "ders": "Matematik",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    }
+  ]
+}

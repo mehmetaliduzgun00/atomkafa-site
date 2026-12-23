@@ -6,6 +6,7 @@ statik siteyi yazar. Her test için kalıcı linkler ve yazdırılabilir QR
 kodları üretir:
 
     /c/<kitapkodu>-<no>/   cevap anahtarı  (QR: "Cevap Anahtarı")
+    /c/<konukodu>-<e|t|n><yaprak>/  dağıtılan kâğıdın cevaplı yaprağı (data/kagitlar.json)
     /v/<kitapkodu>-<no>/   çözüm videosu   (QR: "Çözüm Videosu")
     /k/<kitapkodu>/        kitabın tüm testleri
     /qr/                   yazdırma sayfası (menüde yok)
@@ -31,6 +32,7 @@ DIST = KOK / "dist"
 site = json.loads((KOK / "data/site.json").read_text(encoding="utf-8"))
 veri = json.loads((KOK / "data/kitaplar.json").read_text(encoding="utf-8"))
 urunler = json.loads((KOK / "data/urunler.json").read_text(encoding="utf-8"))["urunler"]
+kagit_veri = json.loads((KOK / "data/kagitlar.json").read_text(encoding="utf-8"))
 pdf_veri = json.loads((KOK / "data/pdfler.json").read_text(encoding="utf-8"))
 ALAN = site["alan_adi"].strip().rstrip("/")
 BASE_URL = f"https://{ALAN}"
@@ -854,6 +856,52 @@ def test_sayfalari():
             sayfa(f"k/{kitap['kod']}/index.html", kitap["ad"], govde, aktif=CEVAP_TURU))
 
 
+# Kâğıt kodundaki harf: (tür adı, sınıf listesinin klasörü)
+KAGIT_TURLERI = {
+    "e": ("Etkinlik Kâğıdı", "etkinlik-kagitlari"),
+    "t": ("Yaprak Test", "yaprak-testler"),
+    "n": ("Yeni Nesil Sorular", "yeni-nesil-sorular"),
+}
+
+
+def kagit_yapraklari(konu):
+    """Konunun yaprakları: (kod, tür adı, liste klasörü, yaprak no)."""
+    for harf, (tur, klasor) in KAGIT_TURLERI.items():
+        for no in range(1, konu["yapraklar"].get(harf, 0) + 1):
+            yield f"{konu['kod']}-{harf}{no}", tur, klasor, no
+
+
+def kagit_cevap_sayfalari():
+    """Dağıtılan her yaprağın cevaplı hâli. QR yalnız o yaprağı açar."""
+    for konu in kagit_veri["konular"]:
+        satirlar = []
+        for kod, tur, klasor, no in kagit_yapraklari(konu):
+            bilgi = f"{konu['sinif']}. Sınıf · {konu['ders']} · {tur} · {no}. yaprak"
+            gorseller = "".join(
+                f'<figure class="ca-kagit"><img src="{j}.jpg" alt="Cevaplı kâğıt, {yuz} yüz" loading="{"eager" if j == 1 else "lazy"}">'
+                f'<figcaption>{yuz.capitalize()} yüz</figcaption></figure>' for j, yuz in ((1, "ön"), (2, "arka")))
+            govde = f"""<section class="ca-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../../{klasor}/{konu['sinif']}/index.html">{konu['sinif']}. Sınıf {e(tur)}</a></nav>
+<p class="p-ust">Cevap anahtarı</p>
+<h1 class="ca-baslik">{e(konu['konu'])}</h1>
+<p class="ca-bilgi">{e(bilgi)}</p>
+<div class="ca-ipucu"><span>💡</span><p>Cevaplar <b class="yesil">yeşil</b> ile gösterildi. Kendi kâğıdınla karşılaştır, yanlışlarını tekrar çöz.</p></div>
+</div></section>
+<section class="ca-govde"><div class="kapsayici"><div class="ca-sayfalar">{gorseller}</div></div></section>"""
+            yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{konu['konu']} – {tur} {no}. Yaprak Cevapları",
+                                             govde, aktif=klasor, aciklama=f"{konu['konu']}: {bilgi} cevap anahtarı"))
+            satirlar.append(f"""<a class="cevap-satir" href="../{kod}/index.html">
+<span class="cs-kod">{no}. yaprak</span><span class="cs-ad">{e(tur)}</span><span class="ss-ok">→</span></a>""")
+
+        # Konu adresi: yaprak QR'ından önce basılmış kâğıtlar buraya gelir, kendi yaprağını seçer.
+        govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+<p class="p-ust">Cevap anahtarı</p><h1 class="p-baslik">{e(konu['konu'])}</h1>
+<p class="p-giris">Hangi yaprağı çözdün? Yaprağını seç, cevaplarını gör.</p></div></section>
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="cevap-liste">{''.join(satirlar)}</div></div></section>"""
+        yaz(f"c/{konu['kod']}/index.html", sayfa(f"c/{konu['kod']}/index.html", f"{konu['konu']} – Cevap Anahtarı",
+                                                 govde, aktif=CEVAP_TURU, noindex=True))
+
+
 def qr_kodlari():
     """Her test için baskıya hazır SVG ve PNG QR kodları + yazdırma sayfası."""
     hucreler = []
@@ -982,6 +1030,7 @@ def main():
     ek_calisma_sayfalari()
     liste_sayfasi()
     test_sayfalari()
+    kagit_cevap_sayfalari()
     qr_kodlari()
     diger()
     sayi = sum(len(k["testler"]) for k in veri["kitaplar"])
