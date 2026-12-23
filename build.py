@@ -877,17 +877,27 @@ def kagit_cevap_sayfalari():
         satirlar = []
         for kod, tur, klasor, no in kagit_yapraklari(konu):
             bilgi = f"{konu['sinif']}. Sınıf · {konu['ders']} · {tur} · {no}. yaprak"
-            gorseller = "".join(
-                f'<figure class="ca-kagit"><img src="{j}.jpg" alt="Cevaplı kâğıt, {yuz} yüz" loading="{"eager" if j == 1 else "lazy"}">'
-                f'<figcaption>{yuz.capitalize()} yüz</figcaption></figure>' for j, yuz in ((1, "ön"), (2, "arka")))
-            govde = f"""<section class="ca-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../{klasor}/{konu['sinif']}/index.html">{konu['sinif']}. Sınıf {e(tur)}</a></nav>
+            # Sayfa sayısı klasördeki görsellerden gelir: 1.jpg, 2.jpg, 3.jpg ...
+            adet = len(list((KOK / "src/c" / kod).glob("[0-9]*.jpg")))
+            adlar = ["Ön yüz", "Arka yüz"] if adet == 2 else [f"{j}. sayfa" for j in range(1, adet + 1)]
+            yuzler = "".join(
+                f'<div class="yaprak-sayfa"><img src="{j}.jpg" width="1571" height="2222" alt="Cevaplı kâğıt, {ad.lower()}" draggable="false">'
+                f'{"<i class=yaprak-kivrim></i>" if j < adet else ""}<i class="yaprak-golge"></i></div>' for j, ad in enumerate(adlar, 1))
+            dugmeler = "".join(f'<button type="button" data-yuz="{j}" aria-pressed="{"false" if j else "true"}">{ad}</button>'
+                               for j, ad in enumerate(adlar)) if adet > 1 else ""
+            cevir = '<button type="button" class="yaprak-cevir">Çevir ➜</button>' if adet > 1 else ""
+            ipucu = "Sayfayı çevirmek için <b>Çevir</b>’e dokun ya da parmağınla sola kaydır.<br>" if adet > 1 else ""
+            govde = f"""<section class="yaprak-ust"><div class="kapsayici">
 <p class="p-ust">Cevap anahtarı</p>
-<h1 class="ca-baslik">{e(konu['konu'])}</h1>
+<h1>{e(konu['konu'])}</h1>
 <p class="ca-bilgi">{e(bilgi)}</p>
-<div class="ca-ipucu"><span>💡</span><p>Cevaplar <b class="yesil">yeşil</b> ile gösterildi. Kendi kâğıdınla karşılaştır, yanlışlarını tekrar çöz.</p></div>
 </div></section>
-<section class="ca-govde"><div class="kapsayici"><div class="ca-sayfalar">{gorseller}</div></div></section>"""
+<section class="yaprak" aria-label="Cevaplı yaprak">
+<div class="yaprak-dugmeler">{dugmeler}<button type="button" class="yaprak-buyut" aria-pressed="false">🔍 Büyüt</button></div>
+<div class="yaprak-govde"><div class="yaprak-sahne"><div class="yaprak-kagit">{yuzler}</div></div>{cevir}</div>
+<p class="yaprak-ipucu">{ipucu}Doğru cevaplar <b class="yesil">yeşil</b> ile gösterildi.</p>
+</section>
+<script src="../../assets/yaprak.js" defer></script>"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{konu['konu']} – {tur} {no}. Yaprak Cevapları",
                                              govde, aktif=klasor, aciklama=f"{konu['konu']}: {bilgi} cevap anahtarı"))
             satirlar.append(f"""<a class="cevap-satir" href="../{kod}/index.html">

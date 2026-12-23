@@ -1109,3 +1109,40 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .as-iki{grid-template-columns:1fr}.as-qr-ic svg{width:96px}
 .as-kiz{gap:14px}.as-kitap{min-height:180px;padding:14px 12px 14px 22px}.as-kitap b{font-size:16px}.as-kitap strong{font-size:44px}
 .as-takip{flex-direction:column;align-items:flex-start;padding:24px;margin:34px auto 24px}.as-takip h2{font-size:26px}}
+
+/* ============ Cevaplı yaprak: sayfa çevirme ============ */
+.yaprak-ust { padding: .4rem 0 .6rem; text-align: center; }
+.yaprak-ust .p-ust { margin: 0; }
+.yaprak-ust h1 { font-size: clamp(1.35rem, 4vw, 2.2rem); line-height: 1.2; margin: 0; }
+.yaprak-ust .ca-bilgi { font-size: .95rem; margin: .1rem 0 0; }
+.yaprak { padding: 0 12px 3rem; overflow-x: clip; }
+.yaprak-dugmeler { display: none; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+.yaprak-dugmeler button { font: 700 1rem/1.2 "Andika", sans-serif; color: var(--lacivert); background: #fff; border: 2px solid var(--lacivert);
+  border-radius: 999px; padding: .55rem 1rem; min-height: 44px; cursor: pointer; }
+.yaprak-dugmeler button[aria-pressed="true"] { background: var(--lacivert); color: #fff; }
+.yaprak-govde { width: min(720px, 100%); margin: 0 auto; }
+.yaprak-kagit { position: relative; }
+.yaprak-sayfa { background: #fff; border-radius: 4px; box-shadow: 0 2px 6px rgba(20, 33, 61, .18), 0 18px 34px -18px rgba(20, 33, 61, .45); margin-bottom: 1.5rem; }
+.yaprak-sayfa img { display: block; width: 100%; height: auto; border-radius: 4px; user-select: none; -webkit-user-select: none; }
+.yaprak-golge, .yaprak-kivrim, .yaprak-cevir { display: none; }
+.yaprak-ipucu { text-align: center; color: var(--gri); font-size: .95rem; margin: .9rem 0 0; }
+.yaprak.hazir .yaprak-dugmeler { display: flex; }
+.yaprak.hazir .yaprak-kagit { display: grid; perspective: 1800px; perspective-origin: 50% 40%; }
+.yaprak.hazir .yaprak-sayfa { grid-area: 1 / 1; position: relative; margin: 0; transform-origin: 0 50%; }
+.yaprak.hazir .yaprak-sahne { touch-action: pan-y pinch-zoom; cursor: grab; }
+.yaprak.hazir .yaprak-golge { display: block; position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 33, 61, .75), rgba(20, 33, 61, .25)); }
+.yaprak.akiyor .yaprak-sayfa { transition: transform .7s cubic-bezier(.45, .05, .3, 1), opacity .7s ease, visibility .7s; }
+.yaprak.akiyor .yaprak-golge { transition: opacity .7s ease; }
+/* Kıvrık köşe ve ekranın sağ altında duran "Çevir" düğmesi */
+.yaprak.hazir .yaprak-kivrim { display: block; position: absolute; right: 0; bottom: 0; width: 8%; aspect-ratio: 1; border-top-left-radius: 6px;
+  background: linear-gradient(135deg, #fff 0 8%, #F9C78F 42%, #F28C28 50%, var(--zemin) 50.5%); filter: drop-shadow(-2px -2px 3px rgba(20, 33, 61, .3)); }
+.yaprak.hazir .yaprak-cevir { display: block; position: sticky; bottom: 14px; z-index: 5; margin: -14px 0 0 auto; border: 0; cursor: pointer;
+  font: 700 1.1rem/1 "Andika", sans-serif; color: var(--lacivert); background: var(--turuncu); border-radius: 999px; padding: .85rem 1.25rem; min-height: 48px;
+  box-shadow: 0 6px 16px rgba(20, 33, 61, .35); animation: cevir-salla 2.4s ease-in-out 1s 3; }
+.yaprak.hazir .yaprak-cevir.geri { background: #fff; border: 2px solid var(--lacivert); animation: none; }
+@keyframes cevir-salla { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: translateX(-7px); } 80% { transform: translateX(3px); } }
+.yaprak.yakin .yaprak-sahne { overflow: auto; max-height: 82vh; touch-action: pan-x pan-y pinch-zoom; cursor: auto; border-radius: 4px; }
+.yaprak.yakin .yaprak-kagit { width: 220%; }
+@media (min-width: 900px) { .yaprak.yakin .yaprak-kagit { width: 160%; } }
+@media (prefers-reduced-motion: reduce) { .yaprak.akiyor .yaprak-sayfa, .yaprak.akiyor .yaprak-golge { transition: none; } .yaprak-cevir { animation: none !important; } }
