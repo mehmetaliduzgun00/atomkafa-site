@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.parse import urlencode
 
 import qrcode
 from qrcode.image.svg import SvgPathImage
@@ -355,6 +356,25 @@ def son_eklenenler(adet=4):
     return "".join(satirlar[:adet])
 
 
+# "AtomKafa'ya Fikir Fısılda" düğmeleri. Yazılar, Google Form'daki konu seçenekleriyle aynı olmalı.
+FIKIR_KONULARI = [("💡", "Bir Etkinlik Hayal Ettim"), ("🔎", "Bir Hata Yakaladım"), ("💬", "Bir Fikrim Var")]
+
+
+def fikir_kutusu():
+    """Ana sayfada QR kartının üstündeki öneri kutusu. site.json'da fikir_formu yoksa görünmez.
+    fikir_formu_konu ("entry.123" biçiminde) doluysa basılan düğmenin konusu formda seçili gelir."""
+    form, alan = site.get("fikir_formu"), site.get("fikir_formu_konu")
+    if not form:
+        return ""
+    adres = lambda konu: form + ("?" + urlencode({"usp": "pp_url", alan: konu}) if alan else "")
+    dugmeler = "".join(f'<a href="{e(adres(konu))}" target="_blank" rel="noopener"><i>{simge}</i>{konu}<span aria-hidden="true">→</span></a>'
+                       for simge, konu in FIKIR_KONULARI)
+    return f"""<div class="as-k as-fikir"><div class="as-fikir-bas"><div><p class="as-ust">SİZDEN DE ÖNERİ BEKLERİZ</p><h2>AtomKafa'ya Fikir Fısılda</h2></div>
+<img src="assets/logo.png" alt="" width="84" height="84"></div>
+<p>Kulağımız sende! Ne fısıldamak istersin?</p><div class="as-fikir-l">{dugmeler}</div></div>
+"""
+
+
 def ana_sayfa():
     siniflar = "".join(
         f'<div class="as-sinif" style="--z:{z};--k:{kenar};--y:{yazi}"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
@@ -379,11 +399,11 @@ def ana_sayfa():
 <section class="kapsayici as-siniflar" aria-label="Sınıflar">{siniflar}</section>
 <section class="as-bant"><div class="kapsayici as-moz">
 <div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son Eklenenler</h2><div class="as-liste">{son_eklenenler()}</div></div>
-<div class="as-k as-5 as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
+<div class="as-sag">{fikir_kutusu()}<div class="as-k as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
 <div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div>
 <form class="as-kod" action="#" autocomplete="off"><label for="test-kodu">QR'ın altındaki kodu da yazabilirsin</label>
 <div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button type="submit">Aç</button></div>
-<p class="as-kod-yok" role="status" hidden>Bu kodu bulamadık. QR'ın altındaki kodu bir daha kontrol eder misin?</p></form></div>
+<p class="as-kod-yok" role="status" hidden>Bu kodu bulamadık. QR'ın altındaki kodu bir daha kontrol eder misin?</p></form></div></div>
 <div class="as-k as-7 as-ogr"><p class="as-ust" style="color:#2459B8">ÖĞRETMENLER İÇİN</p><h2>Planlar ve Panolar</h2>
 <div class="as-liste as-iki">{satirlar("ogretmenler", OGRETMEN_SAYFALARI)}</div></div>
 <div class="as-k as-5 as-ogc"><p class="as-ust">ÖĞRENCİLER İÇİN</p><h2>Boya, Oyna, Öğren</h2>
@@ -686,6 +706,7 @@ def bilgi_sayfalari():
 
 
 YASAL_TARIH = "22 Aralık 2026"
+YASAL_GUNCELLEME = {"gizlilik": "24 Aralık 2026"}  # sonradan değişen sayfalar
 YASAL = [
     ("kullanim-kosullari", "Kullanım Koşulları", "atomkafatv.com'daki içeriklerin kullanım koşulları.", [
         ("1. Kullanım amacı", ["Sitedeki konu anlatımı, defter notu, etkinlik kağıdı, test ve diğer içerikler kişisel kullanım ve sınıf içi eğitim için ücretsiz olarak sunulur.",
@@ -699,7 +720,10 @@ YASAL = [
         ("4. Değişiklikler", ["Bu koşullar gerektiğinde güncellenebilir. Güncel hâli her zaman bu sayfadadır."]),
     ]),
     ("gizlilik", "Gizlilik Politikası", "atomkafatv.com'un kişisel verilere yaklaşımı ve KVKK aydınlatma metni.", [
-        ("Kısaca", ["atomkafatv.com'da üyelik, form veya ödeme yoktur. Sizden ad, e-posta, telefon gibi bir bilgi istemeyiz ve toplamayız."]),
+        ("Kısaca", ["atomkafatv.com'da üyelik veya ödeme yoktur. Sizden ad, e-posta, telefon gibi bir bilgi istemeyiz."]),
+        ("Fikir formu", ["Ana sayfadaki \"AtomKafa'ya Fikir Fısılda\" düğmeleri bir Google Formlar sayfası açar. Formu doldurmak isteğe bağlıdır. Formda yalnızca öğretmen, veli veya öğrenci olduğunuzu ve mesajınızı sorarız; ad, e-posta, telefon veya okul bilgisi istemeyiz.",
+                         "Yanıtlar AtomKafa Eğitim'in Google hesabında saklanır ve yalnızca içerikleri geliştirmek, hataları düzeltmek için okunur. Google, formu size ulaştırırken IP adresiniz gibi teknik bilgileri kendi gizlilik politikasına göre işleyebilir ve verileri yurt dışındaki sunucularında tutabilir.",
+                         "Lütfen mesajınıza kendinizin veya başkasının kişisel bilgilerini yazmayın. Böyle bir bilgi fark edersek sileriz. Çocukların formu bir büyüğüyle birlikte doldurmasını öneririz."]),
         ("Ziyaret istatistikleri", ["Kaç kişinin hangi sayfaları ziyaret ettiğini görmek için GoatCounter adlı istatistik aracını kullanıyoruz. GoatCounter çerez kullanmaz ve sizi kişi olarak tanımaz; yalnızca sayfa adı, ziyaretin nereden geldiği, ülke/şehir ve cihaz türü gibi toplu bilgileri gösterir.",
                                     "Reklam veya kişiye özel takip aracı kullanmıyoruz."]),
         ("Barındırma ve yazı tipleri", ["Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts'tan yüklenir. Bu hizmetler, her web sitesinde olduğu gibi, sayfayı size ulaştırabilmek için IP adresiniz gibi teknik bilgileri kendi gizlilik politikalarına göre işleyebilir."]),
@@ -717,7 +741,7 @@ def yasal_sayfalar():
     for yol, baslik, aciklama, bolumler in YASAL:
         icerik = "".join(f"<h2>{b}</h2>" + "".join(f"<p>{e(x.format(yazar=site['yazar']))}</p>" for x in paragraflar)
                          for b, paragraflar in bolumler)
-        govde = ust_bolum("AtomKafa Eğitim", baslik, f"Son güncelleme: {YASAL_TARIH}") + \
+        govde = ust_bolum("AtomKafa Eğitim", baslik, f"Son güncelleme: {YASAL_GUNCELLEME.get(yol, YASAL_TARIH)}") + \
             f'<section class="p-bolum" style="padding-top:1rem"><div class="kapsayici"><article class="yasal-metin">{icerik}</article></div></section>'
         yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", baslik, govde, aciklama=aciklama))
 
