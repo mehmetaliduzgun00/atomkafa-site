@@ -706,7 +706,7 @@ def bilgi_sayfalari():
 
 
 YASAL_TARIH = "22 Aralık 2026"
-YASAL_GUNCELLEME = {"gizlilik": "23 Aralık 2026"}  # sonradan değişen sayfalar
+YASAL_GUNCELLEME = {"gizlilik": "24 Aralık 2026"}  # sonradan değişen sayfalar
 YASAL = [
     ("kullanim-kosullari", "Kullanım Koşulları", "atomkafatv.com'daki içeriklerin kullanım koşulları.", [
         ("1. Kullanım amacı", ["Sitedeki konu anlatımı, defter notu, etkinlik kağıdı, test ve diğer içerikler kişisel kullanım ve sınıf içi eğitim için ücretsiz olarak sunulur.",
@@ -721,7 +721,7 @@ YASAL = [
     ]),
     ("gizlilik", "Gizlilik Politikası", "atomkafatv.com'un kişisel verilere yaklaşımı ve KVKK aydınlatma metni.", [
         ("Kısaca", ["atomkafatv.com'da üyelik veya ödeme yoktur. Sizden ad, e-posta, telefon gibi bir bilgi istemeyiz."]),
-        ("Fikir formu", ["Ana sayfadaki \"AtomKafa'ya Fikir Fısılda\" düğmeleri bir Google Formlar sayfası açar. Formu doldurmak isteğe bağlıdır. Formda yalnızca mesajınızın konusunu, öğretmen, veli veya öğrenci olduğunuzu ve mesajınızı sorarız; ad, e-posta, telefon veya okul bilgisi istemeyiz.",
+        ("Fikir formu", ["Ana sayfadaki \"AtomKafa'ya Fikir Fısılda\" düğmeleri bir Google Formlar sayfası açar. Formu doldurmak isteğe bağlıdır. Formda yalnızca öğretmen, veli veya öğrenci olduğunuzu ve mesajınızı sorarız; ad, e-posta, telefon veya okul bilgisi istemeyiz.",
                          "Yanıtlar AtomKafa Eğitim'in Google hesabında saklanır ve yalnızca içerikleri geliştirmek, hataları düzeltmek için okunur. Google, formu size ulaştırırken IP adresiniz gibi teknik bilgileri kendi gizlilik politikasına göre işleyebilir ve verileri yurt dışındaki sunucularında tutabilir.",
                          "Lütfen mesajınıza kendinizin veya başkasının kişisel bilgilerini yazmayın. Böyle bir bilgi fark edersek sileriz. Çocukların formu bir büyüğüyle birlikte doldurmasını öneririz."]),
         ("Ziyaret istatistikleri", ["Kaç kişinin hangi sayfaları ziyaret ettiğini görmek için GoatCounter adlı istatistik aracını kullanıyoruz. GoatCounter çerez kullanmaz ve sizi kişi olarak tanımaz; yalnızca sayfa adı, ziyaretin nereden geldiği, ülke/şehir ve cihaz türü gibi toplu bilgileri gösterir.",
