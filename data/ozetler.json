@@ -189,6 +189,123 @@
           ]
         }
       ]
+    },
+    "3-fen-karisimlar": {
+      "kisa": "İki ya da daha fazla maddenin bir araya gelmesiyle karışım oluşur. Karışımdaki maddeler özelliklerini kaybetmez. Bu yüzden onları eleme, süzme, dinlendirme, yüzdürme ve mıknatısla ayırma yöntemleriyle birbirinden ayırabiliriz.",
+      "bolumler": [
+        {
+          "baslik": "Karışım Nedir?",
+          "yazi": [
+            "Saf madde tek bir maddeden oluşur. Tuz, şeker ve su saf maddedir. İki ya da daha fazla maddenin bir araya gelmesiyle oluşan maddeye karışım denir. Salata, karışık kuruyemiş ve çamurlu su birer karışımdır.",
+            "Karışımdaki maddeler özelliklerini kaybetmez. Salatadaki domates yine domates tadındadır. Bu yüzden karışımları, maddelerin farklı özelliklerinden yararlanarak ayırabiliriz."
+          ]
+        },
+        {
+          "baslik": "Karışımları Ayırma Yöntemleri",
+          "kartlar": [
+            {
+              "ad": "Eleme",
+              "gorsel": "karisimlar-eleme.jpg",
+              "alt": "Elekten geçirilen un",
+              "yazi": "Tane büyüklüğü farklı katıları elekle ayırırız.",
+              "maddeler": [
+                "Küçük taneler elekten geçer.",
+                "Büyük taneler elekte kalır."
+              ],
+              "ornek": "un ve kepek, kum ve çakıl",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Süzme",
+              "gorsel": "karisimlar-suzme.jpg",
+              "alt": "Süzgeçle suyundan ayrılan makarna",
+              "yazi": "Sıvının içindeki katıyı süzgeç ya da filtreyle ayırırız.",
+              "maddeler": [
+                "Sıvı süzgeçten geçer.",
+                "Katı süzgeçte kalır."
+              ],
+              "ornek": "makarna ve su, çay ve çay yaprağı",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Dinlendirme",
+              "gorsel": "karisimlar-dinlendirme.jpg",
+              "alt": "Bekletilen kumlu suda kumun dibe çökmesi",
+              "yazi": "Karışımı bekletiriz, katı dibe çöker.",
+              "maddeler": [
+                "Üstteki su yavaşça başka kaba aktarılır.",
+                "Kap sarsılmamalıdır."
+              ],
+              "ornek": "kumlu su, çamurlu su",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Yüzdürme",
+              "gorsel": "karisimlar-yuzdurme.jpg",
+              "alt": "Su üstünde yüzen talaşın kaşıkla toplanması",
+              "yazi": "Karışımı suya dökeriz, yüzen maddeyi toplarız.",
+              "maddeler": [
+                "Biri yüzer, diğeri batar.",
+                "Yüzen madde kaşıkla alınır."
+              ],
+              "ornek": "talaş ve kum, mercimek ve kabukları",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Mıknatısla Ayırma",
+              "gorsel": "karisimlar-miknatis.jpg",
+              "alt": "Demir tozunu çeken mıknatıs",
+              "yazi": "Demir içeren maddeleri mıknatısla çekip ayırırız.",
+              "maddeler": [
+                "Mıknatıs demir tozunu, çiviyi, ataşı çeker.",
+                "Talaşı, kumu, pirinci çekmez."
+              ],
+              "ornek": "demir tozu ve talaş, ataş ve pirinç",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Deney Yapalım",
+          "yazi": [
+            "Bir karışımı ayırmadan önce hipotez kurarız: “Talaş suda yüzer, kum batar.” Sonra malzemeleri hazırlar, deneyi yapar ve sonucu kaydederiz. Sonuç hipotezimizi doğrulamazsa yeni bir hipotez kurup yeniden deneriz.",
+            "Deney yaparken maddelerin tadına bakmayız, cam malzemeyi dikkatli kullanırız ve deneyden sonra ellerimizi yıkarız."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "Tuzlu su süzgeçle ayrılır mı?",
+              "cevap": "Hayır. Tuz suya karışınca görünmez olur ve suyla birlikte süzgeçten geçer."
+            },
+            {
+              "soru": "Tuz ile toz şeker elekle ayrılır mı?",
+              "cevap": "Hayır. Tanelerinin büyüklüğü aynıdır, ikisi de elekten geçer."
+            },
+            {
+              "soru": "Bir karışım için tek yöntem mi kullanılır?",
+              "cevap": "Gerekirse birden çok yöntem kullanılır. Çivi, talaş ve kum karışımında önce mıknatısla çivi, sonra yüzdürmeyle talaş ayrılır."
+            },
+            {
+              "soru": "Mıknatıs her şeyi çeker mi?",
+              "cevap": "Hayır. Mıknatıs demir içeren maddeleri çeker. Talaş, kum, kâğıt ve plastiği çekmez."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Saf madde ve karışım",
+            "Beş ayırma yöntemi için ayrı sayfalar ve gerçek örnekler",
+            "Her yöntem için çözümlü örnek ve “Ayrılır mı?” listesi",
+            "Birden çok yöntem kullanma ve karar şeması",
+            "Hipotez kurma, deney tasarlama ve V diyagramı",
+            "Ölçme, tablo ve grafik okuma",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }
