@@ -570,6 +570,17 @@ def pdf_adi(ad):
     return f"{ad[:-1]}, PDF)" if ad.endswith(")") else f"{ad} (PDF)"
 
 
+def konu_basligi(d):
+    """Konu sayfasının başlığı; insanların aradığı ad (aranan) varsa önce o yazılır."""
+    return pdf_adi(f"{d['aranan']} | {d['ad']}" if d.get("aranan") else d["ad"])
+
+
+def sekme_basligi(d):
+    """Google'da ve sekmede görünen başlık. Google uzun başlığı kestiği için aranan ad, sınıf ve tür başta durur."""
+    tur = f"{int(d['sinif'])}. Sınıf {TUR_TEKIL[d['tur']]}"
+    return f"{d['aranan']} – {tur} (PDF) | {d['ad']}" if d.get("aranan") else f"{pdf_adi(d['ad'])} – {tur}"
+
+
 def konu_sayfasi_var(d):
     return bool(d.get("dosya") and d.get("ucretsiz", True))
 
@@ -605,12 +616,12 @@ def konu_sayfasi(d, klasor, tur_adi):
     alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
     govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">{int(d['sinif'])}. Sınıf {e(d['ders'])}</a></nav>
-<p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
+<p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(konu_basligi(d))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
 {pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
 {cevap}</div></section>
 {betik("yazdir.js", k)}{betik("onizleme.js", k)}"""
-    yaz(yol, sayfa(yol, f"{pdf_adi(d['ad'])} – {int(d['sinif'])}. Sınıf {tur}", govde, aktif=klasor,
+    yaz(yol, sayfa(yol, sekme_basligi(d), govde, aktif=klasor,
                    aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''} PDF. Ücretsiz ön izle, yazdır, indir."))
 
 
@@ -1379,6 +1390,9 @@ def dogrula():
         ders = next((x for x in unite_veri if x["sinif"] == int(d["sinif"]) and x["ders"] == d.get("ders")), None)
         if not ders:
             raise SystemExit(f"data/uniteler.json içinde bu ders yok: {d['sinif']}. sınıf {d.get('ders')} ({d['ad']})")
+        if not d.get("aranan"):
+            # "::warning::" satırını GitHub Actions sarı uyarı olarak gösterir; yayın durmaz.
+            print(f"::warning file=data/pdfler.json::aranan yazılmamış: {d['ad']} ({d['tur']}). İnsanların Google'da aradığı konu adını ekle (README: Google'da bulunma).")
         if not d.get("konu") or d.get("unite") not in range(1, len(ders["uniteler"]) + 1):
             raise SystemExit(f"unite (1-{len(ders['uniteler'])}) ve konu yazılmalı: {d['ad']} ({d['tur']})")
 
