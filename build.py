@@ -248,8 +248,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
   var kok = "{k}", kutu = document.getElementById("arama"), girdi = document.getElementById("arama-girdi"),
       liste = document.getElementById("arama-sonuc"), dizin = null;
   function sade(t) {{
-    return t.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
-      .replace(/ö/g, "o").replace(/ç/g, "c").replace(/[.]/g, " ").replace(/\\s+/g, " ").trim();
+    return t.toLocaleLowerCase("tr").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/ı/g, "i").replace(/[.]/g, " ").replace(/\\s+/g, " ").trim();
   }}
   function goster() {{
     var q = sade(girdi.value);
@@ -1336,9 +1335,9 @@ def diger():
     for d in pdf_veri.get("pdfler", []):
         kl = tur_kl.get(d.get("tur"))
         if kl:
-            dizin.append({"b": pdf_adi(d["ad"]), "a": f"{d.get('sinif')}. Sınıf · {d.get('ders', '')}", "u": pdf_adresi(d, kl)})
+            dizin.append({"b": konu_basligi(d), "a": f"{d['sinif']}. Sınıf · {TUR_TEKIL[d['tur']]} · {d.get('ders', '')}", "u": pdf_adresi(d, kl)})
             if cevap_var(d):
-                dizin.append({"b": f"{d['ad']} – Cevap Anahtarı", "a": f"{d['sinif']}. Sınıf · {TUR_TEKIL[d['tur']]}", "u": pdf_adresi(d, kl) + "#cevap", "e": f"cevap anahtari {d.get('ders', '')}"})
+                dizin.append({"b": f"{d['ad']} – Cevap Anahtarı", "a": f"{d['sinif']}. Sınıf · {TUR_TEKIL[d['tur']]}", "u": pdf_adresi(d, kl) + "#cevap", "e": f"cevap anahtari {d.get('ders', '')} {d.get('aranan', '')}"})
     for kitap in gercek_kitaplar:
         for t in kitap["testler"]:
             kod = test_kodu(kitap, t)
