@@ -767,9 +767,9 @@ SERBEST_ETKINLIKLER = [
 ]
 # Ders ayrımı olmayan satırlar: dokununca dersler yerine kendi türleri açılır.
 DERSSIZ_GRUPLAR = [
-    {"klasor": "ek-calismalar", "ad": "Ek Çalışmalar", "simge": "🎁", "pastel": "#FFE3C4", "renk": "#C2570C",
+    {"klasor": "ek-calismalar", "ad": "Ek Çalışmalar", "simge": "🎁", "pastel": "#DDF0BF", "renk": "#4F8A10",
      "etiket": "Ek çalışma türü", "siniflar": (1, 2, 3, 4), "ogeler": EK_CALISMALAR},
-    {"klasor": "serbest-etkinlikler", "ad": "Serbest Etkinlikler", "simge": "🎈", "pastel": "#C9ECEE", "renk": "#0E7480",
+    {"klasor": "serbest-etkinlikler", "ad": "Serbest Etkinlikler", "simge": "🎈", "pastel": "#FFF0A3", "renk": "#DDAA00",
      "etiket": "Serbest etkinlik türü", "siniflar": (1, 2, 3), "ogeler": SERBEST_ETKINLIKLER},
 ]
 OGRENCI_SAYFALARI = [
