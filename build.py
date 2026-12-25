@@ -674,10 +674,28 @@ def unite_listesi(n, ogeler, klasor):
         hazir = sum(d["ders"] == x["ders"] for d in ogeler)
         bilgi = f"{len(x['uniteler'])} {BOLUM_ADI[x['ders']][0]}" + (f" · {hazir} Hazır" if hazir else "")
         dersler.append((x["ders"], bilgi, unite_kutulari(x, ogeler, klasor)))
-    return ders_secimi(dersler)
+    return ders_secimi(dersler, serbest_ders_kartlari(n, "../../"))
 
 
-def ders_secimi(dersler):
+def serbest_ders_kartlari(n, k, aktif=""):
+    """Kendi sayfası olan derslerin (Serbest Etkinlikler) ders düğmeleri."""
+    return "".join(
+        f'<a class="ders-kart" href="{k}{g["klasor"]}/{g["ogeler"][0][0]}/{n}/index.html" style="--zemin:{g["pastel"]};--vurgu:{g["renk"]}"'
+        f'{" aria-current=page" if aktif == g["klasor"] else ""}><i aria-hidden="true">{g["simge"]}</i><b>{g["ad"]}</b><small>{len(g["ogeler"])} Etkinlik Türü</small></a>'
+        for g in DERSSIZ_GRUPLAR if g["ders"] and n in g["siniflar"])
+
+
+def ders_gecis(n, k, aktif):
+    """Serbest Etkinlikler sayfalarının üstündeki ders sırası; öbür dersler ilk içerik türünde açılır."""
+    kartlar = ""
+    for ders in (x["ders"] for x in unite_veri if x["sinif"] == n):
+        simge, zemin, kenar = DERS_KART[ders]
+        kartlar += (f'<a class="ders-kart" href="{k}{TURLER[0][0]}/{n}/index.html#{arama_kisa(ders)}" style="--zemin:{zemin};--vurgu:{kenar}">'
+                    f'<i aria-hidden="true">{simge}</i><b>{e(ders)}</b></a>')
+    return f'<nav class="ders-secili ders-gecis" aria-label="Ders"><div class="ders-kartlar">{kartlar}{serbest_ders_kartlari(n, k, aktif)}</div></nav>'
+
+
+def ders_secimi(dersler, ek_kartlar=""):
     """dersler: (ders, kartın alt yazısı, ders seçilince açılan içerik) listesi. Döner: (ders kartları, bölümler)"""
     kartlar = bolumler = ""
     for ders, bilgi, icerik in dersler:
@@ -686,7 +704,7 @@ def ders_secimi(dersler):
         kartlar += (f'<a class="ders-kart" href="#{kisa}" data-ders="{kisa}" data-ad="{e(ders)}" style="--zemin:{zemin};--vurgu:{kenar}">'
                     f'<i aria-hidden="true">{simge}</i><b>{e(ders)}</b><small>{bilgi}</small></a>')
         bolumler += f'<div class="ders-bolum" data-ders="{kisa}"><h2 class="ders-ad">{e(ders)}</h2>{icerik}</div>'
-    return f'<nav class="ders-sec" aria-label="Ders seç" hidden><p class="ders-soru">Hangi Ders?</p><div class="ders-kartlar">{kartlar}</div></nav>', bolumler
+    return f'<nav class="ders-sec" aria-label="Ders seç" hidden><p class="ders-soru">Hangi Ders?</p><div class="ders-kartlar">{kartlar}{ek_kartlar}</div></nav>', bolumler
 
 
 def arama_kisa(ad):
@@ -697,7 +715,7 @@ def arama_kisa(ad):
 DERS_BETIGI = """<script>
 (function () {
   // Ders adrestedir (#matematik): geri tuşu ders kartlarına döner, bağlantı paylaşılabilir.
-  var secim = document.querySelector(".ders-sec"), kartlar = secim.querySelectorAll(".ders-kart"), kok = document.documentElement;
+  var secim = document.querySelector(".ders-sec"), kartlar = secim.querySelectorAll(".ders-kart[data-ders]"), kok = document.documentElement;
   var bolumler = document.querySelectorAll(".ders-bolum"), gecisler = document.querySelectorAll(".sinif-gecis a, .tur-gecis a, .ek-gecis a");
   var basDers = document.querySelector(".bas-ders"), baslik = document.querySelector(".p-baslik"), sekme = document.title, ilkBaslik = baslik.textContent;
   function adresten() {
@@ -765,12 +783,13 @@ SERBEST_ETKINLIKLER = [
     ("masal-saati", "Masal Saati", "🏰", "#E3D8F8", "Okunacak masallar ve masal üzerine küçük çalışmalar."),
     ("geleneksel-oyunlar", "Geleneksel Oyunlar", "🤸", "#CDEFDD", "Sınıfta ve bahçede hep birlikte oynanan oyunların anlatımı."),
 ]
-# Ders ayrımı olmayan satırlar: dokununca dersler yerine kendi türleri açılır.
+# İçerik türleri yerine kendi türleri açılan satırlar. "ders": True olan (Serbest Etkinlikler) başlı başına bir derstir:
+# içerik türü kısayollarında durmaz, ders düğmelerinin yanında durur.
 DERSSIZ_GRUPLAR = [
     {"klasor": "ek-calismalar", "ad": "Ek Çalışmalar", "simge": "🎁", "pastel": "#DDF0BF", "renk": "#4F8A10",
-     "etiket": "Ek çalışma türü", "siniflar": (1, 2, 3, 4), "ogeler": EK_CALISMALAR},
+     "etiket": "Ek çalışma türü", "ders": False, "siniflar": (1, 2, 3, 4), "ogeler": EK_CALISMALAR},
     {"klasor": "serbest-etkinlikler", "ad": "Serbest Etkinlikler", "simge": "🎈", "pastel": "#FFF59D", "renk": "#FFDD00",
-     "etiket": "Serbest etkinlik türü", "siniflar": (1, 2, 3), "ogeler": SERBEST_ETKINLIKLER},
+     "etiket": "Serbest etkinlik türü", "ders": True, "siniflar": (1, 2, 3), "ogeler": SERBEST_ETKINLIKLER},
 ]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
@@ -807,7 +826,7 @@ def tur_gecis(n, k, aktif, d=None):
         ogeler += (f'<a href="{k}{hedef}" style="--zemin:{TUR_PASTEL[kl]};--vurgu:{TUR_RENK[kl]}"{" aria-current=page" if kl == aktif else ""}>'
                    f'<i aria-hidden="true">{TUR_SIMGE[kl]}</i>{ad}</a>')
     for g in DERSSIZ_GRUPLAR:
-        if n not in g["siniflar"]:
+        if g["ders"] or n not in g["siniflar"]:
             continue
         ogeler += (f'<a href="{k}{g["klasor"]}/{g["ogeler"][0][0]}/{n}/index.html{ders}" style="--zemin:{g["pastel"]};--vurgu:{g["renk"]}"'
                    f'{" aria-current=page" if aktif == g["klasor"] else ""}><i aria-hidden="true">{g["simge"]}</i>{g["ad"]}</a>')
@@ -939,10 +958,10 @@ def derssiz_grup_sayfalari():
 <nav class="ekmek"><a href="../../../sinif/{n}/index.html">{n}. Sınıf</a>{EKMEK_OK}<span>{g["ad"]}</span></nav>
 <h1 class="p-baslik">{n}. Sınıf {ad}</h1>
 <p class="p-giris">{acik}</p>
-<div class="filtreler sinif-gecis">{siniflar}</div>{tur_gecis(n, "../../../", g["klasor"])}
+<div class="filtreler sinif-gecis">{siniflar}</div>{(ders_gecis if g["ders"] else tur_gecis)(n, "../../../", g["klasor"])}
 <nav class="ek-gecis" style="--p:{g["pastel"]};--r:{g["renk"]}" aria-label="{g["etiket"]}">{kardesler}</nav></div></section>
 <section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{yakinda_kutu(f'{n}. sınıf {ad.lower()} çok yakında burada.')}</div></section>
-{EK_BETIGI}"""
+{"" if g["ders"] else EK_BETIGI}"""
                 yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
 
 
