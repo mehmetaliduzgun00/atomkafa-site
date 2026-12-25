@@ -1,0 +1,194 @@
+{
+  "_aciklama": "Konu sayfasındaki görselli özet. Anahtar, data/pdfler.json kayıtlarındaki `ozet` ile aynı yazılır. Özet yalnız konu anlatımı sayfasında görünür; konunun diğer sayfaları oraya bağlantı verir. Bölümde şunlardan biri olur: yazi (paragraflar), kartlar, sorular, liste. renk: turuncu | mavi | mor | yesil. gorsel: src/assets/ozet/ altındaki dosya. Yazı ve görseller konunun kendi PDF'inden alınır.",
+  "ozetler": {
+    "3-fen-maddenin-halleri": {
+      "kisa": "Çevremizdeki maddeler katı, sıvı ya da gaz hâlde bulunur. Katının belirli bir şekli vardır, sıvı konulduğu kabın şeklini alır, gaz bulunduğu yere yayılır.",
+      "bolumler": [
+        {
+          "baslik": "Madde Nedir?",
+          "yazi": [
+            "Kütlesi olan ve boşlukta yer kaplayan her şeye madde denir. Ceviz, süt ve balondaki hava birer maddedir. Sevinç, düşünce ve korku ise madde değildir.",
+            "Göremesek de hava bir maddedir. Balonu şişirdiğimizde hava balonun içinde yer kaplar, balon bu yüzden büyür."
+          ]
+        },
+        {
+          "baslik": "Maddenin Hâlleri",
+          "kartlar": [
+            {
+              "ad": "Katı",
+              "gorsel": "maddenin-halleri-kati.jpg",
+              "alt": "Üst üste dizilmiş taşlar",
+              "yazi": "Belirli bir şekli olan maddelerdir.",
+              "maddeler": [
+                "Konulduğu kabın şeklini almaz.",
+                "Elle tutulabilir."
+              ],
+              "ornek": "taş, kalem, buz, tuz",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Sıvı",
+              "gorsel": "maddenin-halleri-sivi.jpg",
+              "alt": "Bardağa dökülen su",
+              "yazi": "Belirli bir şekli yoktur, konulduğu kabın şeklini alır.",
+              "maddeler": [
+                "Bir kaptan başka kaba dökülebilir.",
+                "Kap devrilirse çevreye yayılır."
+              ],
+              "ornek": "su, süt, bal, zeytinyağı",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Gaz",
+              "gorsel": "maddenin-halleri-gaz.jpg",
+              "alt": "İçi hava dolu kırmızı balon",
+              "yazi": "Belirli bir şekli yoktur, bulunduğu yere yayılır.",
+              "maddeler": [
+                "Kapalı kabın her yerini doldurur.",
+                "Çoğu gözle görülmez."
+              ],
+              "ornek": "hava, su buharı",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Suyun Üç Hâli",
+          "kartlar": [
+            {
+              "ad": "Buz: Katı",
+              "gorsel": "maddenin-halleri-buz.jpg",
+              "alt": "Saçaktan sarkan buzlar",
+              "yazi": "Buzlukta ve saçaklarda görürüz.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Su: Sıvı",
+              "gorsel": "maddenin-halleri-su.jpg",
+              "alt": "Musluktan şişeye dolan su",
+              "yazi": "Muslukta, yağmurda ve denizde görürüz.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Su Buharı: Gaz",
+              "gorsel": "maddenin-halleri-su-buhari.jpg",
+              "alt": "Kaynayan çaydanlıktan çıkan buhar",
+              "yazi": "Kaynayan çaydanlıktan çıkar, havaya yayılır.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "Bal katı mı, sıvı mı?",
+              "cevap": "Bal yavaş dökülür ama konulduğu kavanozun şeklini alır. Bal sıvıdır."
+            },
+            {
+              "soru": "Kum neden sıvı değil?",
+              "cevap": "Kum akar ama her tanesinin kendi şekli vardır. Kum katıdır."
+            },
+            {
+              "soru": "Oyun hamuru sıvı mı?",
+              "cevap": "Şeklini biz elimizle değiştiririz, kabına kendiliğinden yayılmaz. Oyun hamuru katıdır."
+            },
+            {
+              "soru": "Balon hangi hâlde?",
+              "cevap": "Balonun lastiği katı, içindeki hava gazdır."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Maddelerin nitelikleri",
+            "Katı, sıvı ve gaz maddeler",
+            "Üç hâlin karşılaştırma tablosu",
+            "Evde yapılabilecek üç deney",
+            "6 çözümlü örnek",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
+    },
+    "3-mat-paralar": {
+      "kisa": "Ülkemizin parası Türk lirasıdır. Altı çeşit kâğıt paramız vardır, madenî paralarımızın bir kısmı kuruş, bir kısmı liradır. 100 kuruş 1 lira eder.",
+      "bolumler": [
+        {
+          "baslik": "Para Nedir?",
+          "yazi": [
+            "Mal ve hizmet alırken kullandığımız araca para denir. Ekmek, defter ve top birer maldır. Otobüsle yolculuk ve kukla gösterisi birer hizmettir.",
+            "Ülkemizin parası Türk lirasıdır. Kısaca TL yazarız, simgesi ₺ işaretidir. Liranın küçük parçasına kuruş denir, kısaca kr yazarız."
+          ]
+        },
+        {
+          "baslik": "Paralarımızı Tanıyalım",
+          "kartlar": [
+            {
+              "ad": "Kâğıt Paralar",
+              "gorsel": "paralarimiz-kagit.jpg",
+              "alt": "5, 10, 20, 50, 100 ve 200 TL kâğıt paralar",
+              "yazi": "Altı çeşit kâğıt paramız var. Değeri büyüdükçe kâğıt paranın boyu da uzar.",
+              "maddeler": [
+                "En küçüğü 5 TL, en büyüğü 200 TL'dir.",
+                "Kâğıt paraya banknot da denir."
+              ],
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Madenî Paralar",
+              "gorsel": "paralarimiz-madeni.jpg",
+              "alt": "5, 10, 25, 50 kuruş, 1 TL ve 5 TL madenî paralar",
+              "yazi": "Metalden yapılır ve yuvarlaktır. Bir kısmı kuruş, bir kısmı liradır.",
+              "maddeler": [
+                "5 TL hem madenî hem kâğıt olabilir, değeri aynıdır.",
+                "Madenî paralarımız Darphane'de basılır."
+              ],
+              "renk": "mavi"
+            }
+          ]
+        },
+        {
+          "baslik": "Lira ile Kuruş",
+          "yazi": [
+            "100 kuruş 1 lira eder. 2 tane 50 kuruş, 4 tane 25 kuruş ya da 10 tane 10 kuruş 1 lira yapar.",
+            "Değeri eşit olan paraları birbiriyle değiştirebiliriz. Paralar değişir ama toplam değer değişmez. Kâğıt parayı daha küçük paralara çevirmeye para bozdurma denir."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "3 TL 50 kr kaç kuruştur?",
+              "cevap": "3 TL 300 kuruş eder. 300 kr + 50 kr = 350 kr."
+            },
+            {
+              "soru": "4 TL 5 kr, 450 kuruş mudur?",
+              "cevap": "Hayır. 4 TL 400 kuruştur, üstüne 5 kuruş ekleriz: 405 kuruş."
+            },
+            {
+              "soru": "Para üstünü nasıl buluruz?",
+              "cevap": "Verdiğimiz paradan tutarı çıkarırız. 55 TL'lik alışverişte 60 TL verirsek para üstü 5 TL'dir."
+            },
+            {
+              "soru": "En az sayıda parayla nasıl öderiz?",
+              "cevap": "Her adımda tutarı geçmeyen en büyük parayı seçeriz. 260 TL için 200 + 50 + 10."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Kâğıt ve madenî paralarımız",
+            "Paraları değerine göre sıralama",
+            "Lira ve kuruş dönüştürme",
+            "Para bozdurma ve para üstü",
+            "7 çözümlü örnek",
+            "Kavram haritası ve 8 “Sıra sende” sorusu"
+          ]
+        }
+      ]
+    }
+  }
+}

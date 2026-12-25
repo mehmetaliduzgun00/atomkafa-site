@@ -45,6 +45,7 @@ gercek_kitaplar = [k for k in veri["kitaplar"] if not k.get("ornek")]
 urunler = json.loads((KOK / "data/urunler.json").read_text(encoding="utf-8"))["urunler"]
 kagit_veri = json.loads((KOK / "data/kagitlar.json").read_text(encoding="utf-8"))
 pdf_veri = json.loads((KOK / "data/pdfler.json").read_text(encoding="utf-8"))
+ozet_veri = json.loads((KOK / "data/ozetler.json").read_text(encoding="utf-8"))["ozetler"]
 unite_veri = json.loads((KOK / "data/uniteler.json").read_text(encoding="utf-8"))["dersler"]
 ALAN = site["alan_adi"].strip().rstrip("/")
 BASE_URL = f"https://{ALAN}"
@@ -599,6 +600,40 @@ def pdf_adresi(d, klasor):
     return f'{klasor}/{int(d["sinif"])}/' + (f'{Path(d["dosya"]).stem}/' if konu_sayfasi_var(d) else "") + "index.html"
 
 
+def ozet_bolumu(b, k):
+    """Özetin tek bölümü: yazi, kartlar, sorular ya da liste (data/ozetler.json)."""
+    if "yazi" in b:
+        ic = f'<div class="oz-kutu">{"".join(f"<p>{e(p)}</p>" for p in b["yazi"])}</div>'
+    elif "kartlar" in b:
+        kartlar = ""
+        for x in b["kartlar"]:
+            boy = Image.open(SRC / "assets/ozet" / x["gorsel"]).size
+            maddeler = "".join(f"<li>{e(m)}</li>" for m in x.get("maddeler", []))
+            kartlar += (f'<article class="oz-{e(x.get("renk", "turuncu"))}"><img src="{k}assets/ozet/{e(x["gorsel"])}" alt="{e(x["alt"])}" width="{boy[0]}" height="{boy[1]}" loading="lazy">'
+                        f'<div><h3>{e(x["ad"])}</h3><p>{e(x["yazi"])}</p>' + (f"<ul>{maddeler}</ul>" if maddeler else "")
+                        + (f'<p><b>Örnek:</b> {e(x["ornek"])}</p>' if x.get("ornek") else "") + "</div></article>")
+        ic = f'<div class="oz-kartlar oz-{len(b["kartlar"])}li">{kartlar}</div>'
+    elif "sorular" in b:
+        ic = '<div class="oz-sorular">' + "".join(f'<div class="oz-kutu"><h3>{e(x["soru"])}</h3><p>{e(x["cevap"])}</p></div>' for x in b["sorular"]) + "</div>"
+    else:
+        ic = f'<div class="oz-kutu"><ul class="oz-liste">{"".join(f"<li>{e(x)}</li>" for x in b["liste"])}</ul></div>'
+    return f'<h2>{e(b["baslik"])}</h2>{ic}'
+
+
+def konu_ozeti(d, k):
+    """Konu anlatımı sayfasında özetin tamamı; konunun diğer sayfalarında kısa tanıtım ve oraya bağlantı."""
+    o = ozet_veri.get(d.get("ozet"))
+    if not o:
+        return ""
+    if d["tur"] == "konu-anlatimi":
+        ic = "".join(ozet_bolumu(b, k) for b in o["bolumler"])
+    else:
+        anlatim = next((x for x in pdf_veri["pdfler"] if x.get("ozet") == d["ozet"] and x["tur"] == "konu-anlatimi" and konu_sayfasi_var(x)), None)
+        git = f'<a class="pk-dugme" href="{k}{pdf_adresi(anlatim, "konu-anlatimi")}#ozet">📘 Konuyu Oku</a>' if anlatim else ""
+        ic = f'<h2>Konuyu Hatırlayalım</h2><div class="oz-kutu"><p>{e(o["kisa"])}</p>{git}</div>'
+    return f'<section class="ozet" id="ozet"><div class="kapsayici">{ic}</div></section>'
+
+
 def konu_sayfasi(d, klasor, tur_adi):
     """Bir konunun sayfası: üstte kâğıdın kendisi, varsa altında cevap anahtarı."""
     k, yol, tur = "../../../", pdf_adresi(d, klasor), TUR_TEKIL[d["tur"]]
@@ -625,6 +660,7 @@ def konu_sayfasi(d, klasor, tur_adi):
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
 {pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
 {cevap}</div></section>
+{konu_ozeti(d, k)}
 {betik("yazdir.js", k)}{betik("onizleme.js", k)}"""
     yaz(yol, sayfa(yol, sekme_basligi(d), govde, aktif=klasor,
                    aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''} PDF. Ücretsiz ön izle, yazdır, indir."))
@@ -1395,6 +1431,8 @@ def dogrula():
         ders = next((x for x in unite_veri if x["sinif"] == int(d["sinif"]) and x["ders"] == d.get("ders")), None)
         if not ders:
             raise SystemExit(f"data/uniteler.json içinde bu ders yok: {d['sinif']}. sınıf {d.get('ders')} ({d['ad']})")
+        if konu_sayfasi_var(d) and d.get("ozet") not in ozet_veri:
+            print(f"::warning file=data/pdfler.json::özet yazılmamış: {d['ad']} ({d['tur']}). data/ozetler.json'a konunun özetini ekle (README: Konu özeti).")
         if not d.get("aranan"):
             # "::warning::" satırını GitHub Actions sarı uyarı olarak gösterir; yayın durmaz.
             print(f"::warning file=data/pdfler.json::aranan yazılmamış: {d['ad']} ({d['tur']}). İnsanların Google'da aradığı konu adını ekle (README: Google'da bulunma).")

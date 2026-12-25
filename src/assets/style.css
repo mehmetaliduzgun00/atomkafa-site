@@ -1356,3 +1356,27 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 }
 @media (min-width: 601px) and (max-width: 1100px) { .tur-gecis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 370px) { .tur-gecis a { font-size: .72rem; gap: .2rem; padding: .2rem; } .tur-gecis i { width: 20px; height: 20px; font-size: .75rem; } .ek-gecis a { font-size: .8rem; } }
+
+/* Konu sayfasındaki görselli özet (data/ozetler.json) */
+.p-bolum:has(+ .ozet) { padding-bottom: 1rem; }
+.ozet { padding: 0 0 3rem; }
+.ozet h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 2rem 0 .8rem; }
+.ozet h3 { margin: 0 0 .3rem; font-size: 1.2rem; }
+.ozet p { margin: 0 0 .6rem; font-size: 1.05rem; line-height: 1.6; }
+.ozet p:last-child, .ozet ul:last-child { margin-bottom: 0; }
+.oz-kutu, .oz-kartlar article { background: #fff; border-radius: 22px; box-shadow: 0 6px 20px rgba(20, 33, 61, .07); }
+.oz-kutu { padding: 1.2rem 1.5rem; }
+.oz-kartlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.oz-2li, .oz-sorular { grid-template-columns: 1fr 1fr; }
+.oz-kartlar article { overflow: hidden; border-top: 6px solid var(--turuncu); }
+.oz-kartlar .oz-mavi { border-color: #2F6FDB; }
+.oz-kartlar .oz-mor { border-color: #7A52C7; }
+.oz-kartlar .oz-yesil { border-color: #2BA36B; }
+.oz-kartlar img { display: block; width: 100%; height: 180px; object-fit: cover; }
+.oz-2li img { object-fit: contain; background: #F2F4F7; box-sizing: border-box; padding: 8px; }
+.oz-kartlar article > div { padding: 1rem 1.2rem 1.1rem; }
+.oz-kartlar ul { margin: 0 0 .6rem; padding-left: 1.1rem; line-height: 1.55; }
+.oz-sorular { display: grid; gap: 14px; }
+.oz-liste { columns: 2; gap: 2rem; line-height: 1.8; margin: 0; padding-left: 1.2rem; }
+.ozet .pk-dugme { text-decoration: none; }
+@media (max-width: 760px) { .oz-kartlar, .oz-sorular { grid-template-columns: 1fr; } .oz-liste { columns: 1; } .oz-2li img { height: auto; } }
