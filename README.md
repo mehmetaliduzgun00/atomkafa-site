@@ -10,7 +10,23 @@ Statik site. `main` dalına her gönderimde GitHub Actions siteyi üretir ve Git
 | Testler ve cevap anahtarları | `data/kitaplar.json` + PDF'ler `src/pdf/` |
 | Sınıf PDF'leri (ana sayfadaki "Son eklenenler" de buradan gelir; `tarih`: `2026-12-22`) | `data/pdfler.json` |
 | Bir PDF'nin cevap anahtarı | `data/pdfler.json` içinde `cevap`: `src/pdf/` altındaki PDF ya da `data/kagitlar.json` kodu + tür harfi (`3-mat-paralar-t`) |
+| İnsanların Google'da aradığı konu adı | `data/pdfler.json` içinde `aranan` (her yeni PDF'de yazılır, aşağıya bak) |
 | Alan adı, sosyal medya | `data/site.json` |
+
+### Google'da bulunma: `aranan`
+
+Her PDF kaydına, insanların Google'a yazdığı kısa konu adı `aranan` alanıyla eklenir. `ad` MEB'deki konu adı olarak kalır.
+
+```json
+"ad": "Maddenin Katı, Sıvı ve Gaz Hâli",
+"aranan": "Maddenin Hâlleri",
+```
+
+- Sayfa başlığı: `Maddenin Hâlleri | Maddenin Katı, Sıvı ve Gaz Hâli (PDF)`
+- Google başlığı: `Maddenin Hâlleri – 3. Sınıf Yaprak Test (PDF) | Maddenin Katı, Sıvı ve Gaz Hâli | AtomKafa Eğitim`
+- Arada dik çizgi `|` durur; onu, sınıfı, türü ve `(PDF)` yazısını `build.py` ekler, `aranan` alanına yazılmaz.
+- Sözü seçerken konuyu Google'da ara, benzer sitelerin en çok kullandığı adı al. Aynı konunun bütün PDF'lerinde aynı söz yazılır. Her kelime büyük harfle başlar, şapkalar korunur (Hâl, Kâğıt).
+- Yazılmazsa site yine yayınlanır, ama üretim sırasında uyarı çıkar.
 
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
 
