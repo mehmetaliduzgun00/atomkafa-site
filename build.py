@@ -593,7 +593,7 @@ def konu_sayfasi(d, klasor, tur_adi):
         cevap = f'<div id="cevap">{pdf_karti(dosya, sayfalar, "Cevap Anahtarı", f"{d["ad"]} – Cevap Anahtarı", k, sinif=" pk-cevap")}{ek}</div>'
     alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
     govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../index.html">← {int(d['sinif'])}. Sınıf {e(tur_adi)}</a></nav>
+<nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">← {int(d['sinif'])}. Sınıf {e(d['ders'])} {e(tur_adi)}</a></nav>
 <p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1></div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
 {pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
@@ -611,6 +611,11 @@ UNITE_RENK = [("#CFE0FB", "#2F6FDB"), ("#FFE0BF", "#F28C28"), ("#CDEFDD", "#2BA3
 # MEB programındaki bölüm adı derse göre değişir: (ad, "Bu ... çalışmaları" cümlesindeki hâli)
 BOLUM_ADI = {"Türkçe": ("Tema", "temanın"), "Matematik": ("Tema", "temanın"), "Fen Bilimleri": ("Ünite", "ünitenin"),
              "Hayat Bilgisi": ("Öğrenme Alanı", "öğrenme alanının"), "Sosyal Bilgiler": ("Öğrenme Alanı", "öğrenme alanının")}
+
+
+# Ders kartları: (simge, zemin, kenar)
+DERS_KART = {"Türkçe": ("📖", "#FAD4D4", "#D64541"), "Matematik": ("🔢", "#CFE0FB", "#2F6FDB"), "Hayat Bilgisi": ("🏡", "#CDEFDD", "#2BA36B"),
+             "Fen Bilimleri": ("🔬", "#E3D8F8", "#7A52C7"), "Sosyal Bilgiler": ("🌍", "#FFE0BF", "#F28C28")}
 
 
 def konu_karesi(ad, simge, d=None, klasor=""):
@@ -651,15 +656,18 @@ def unite_kutulari(ders, ogeler, klasor):
 
 
 def unite_listesi(n, ogeler, klasor):
-    """Sınıf sayfasının içi: (ders düğmeleri, derslerin ünite kutuları). Betik kapalıysa bütün dersler alt alta görünür."""
-    dersler = [x for x in unite_veri if x["sinif"] == n]
-    dolu = {d["ders"] for d in ogeler}
-    acik = next((x["ders"] for x in dersler if x["ders"] in dolu), "Matematik")
-    dugmeler = "".join(f'<button type="button" class="filtre" data-ders="{arama_kisa(x["ders"])}" aria-pressed="{str(x["ders"] == acik).lower()}">{e(x["ders"])}</button>'
-                       for x in dersler)
-    bolumler = "".join(f'<div class="ders-bolum" data-ders="{arama_kisa(x["ders"])}"><h2 class="ders-ad">{e(x["ders"])}</h2>{unite_kutulari(x, ogeler, klasor)}</div>'
-                       for x in dersler)
-    return f'<div class="filtreler ders-gecis" role="group" aria-label="Ders seç" hidden>{dugmeler}</div>', bolumler
+    """Sınıf sayfasının içi: (ders kartları, derslerin ünite kutuları). Önce yalnız ders kartları görünür;
+    ders seçilince kartlar küçülür, o dersin kutuları açılır. Betik kapalıysa bütün dersler alt alta görünür."""
+    kartlar = bolumler = ""
+    for x in (x for x in unite_veri if x["sinif"] == n):
+        ders, kisa = x["ders"], arama_kisa(x["ders"])
+        simge, zemin, kenar = DERS_KART[ders]
+        hazir = sum(d["ders"] == ders for d in ogeler)
+        bilgi = f"{len(x['uniteler'])} {BOLUM_ADI[ders][0]}" + (f" · {hazir} Hazır" if hazir else "")
+        kartlar += (f'<a class="ders-kart" href="#{kisa}" data-ders="{kisa}" data-ad="{e(ders)}" style="--zemin:{zemin};--vurgu:{kenar}">'
+                    f'<i aria-hidden="true">{simge}</i><b>{e(ders)}</b><small>{bilgi}</small></a>')
+        bolumler += f'<div class="ders-bolum" data-ders="{kisa}"><h2 class="ders-ad">{e(ders)}</h2>{unite_kutulari(x, ogeler, klasor)}</div>'
+    return f'<nav class="ders-sec" aria-label="Ders seç" hidden><p class="ders-soru">Hangi Ders?</p><div class="ders-kartlar">{kartlar}</div></nav>', bolumler
 
 
 def arama_kisa(ad):
@@ -669,19 +677,26 @@ def arama_kisa(ad):
 
 DERS_BETIGI = """<script>
 (function () {
-  var cubuk = document.querySelector(".ders-gecis"), dugmeler = cubuk.querySelectorAll("button");
+  // Ders adrestedir (#matematik): geri tuşu ders kartlarına döner, bağlantı paylaşılabilir.
+  var secim = document.querySelector(".ders-sec"), kartlar = secim.querySelectorAll(".ders-kart"), kok = document.documentElement;
   var bolumler = document.querySelectorAll(".ders-bolum"), siniflar = document.querySelectorAll(".sinif-gecis a");
-  function sec(ders) {
-    dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ders === ders)); });
-    bolumler.forEach(function (b) { b.hidden = b.dataset.ders !== ders; });
-    siniflar.forEach(function (a) { a.hash = ders; });
+  var basDers = document.querySelector(".bas-ders"), baslik = document.querySelector(".p-baslik"), sekme = document.title, ilkBaslik = baslik.textContent;
+  function adresten() {
+    var ders = location.hash.slice(1), kart = [].find.call(kartlar, function (k) { return k.dataset.ders === ders; });
+    kartlar.forEach(function (k) { if (k === kart) k.setAttribute("aria-current", "true"); else k.removeAttribute("aria-current"); });
+    bolumler.forEach(function (b) { b.hidden = !kart || b.dataset.ders !== ders; });
+    siniflar.forEach(function (a) { a.hash = kart ? ders : ""; });
+    basDers.textContent = kart ? kart.dataset.ad + " " : "";
+    document.title = kart ? sekme.replace(ilkBaslik, baslik.textContent) : sekme;
+    kok.classList.toggle("ders-secili", !!kart);
   }
-  var var_mi = function (ders) { return [].some.call(dugmeler, function (b) { return b.dataset.ders === ders; }); };
-  var ilk = cubuk.querySelector('[aria-pressed="true"]').dataset.ders;
-  function adresten() { var h = location.hash.slice(1); sec(var_mi(h) ? h : ilk); }
-  dugmeler.forEach(function (b) { b.addEventListener("click", function () { history.replaceState(null, "", "#" + b.dataset.ders); sec(b.dataset.ders); }); });
-  window.addEventListener("hashchange", adresten);
-  cubuk.hidden = false; document.documentElement.classList.add("ders-secili"); adresten();
+  kartlar.forEach(function (k) { k.addEventListener("click", function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); if (k.hash !== location.hash) history.pushState(null, "", k.hash);
+    adresten(); window.scrollTo({ top: 0, behavior: "instant" });
+  }); });
+  window.addEventListener("popstate", adresten); window.addEventListener("hashchange", adresten);
+  secim.hidden = false; kok.classList.add("ders-betik"); adresten();
   // Telefonda üniteler kapalı gelir, başlığa dokununca açılır; geniş ekranda hep açık durur.
   var telefon = matchMedia("(max-width: 699px)"), basliklar = document.querySelectorAll(".unite-ac");
   function ac(b, acik) { b.setAttribute("aria-expanded", String(acik)); document.getElementById(b.getAttribute("aria-controls")).hidden = !acik; }
@@ -784,7 +799,7 @@ def tur_sayfalari():
                 for m in range(1, 5))
             govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
-<h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
+<h1 class="p-baslik">{n}. Sınıf <span class="bas-ders"></span>{e(ad)}</h1>
 <p class="p-giris">Dersini seç, konuya dokun: ön izle, yazdır, indir.</p>
 <div class="filtreler sinif-gecis">{diger_siniflar}</div>{dersler}</div></section>
 <section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{icerik}</div></section>{ek}

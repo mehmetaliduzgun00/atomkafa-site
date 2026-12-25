@@ -1249,10 +1249,25 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .unite-sayfa { padding: 2rem 0 .4rem; }
 .unite-sayfa .p-baslik { font-size: clamp(2rem, 4.6vw, 3.2rem); }
 .unite-sayfa .filtreler { justify-content: flex-start; margin: 0 0 .7rem; }
-.unite-sayfa .filtreler[hidden] { display: none; }
-.ders-gecis .filtre { border-color: var(--lacivert); }
-.ders-gecis .filtre[aria-pressed="true"] { background: var(--lacivert); color: #fff; }
-.ders-secili .ders-ad { display: none; }
+.ders-soru { font-weight: 700; font-size: 1.4rem; margin: 1.2rem 0 .7rem; color: var(--lacivert); }
+.ders-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.ders-kart { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 150px; box-sizing: border-box; padding: .9rem .5rem; text-align: center; text-decoration: none;
+  color: var(--lacivert); background: var(--zemin); border: 3px solid var(--vurgu); border-radius: 22px; box-shadow: 0 8px 18px -10px rgba(20, 33, 61, .4); transition: transform .2s ease; }
+html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
+.ders-kart:focus-visible { outline: 3px solid #2459B8; outline-offset: 3px; }
+.ders-kart i { font-style: normal; font-size: 2.6rem; line-height: 1.15; }
+.ders-kart b { font-size: 1.25rem; line-height: 1.2; }
+.ders-kart small { font-size: .92rem; color: #414B63; }
+@media (min-width: 700px) { .ders-kartlar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; } .ders-kart { min-height: 190px; } .ders-kart i { font-size: 3.2rem; } .ders-kart b { font-size: 1.4rem; } }
+.ders-betik .ders-ad, .ders-secili .ders-soru, .ders-secili .unite-sayfa .p-giris, .ders-secili .ders-kart small { display: none; }
+.ders-secili .unite-sayfa .p-baslik { margin-bottom: 1rem; }
+.ders-secili .ders-kartlar { gap: .5rem; }
+.ders-secili .ders-kart { flex-direction: row; gap: .45rem; min-height: 48px; padding: .4rem .5rem; border-width: 2px; border-radius: 999px; background: #fff; box-shadow: none; }
+.ders-secili .ders-kart i { font-size: 1.2rem; }
+.ders-secili .ders-kart b { font-size: 1.02rem; }
+.ders-secili .ders-kart[aria-current] { background: var(--lacivert); border-color: var(--lacivert); color: #fff; }
+@media (min-width: 700px) { .ders-secili .ders-kartlar { display: flex; flex-wrap: wrap; } .ders-secili .ders-kart { padding: .4rem 1.2rem; } }
+@media (max-width: 600px) { .unite-sayfa .sinif-gecis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; } .unite-sayfa .sinif-gecis .filtre { padding-left: 0; padding-right: 0; text-align: center; font-size: .95rem; } }
 .unite { background: #fff; border: 2px solid var(--zemin); border-radius: 22px; overflow: hidden; margin-bottom: 1.1rem; box-shadow: 0 5px 16px -8px rgba(20, 33, 61, .25); }
 .unite-ust { margin: 0; font-size: 1.2rem; line-height: 1.25; }
 .unite-ac { display: flex; align-items: center; gap: .9rem; width: 100%; box-sizing: border-box; padding: .8rem 1rem; border: 0; background: var(--zemin); color: var(--lacivert); font: inherit; text-align: left; cursor: pointer; }
