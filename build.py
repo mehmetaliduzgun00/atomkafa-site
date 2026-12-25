@@ -24,7 +24,15 @@ from urllib.parse import urlencode
 
 import qrcode
 from qrcode.image.svg import SvgPathImage
+from PIL import Image
 CSS_SURUM = hashlib.md5((Path(__file__).parent / "src/assets/style.css").read_bytes()).hexdigest()[:8]
+
+
+def betik(ad, k):
+    """Sürüm ekli betik etiketi: tarayıcı eski betiği kullanmasın."""
+    surum = hashlib.md5((Path(__file__).parent / "src/assets" / ad).read_bytes()).hexdigest()[:8]
+    return f'<script src="{k}assets/{ad}?v={surum}" defer></script>'
+
 
 KOK = Path(__file__).resolve().parent
 SRC = KOK / "src"
@@ -279,17 +287,27 @@ _gorsel_onbellek = {}
 
 
 def pdf_gorselleri(pdf_adi):
-    """PDF sayfalarını telefonda da açılsın diye JPEG'e çevirir (pdftoppm gerekir)."""
+    """PDF sayfalarını telefonda da açılsın diye JPEG'e çevirir (pdftoppm gerekir).
+    2339 piksel yükseklik A4'te 200 dpi eder: ön izleme de yazdırma da bu görselleri kullanır."""
     if pdf_adi in _gorsel_onbellek:
         return _gorsel_onbellek[pdf_adi]
     kok = Path(pdf_adi).stem
     hedef = DIST / "pdf" / "sayfalar"
     hedef.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=85", "-scale-to", "1400",
+    subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=85", "-scale-to", "2339",
                     str(SRC / "pdf" / pdf_adi), str(hedef / kok)], check=True)
-    dosyalar = sorted(hedef.glob(f"{kok}-*.jpg"), key=lambda d: int(d.stem.rsplit("-", 1)[1]))
+    dosyalar = sorted((d for d in hedef.iterdir() if re.fullmatch(re.escape(kok) + r"-\d+\.jpg", d.name)),
+                      key=lambda d: int(d.stem.rsplit("-", 1)[1]))
     _gorsel_onbellek[pdf_adi] = [d.relative_to(DIST).as_posix() for d in dosyalar]
     return _gorsel_onbellek[pdf_adi]
+
+
+def pdf_kapagi(pdf_adi):
+    """İlk sayfanın küçük görseli (listedeki kapak)."""
+    yol = f"pdf/sayfalar/{Path(pdf_adi).stem}-kapak.jpg"
+    with Image.open(DIST / pdf_gorselleri(pdf_adi)[0]) as im:
+        im.resize((400, round(im.height * 400 / im.width)), Image.LANCZOS).save(DIST / yol, quality=85)
+    return yol
 
 
 # ---------------------------------------------------------------- sayfalar
@@ -482,18 +500,19 @@ def magaza_sayfasi():
 
 
 def pdf_satiri(d):
-    """Sınıf sayfasındaki tek PDF satırı. Ücretsizse tıklayınca açılır/iner, değilse satış linkine gider."""
-    ucretsiz = d.get("ucretsiz", True) and d.get("dosya")
-    if ucretsiz:
-        href = "../../pdf/" + d["dosya"]
-        rozet, eylem, ek = "Ücretsiz", "İndir ↓", ' download'
-    else:
-        href = d.get("link") or "#"
-        rozet, eylem, ek = "Kitapta", "İncele →", ' rel="noopener"'
-    return (f'<a class="pdf-satir" href="{e(href)}"{ek}>'
+    """Sınıf sayfasındaki tek PDF. Ücretsizse ön izlenir, yazdırılır, indirilir; değilse satış linkine gider."""
+    if d.get("ucretsiz", True) and d.get("dosya"):
+        pdf = e("../../pdf/" + d["dosya"])
+        sayfalar = ["../../" + g for g in pdf_gorselleri(d["dosya"])]
+        ders = f'<span>{e(d["ders"])}</span>' if d.get("ders") else ""
+        return f"""<article class="pdf-kart" data-ad="{e(d["ad"])}" data-pdf="{pdf}" data-sayfalar="{e(json.dumps(sayfalar))}">
+<a class="pk-kapak" href="{pdf}" data-onizle aria-label="{e(d["ad"])}: ön izle"><img src="../../{e(pdf_kapagi(d["dosya"]))}" alt="" width="400" height="566" loading="lazy"><span aria-hidden="true">🔍</span></a>
+<div class="pk-yazi"><h2 class="pk-ad">{e(d["ad"])}</h2>
+<div class="pk-bilgi">{ders}<span>{len(sayfalar)} sayfa</span><span class="pdf-rozet pdf-ucretsiz">Ücretsiz</span></div></div>
+<div class="pk-dugmeler"><a class="pk-dugme" href="{pdf}" data-onizle>👁️ Ön İzle</a><a class="pk-dugme" href="{pdf}" data-yazdir>🖨️ Yazdır</a><a class="pk-dugme pk-ana" href="{pdf}" download>⬇️ İndir</a></div></article>"""
+    return (f'<a class="pdf-satir" href="{e(d.get("link") or "#")}" rel="noopener">'
             f'<span class="cs-ad">{e(d["ad"])}<small>{e(d.get("ders", ""))}</small></span>'
-            f'<span class="pdf-rozet{" pdf-ucretsiz" if ucretsiz else ""}">{rozet}</span>'
-            f'<span class="pdf-eylem">{eylem}</span></a>')
+            f'<span class="pdf-rozet">Kitapta</span><span class="pdf-eylem">İncele →</span></a>')
 
 
 TURLER = [
@@ -589,9 +608,10 @@ def tur_sayfalari():
             govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
 <p class="p-ust">{e(ad)}</p><h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
-<p class="p-giris">{n}. sınıf {ifade} PDF'leri. Çoğu ücretsiz: tıkla, indir, yazdır.</p>
+<p class="p-giris">{n}. sınıf {ifade} PDF'leri. Çoğu ücretsiz: ön izle, yazdır, indir.</p>
 <div class="filtreler sinif-gecis">{diger_siniflar}</div></div></section>
-<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}</div></section>{ek}"""
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}</div></section>{ek}
+{betik("yazdir.js", "../../")}{betik("onizleme.js", "../../")}"""
             yaz(f"{klasor}/{n}/index.html", sayfa(f"{klasor}/{n}/index.html", f"{n}. Sınıf {ad}", govde, aktif=klasor,
                 aciklama=f"{n}. sınıf ücretsiz {ifade} PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. AtomKafa Eğitim."))
 
@@ -829,8 +849,9 @@ def test_sayfalari():
                     f'<figure class="ca-kagit"><img src="../../{g}" alt="Cevap anahtarı, sayfa {j}" loading="{"eager" if j == 1 else "lazy"}">'
                     + (f'<figcaption>Sayfa {j} / {len(sayfalar)}</figcaption>' if len(sayfalar) > 1 else '') + '</figure>'
                     for j, g in enumerate(sayfalar, 1))
+                baski = e(json.dumps(["../../" + g for g in sayfalar]))
                 eylemler = (f'<a class="btn btn-lacivert" href="{pdf}" download>PDF\'i indir</a>'
-                            f'<a class="btn btn-ikincil" href="{pdf}" target="_blank" rel="noopener">Yazdır / aç</a>'
+                            f'<a class="btn btn-ikincil" href="{pdf}" data-yazdir-sayfalar="{baski}">🖨️ Yazdır</a>'
                             + (f'<a class="btn btn-kirmizi" href="../../v/{kod}/index.html">▶ Çözüm videosu</a>' if vid
                                else '<a class="btn btn-ikincil" href="../../youtube/index.html">▶ YouTube kanalımız</a>'))
                 icerik = f'<div class="ca-sayfalar">{gorseller}</div>'
@@ -847,7 +868,8 @@ def test_sayfalari():
 <div class="dugmeler ca-eylemler">{eylemler}</div>
 </div></section>
 <section class="ca-govde"><div class="kapsayici">{icerik}{gezinme}
-<p class="ca-kitap"><a class="p-link" href="{kitap_link}">{e(kitap['ad'])}: tüm testler →</a></p></div></section>"""
+<p class="ca-kitap"><a class="p-link" href="{kitap_link}">{e(kitap['ad'])}: tüm testler →</a></p></div></section>
+{betik("yazdir.js", "../../")}"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{t['baslik']} – Cevap Anahtarı",
                                              govde, aktif=CEVAP_TURU, aciklama=f"{bilgi} cevap anahtarı"))
 
@@ -910,6 +932,7 @@ def kagit_cevap_sayfalari():
             dugmeler = "".join(f'<button type="button" data-yuz="{j}" aria-pressed="{"false" if j else "true"}">{ad}</button>'
                                for j, ad in enumerate(adlar)) if adet > 1 else ""
             cevir = '<button type="button" class="yaprak-cevir">Çevir ➜</button>' if adet > 1 else ""
+            baski = e(json.dumps([f"{j}.jpg" for j in range(1, adet + 1)]))
             ipucu = "Sayfayı çevirmek için <b>Çevir</b>’e dokun ya da parmağınla sola kaydır.<br>" if adet > 1 else ""
             govde = f"""<section class="yaprak-ust"><div class="kapsayici">
 <p class="p-ust">Cevap anahtarı</p>
@@ -917,11 +940,11 @@ def kagit_cevap_sayfalari():
 <p class="ca-bilgi">{e(bilgi)}</p>
 </div></section>
 <section class="yaprak" aria-label="Cevaplı yaprak">
-<div class="yaprak-dugmeler">{dugmeler}<button type="button" class="yaprak-buyut" aria-pressed="false">🔍 Büyüt</button></div>
+<div class="yaprak-dugmeler">{dugmeler}<button type="button" class="yaprak-buyut" aria-pressed="false">🔍 Büyüt</button><button type="button" data-yazdir-sayfalar="{baski}">🖨️ Yazdır</button></div>
 <div class="yaprak-govde"><div class="yaprak-sahne"><div class="yaprak-kagit">{yuzler}</div></div>{cevir}</div>
 <p class="yaprak-ipucu">{ipucu}Doğru cevaplar <b class="yesil">yeşil</b> ile gösterildi.</p>
 </section>
-<script src="../../assets/yaprak.js" defer></script>"""
+{betik("yazdir.js", "../../")}{betik("yaprak.js", "../../")}"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{konu['konu']} – {tur} {no}. Yaprak Cevapları",
                                              govde, aktif=klasor, aciklama=f"{konu['konu']}: {bilgi} cevap anahtarı"))
             satirlar.append(f"""<a class="cevap-satir" href="../{kod}/index.html">
