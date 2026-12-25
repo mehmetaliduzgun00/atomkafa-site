@@ -853,16 +853,14 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .marka-logo b { font-size: 14px; color: var(--lacivert); white-space: nowrap; }
 .menuler { display: flex; align-items: center; gap: 10px; flex: 1; }
 .ana-nav, .sag-nav { display: flex; align-items: center; gap: 2px; }
-.ana-nav > a, .sag-nav > a:not(.ulas-dugme), .dd-dugme {
+.ana-nav > a, .sag-nav > a, .dd-dugme {
   font: 700 15.5px/1.2 "Andika", sans-serif; color: var(--lacivert); text-decoration: none; background: none; border: 0;
   padding: 9px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
 }
-.ana-nav > a:hover, .sag-nav > a:not(.ulas-dugme):hover, .dd-dugme:hover, .dd:hover > .dd-dugme, .dd.acik > .dd-dugme {
+.ana-nav > a:hover, .sag-nav > a:hover, .dd-dugme:hover, .dd:hover > .dd-dugme, .dd.acik > .dd-dugme {
   background: var(--acik-turuncu); color: #C9620A;
 }
-.ana-nav > a[aria-current], .sag-nav > a[aria-current]:not(.ulas-dugme), .dd-dugme[aria-current] { background: var(--turuncu); color: var(--lacivert); }
-.ulas-dugme { background: var(--turuncu); color: var(--lacivert); font-weight: 700; text-decoration: none; border-radius: 999px; padding: 10px 16px; white-space: nowrap; font-size: 15px; }
-.ulas-dugme:hover { background: #E07A12; }
+.ana-nav > a[aria-current], .sag-nav > a[aria-current], .dd-dugme[aria-current] { background: var(--turuncu); color: var(--lacivert); }
 .sag-nav { gap: 6px; }
 .ara-kutu {
   margin-left: auto; width: 140px; display: flex; align-items: center; gap: 8px; background: #fff; color: #7a849a;
@@ -967,8 +965,7 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 /* Orta genişlik: menü sıkışır ama açık kalır */
 @media (max-width: 1279px) {
   .tepe-ic { gap: 8px; padding: 10px 12px 4px; }
-  .ana-nav > a, .sag-nav > a:not(.ulas-dugme), .dd-dugme { font-size: 14.5px; padding: 8px 7px; }
-  .ulas-dugme { font-size: 14px; padding: 9px 13px; }
+  .ana-nav > a, .sag-nav > a, .dd-dugme { font-size: 14.5px; padding: 8px 7px; }
   .marka-logo b { font-size: 12.5px; }
   .marka-logo img { width: 54px; height: 54px; }
   .ara-kutu { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
@@ -989,8 +986,7 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
   .menuler { display: none; order: 5; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 0 12px; }
   .menuler.acik { display: flex; }
   .ana-nav, .sag-nav { flex-direction: column; align-items: stretch; gap: 2px; }
-  .ana-nav > a, .sag-nav > a:not(.ulas-dugme), .dd-dugme { text-align: left; font-size: 17px; padding: 12px 14px; width: 100%; background: rgba(255,255,255,.55); border-radius: 14px; }
-  .ulas-dugme { text-align: center; padding: 12px; font-size: 17px; }
+  .ana-nav > a, .sag-nav > a, .dd-dugme { text-align: left; font-size: 17px; padding: 12px 14px; width: 100%; background: rgba(255,255,255,.55); border-radius: 14px; }
   .ara-kutu { display: none; }
   .dd-panel, .dd-panel.mega { position: static; width: auto; box-shadow: none; margin-top: 6px; border-radius: 16px; }
   .dd:hover > .dd-panel, .dd:hover > .mega { display: none; }
