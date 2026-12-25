@@ -390,6 +390,7 @@ img { max-width: 100%; display: block; }
 .urun-bilgi { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
 .urun-bilgi h3 { margin: .2rem 0 0; }
 .urun-bilgi p { margin: 0; color: var(--gri); font-size: .98rem; }
+.urun-yakinda { margin-top: auto; align-self: flex-start; font-size: .88rem; font-weight: 700; color: #B85A08; border: 2px solid var(--turuncu); border-radius: 999px; padding: .2rem .8rem; }
 .urun-alt { margin-top: auto; padding-top: .6rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .fiyat { font-family: "Andika", sans-serif; font-weight: 600; font-size: 1.05rem; }
 .urun-alt .btn { font-size: .95rem; padding: .5rem 1rem; }
