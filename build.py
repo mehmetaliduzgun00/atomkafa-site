@@ -211,7 +211,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <div class="menuler" id="ana-menu">
 <nav class="ana-nav" aria-label="Ana menü">{menu}</nav>
 <button class="ara-ac ara-kutu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Sitede ara…</span></button>
-<nav class="sag-nav" aria-label="Kurumsal"><a href="{k}hakkimizda/index.html"{cur("hak")}>Hakkımızda</a><a class="ulas-dugme" href="{k}iletisim/index.html"{cur("ilet")}>Bize Ulaşın</a></nav>
+<nav class="sag-nav" aria-label="Kurumsal"><a href="{k}hakkimizda/index.html"{cur("hak")}>Hakkımızda</a><a href="{k}iletisim/index.html"{cur("ilet")}>Bize Ulaşın</a></nav>
 </div>
 <button class="ara-ac ara-simge" type="button" aria-label="Sitede ara"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14.8 14.8 L19.8 19.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 </div><svg class="tepe-dalga" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1200 60 960 4 720 30S240 56 0 26Z"/></svg></header>
