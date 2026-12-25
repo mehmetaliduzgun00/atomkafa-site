@@ -887,7 +887,7 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .dd-oge small { font-size: 13.5px; color: var(--gri); }
 .dd-panel.mega { width: 960px; left: -180px; display: none; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 20px; }
 .dd:hover > .mega, .dd:focus-within > .mega, .dd.acik > .mega { display: grid; }
-.mega-sinif { border-radius: 20px; overflow: hidden; border: 2px solid var(--p); background: color-mix(in srgb, var(--p) 30%, #fff); padding-bottom: 6px; }
+.mega-sinif { --p: #C9DCFB; border-radius: 20px; overflow: hidden; border: 2px solid var(--p); background: color-mix(in srgb, var(--p) 30%, #fff); padding-bottom: 6px; }
 .mega-baslik { display: block; background: var(--p); color: var(--lacivert); font-weight: 700; font-size: 19px; padding: 11px 16px; text-decoration: none; }
 .mega-baslik:hover { text-decoration: underline; }
 .mega-oge { display: flex; align-items: center; gap: 10px; margin: 7px 9px 0; padding: 7px 9px; border-radius: 12px; background: #fff;
@@ -1061,8 +1061,8 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .as-giris p:not(.as-uyum){font-size:19px;color:#46506A;max-width:680px;margin:0 auto 22px}
 .as-ara{display:flex;align-items:center;gap:12px;width:min(560px,100%);margin:0 auto;padding:15px 22px;background:#fff;border:3px solid #FFD9AE;border-radius:999px;font:400 18px Andika,sans-serif;color:#5b6478;cursor:pointer;text-align:left}
 .as-siniflar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:56px}
-.as-sinif{background:var(--z);border:3px solid var(--k);border-radius:26px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:9px}
-.as-sinif h2{font-size:30px;line-height:1.2;color:var(--y);margin-bottom:4px}
+.as-sinif{background:#DCE7F7;border:3px solid #B9CFEF;border-radius:26px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:9px}
+.as-sinif h2{font-size:30px;line-height:1.2;color:var(--lacivert);margin-bottom:4px}
 .as-oge{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;font-size:16px;font-weight:700;line-height:1.2}
 .as i{font-style:normal;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-size:17px}
 .as-bant{background:#DCE7F7;padding:54px 0}

@@ -139,7 +139,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
                        f'<span><b>{ad}</b><small>{alt}</small></span></a>' for yol, ad, sm, pr, alt in ogeler)
 
     mega = "".join(
-        f'<div class="mega-sinif" style="--p:{SINIF_PASTEL[n]}"><a class="mega-baslik" href="{k}sinif/{n}/index.html">{n}. Sınıf</a>'
+        f'<div class="mega-sinif"><a class="mega-baslik" href="{k}sinif/{n}/index.html">{n}. Sınıf</a>'
         + "".join(f'<div class="mega-ek" style="--p:{pastel};--r:{renk}"><span class="mega-oge mega-ek-bas" tabindex="0"><i style="background:{pastel}">{simge}</i>{ad}<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
                   + "".join(f'<a href="{adres}"><i style="background:{pr}">{sm}</i>{oge}</a>' for adres, oge, sm, pr in ogeler)
                   + '</div></div>' for ad, simge, pastel, renk, ogeler in sinif_satirlari(n, k))
@@ -387,9 +387,6 @@ def urun_karti(u, k=""):
 <div class="urun-alt"><span class="fiyat">{fiyat}</span>{dugme}</div></div></article>"""
 
 
-# Ana sayfadaki sınıf kartları: zemin, kenar, yazı rengi
-SINIF_KART = {1: ("#FFEEDB", "#FFD8B0", "#B85A08"), 2: ("#E6EEFD", "#C9DCFB", "#2459B8"),
-              3: ("#E6F6ED", "#C1E9D3", "#1C7A4C"), 4: ("#F0EAFB", "#DED1F7", "#6640B0")}
 KITAP_KART = {1: ("#F28C28", "#14213D"), 2: ("#D64541", "#fff"), 3: ("#14213D", "#fff"), 4: ("#E8B425", "#14213D")}
 BUYUTEC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#F28C28" stroke-width="2.6"/><path d="M15.5 15.5 L21 21" stroke="#F28C28" stroke-width="2.6" stroke-linecap="round"/></svg>'
 _qr_kose = lambda x, y: f'<path d="M{x} {y}h28v28h-28z" fill="none" stroke="#14213D" stroke-width="8"/><path d="M{x+9} {y+9}h10v10h-10z"/>'
@@ -448,8 +445,8 @@ def fikir_kutusu():
 
 def ana_sayfa():
     siniflar = "".join(
-        f'<div class="as-sinif" style="--z:{z};--k:{kenar};--y:{yazi}"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
-        + sinif_kutulari(n, "", "as-ek-ac", "as-oge") + '</div>' for n, (z, kenar, yazi) in SINIF_KART.items())
+        f'<div class="as-sinif"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
+        + sinif_kutulari(n, "", "as-ek-ac", "as-oge") + '</div>' for n in range(1, 5))
 
     def satirlar(klasor, ogeler):
         return "".join(f'<a class="as-satir" href="{klasor}/{y}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span></a>'
@@ -747,8 +744,6 @@ TUR_RENK = {
 }
 TUR_SIMGE = {"konu-anlatimi": "📘", "defter-notlari": "📒", "etkinlik-kagitlari": "✂️",
              "yeni-nesil-sorular": "🧩", "yaprak-testler": "📝"}
-# İçeriklerimiz panelindeki sınıf sütunlarının pastel tonları
-SINIF_PASTEL = {1: "#FFD8B0", 2: "#C9DCFB", 3: "#C7EDD9", 4: "#DED1F7"}
 TUR_PASTEL = {"konu-anlatimi": "#CFE0FB", "defter-notlari": "#CDEFDD", "etkinlik-kagitlari": "#FFE0BF",
               "yeni-nesil-sorular": "#E3D8F8", "yaprak-testler": "#FAD4D4"}
 OGRETMEN_SAYFALARI = [
@@ -993,7 +988,7 @@ def bilgi_sayfalari():
 <p class="p-ust">İçeriklerimiz</p><h1 class="p-baslik">{n}. Sınıf</h1>
 <p class="p-giris">{n}. sınıf için Maarif Modeli uyumlu içerikler. Dersine dokun, içeriğini seç.</p>
 <div class="filtreler sinif-gecis">{diger}</div></div></section>
-<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="sinif-turler" style="--s:{SINIF_PASTEL[n]}">{kartlar}</div></div></section>"""
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="sinif-turler">{kartlar}</div></div></section>"""
         yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf", govde, aktif="sinif",
             aciklama=f"{n}. sınıf konu anlatımı, defter notları, etkinlik kağıtları, yeni nesil sorular ve yaprak testler. Ücretsiz PDF."))
 
