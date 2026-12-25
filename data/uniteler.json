@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); MEB'in 'tema' ve 'öğrenme alanı' dediği bölümler burada ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur.",
+  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); Sayfada bölümler MEB'in o derste kullandığı adla yazılır (build.py BOLUM_ADI): Türkçe ve Matematik tema, Hayat Bilgisi ve Sosyal Bilgiler öğrenme alanı, Fen Bilimleri ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur.",
   "dersler": [
     {"sinif": 1, "ders": "Türkçe", "uniteler": [
       {"ad": "Güzel Davranışlarımız", "simge": "😊", "konular": []},
