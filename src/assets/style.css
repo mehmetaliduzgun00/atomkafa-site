@@ -223,8 +223,15 @@ img { max-width: 100%; display: block; }
 /* Test detay sayfaları */
 .sayfa-baslik { padding: 2.5rem 0 1rem; text-align: center; }
 .sayfa-baslik p { color: var(--gri); margin: 0; }
-.ekmek { font-size: .95rem; margin-bottom: 1rem; }
-.ekmek a { color: var(--gri); }
+.ekmek { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; font-size: 1rem; line-height: 1.25; margin-bottom: .8rem; text-align: left; }
+.ekmek a, .ekmek span { display: inline-flex; align-items: center; min-height: 44px; }
+.ekmek a { color: var(--lacivert); }
+.ekmek i { font-style: normal; color: var(--gri); }
+.ekmek .ekmek-ana { gap: .4rem; padding: 0 .95rem 0 .75rem; box-sizing: border-box; background: #fff; border: 2px solid #F28C28; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.ekmek .ekmek-ana:hover { background: #FFE3C4; }
+.ekmek a:focus-visible { outline: 3px solid #2459B8; outline-offset: 2px; }
+.ekmek-tek { padding-top: 1.5rem; }
+@media print { .ekmek { display: none; } }
 .icerik-kart { max-width: 860px; margin: 0 auto 3rem; }
 .video-kutu {
   position: relative; aspect-ratio: 16 / 9; width: 100%;
