@@ -434,8 +434,7 @@ def fikir_kutusu():
 def ana_sayfa():
     siniflar = "".join(
         f'<div class="as-sinif" style="--z:{z};--k:{kenar};--y:{yazi}"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
-        + "".join(f'<a class="as-oge" href="{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>' for kl, ad, _, _ in TURLER)
-        + ek_calisma_kutusu(n, "", "as-ek-ac", "as-oge") + f'<a class="as-tum" href="sinif/{n}/index.html">Tümünü gör →</a></div>' for n, (z, kenar, yazi) in SINIF_KART.items())
+        + sinif_kutulari(n, "", "as-ek-ac", "as-oge") + '</div>' for n, (z, kenar, yazi) in SINIF_KART.items())
 
     def satirlar(klasor, ogeler):
         return "".join(f'<a class="as-satir" href="{klasor}/{y}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span></a>'
@@ -594,7 +593,7 @@ def konu_sayfasi(d, klasor, tur_adi):
     alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
     govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">← {int(d['sinif'])}. Sınıf {e(d['ders'])} {e(tur_adi)}</a></nav>
-<p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1></div></section>
+<p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
 {pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
 {cevap}</div></section>
@@ -687,13 +686,13 @@ DERS_BETIGI = """<script>
 (function () {
   // Ders adrestedir (#matematik): geri tuşu ders kartlarına döner, bağlantı paylaşılabilir.
   var secim = document.querySelector(".ders-sec"), kartlar = secim.querySelectorAll(".ders-kart"), kok = document.documentElement;
-  var bolumler = document.querySelectorAll(".ders-bolum"), siniflar = document.querySelectorAll(".sinif-gecis a");
+  var bolumler = document.querySelectorAll(".ders-bolum"), gecisler = document.querySelectorAll(".sinif-gecis a, .tur-gecis a, .ek-gecis a");
   var basDers = document.querySelector(".bas-ders"), baslik = document.querySelector(".p-baslik"), sekme = document.title, ilkBaslik = baslik.textContent;
   function adresten() {
     var ders = location.hash.slice(1), kart = [].find.call(kartlar, function (k) { return k.dataset.ders === ders; });
     kartlar.forEach(function (k) { if (k === kart) k.setAttribute("aria-current", "true"); else k.removeAttribute("aria-current"); });
     bolumler.forEach(function (b) { b.hidden = !kart || b.dataset.ders !== ders; });
-    siniflar.forEach(function (a) { a.hash = kart ? ders : ""; });
+    gecisler.forEach(function (a) { a.hash = kart ? ders : ""; });
     basDers.textContent = kart ? kart.dataset.ad + " " : "";
     document.title = kart ? sekme.replace(ilkBaslik, baslik.textContent) : sekme;
     kok.classList.toggle("ders-secili", !!kart);
@@ -706,7 +705,8 @@ DERS_BETIGI = """<script>
   window.addEventListener("popstate", adresten); window.addEventListener("hashchange", adresten);
   secim.hidden = false; kok.classList.add("ders-betik"); adresten();
   // Telefonda üniteler kapalı gelir, başlığa dokununca açılır; geniş ekranda hep açık durur.
-  var telefon = matchMedia("(max-width: 699px)"), basliklar = document.querySelectorAll(".unite-ac");
+  // İkinci koşul: "Masaüstü sitesi" açık telefon kendini geniş ekran gibi gösterir, ama dokunmatik ve diktir.
+  var telefon = matchMedia("(max-width: 699px), (max-width: 1100px) and (pointer: coarse) and (orientation: portrait)"), basliklar = document.querySelectorAll(".unite-ac");
   function ac(b, acik) { b.setAttribute("aria-expanded", String(acik)); document.getElementById(b.getAttribute("aria-controls")).hidden = !acik; }
   function ekran() { basliklar.forEach(function (b) { b.disabled = !telefon.matches; ac(b, !telefon.matches); }); }
   basliklar.forEach(function (b) { b.addEventListener("click", function () { ac(b, b.getAttribute("aria-expanded") !== "true"); }); });
@@ -770,6 +770,22 @@ def yonlendirme(yol, hedef):
 <title>Yönlendiriliyor…</title></head><body><a href="{k}{hedef}">Devam et</a></body></html>""")
 
 
+def tur_gecis(n, k, aktif, d=None):
+    """İçerik türleri arasında kısayol: sınıf ve ders korunur. d (konunun kaydı) verilirse aynı konunun
+    öbür türdeki sayfasına, o türde kâğıdı yoksa dersin listesine gider."""
+    ders = f"#{arama_kisa(d['ders'])}" if d else ""
+    ogeler = ""
+    for kl, ad, tur, _ in TURLER:
+        es = d and next((x for x in pdf_veri["pdfler"] if x["tur"] == tur and konu_sayfasi_var(x)
+                         and all(x[a] == d[a] for a in ("sinif", "ders", "unite", "konu"))), None)
+        hedef = pdf_adresi(es, kl) if es else f"{kl}/{n}/index.html{ders}"
+        ogeler += (f'<a href="{k}{hedef}" style="--zemin:{TUR_PASTEL[kl]};--vurgu:{TUR_RENK[kl]}"{" aria-current=page" if kl == aktif else ""}>'
+                   f'<i aria-hidden="true">{TUR_SIMGE[kl]}</i>{ad}</a>')
+    ogeler += (f'<a href="{k}ek-calismalar/{EK_CALISMALAR[0][0]}/{n}/index.html{ders}" style="--zemin:#FFE3C4;--vurgu:#C2570C"'
+               f'{" aria-current=page" if aktif == "ek" else ""}><i aria-hidden="true">🎁</i>Ek Çalışmalar</a>')
+    return f'<nav class="tur-gecis" aria-label="İçerik türü">{ogeler}</nav>'
+
+
 def tur_sayfalari():
     for klasor, ad, tur, ifade in TURLER:
         kartlar = "".join(f"""<a class="sinif-satir" href="{n}/index.html">
@@ -809,7 +825,7 @@ def tur_sayfalari():
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
 <h1 class="p-baslik">{n}. Sınıf <span class="bas-ders"></span>{e(ad)}</h1>
 <p class="p-giris">Dersini seç, konuya dokun: ön izle, yazdır, indir.</p>
-<div class="filtreler sinif-gecis">{diger_siniflar}</div>{dersler}</div></section>
+<div class="filtreler sinif-gecis">{diger_siniflar}</div>{tur_gecis(n, "../../", klasor)}{dersler}</div></section>
 <section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{icerik}</div></section>{ek}
 {DERS_BETIGI}"""
             yaz(f"{klasor}/{n}/index.html", sayfa(f"{klasor}/{n}/index.html", f"{n}. Sınıf {ad}", govde, aktif=klasor,
@@ -851,28 +867,47 @@ def kart_sayfasi(yol, ust, baslik, giris, ogeler, aktif, aciklama):
     yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", ust, govde, aktif=aktif, aciklama=aciklama))
 
 
-def ek_calisma_kutusu(n, k, sinif, bas_sinif):
-    """Dokununca açılan "Ek Çalışmalar": Hafta Sonu, Ara Tatil, Dönem Sonu."""
-    ogeler = "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i aria-hidden="true" style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
-    return (f'<details class="ek-ac {sinif}"><summary class="{bas_sinif}"><i aria-hidden="true" style="background:#FFE3C4">🎁</i><b>Ek Çalışmalar</b>'
+def acilir_kutu(n, ad, simge, pastel, renk, ogeler, sinif, bas_sinif):
+    """Dokununca altında ogeler açılan satır. Aynı sınıfta biri açılınca öbürü kapanır (name)."""
+    return (f'<details class="ek-ac {sinif}" name="sinif-{n}" style="--p:{pastel};--r:{renk}"><summary class="{bas_sinif}">'
+            f'<i aria-hidden="true" style="background:{pastel}">{simge}</i><b>{ad}</b>'
             f'<em aria-hidden="true">▾</em></summary><div class="ek-ac-ic">{ogeler}</div></details>')
+
+
+def sinif_kutulari(n, k, sinif, bas_sinif):
+    """Bir sınıfın içerik türleri. Türe dokununca o sınıfın dersleri açılır, sayfaya ancak derse basınca gidilir.
+    Ek Çalışmalar'da dersler yerine Hafta Sonu, Ara Tatil ve Dönem Sonu vardır."""
+    dersler = [x["ders"] for x in unite_veri if x["sinif"] == n]
+    kutular = ""
+    for kl, ad, _, _ in TURLER:
+        ogeler = "".join(f'<a class="ders-oge" href="{k}{kl}/{n}/index.html#{arama_kisa(d)}" style="--zemin:{DERS_KART[d][1]};--vurgu:{DERS_KART[d][2]}">'
+                         f'<i aria-hidden="true">{DERS_KART[d][0]}</i>{e(d)}</a>' for d in dersler)
+        kutular += acilir_kutu(n, ad, TUR_SIMGE[kl], TUR_PASTEL[kl], TUR_RENK[kl], ogeler, sinif, bas_sinif)
+    ekler = "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i aria-hidden="true" style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
+    return kutular + acilir_kutu(n, "Ek Çalışmalar", "🎁", "#FFE3C4", "#C2570C", ekler, sinif, bas_sinif)
+
+
+# Ek çalışmalarda ders ayrımı yok; adresle gelen ders (#matematik) öbür türlere geçerken korunur.
+EK_BETIGI = """<script>
+document.querySelectorAll(".sinif-gecis a, .tur-gecis a, .ek-gecis a").forEach(function (a) { a.hash = location.hash; });
+</script>"""
 
 
 def ek_calisma_sayfalari():
     for y, ad, sm, pr, acik in EK_CALISMALAR:
         for n in range(1, 5):
             yol = f"ek-calismalar/{y}/{n}/index.html"
-            kartlar, bolumler = ders_secimi([
-                (x["ders"], "Yakında", yakinda_kutu(f'{n}. sınıf {e(x["ders"])} {ad.lower()} çok yakında burada.'))
-                for x in unite_veri if x["sinif"] == n])
             siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
+            ekler = "".join(f'<a href="../../{y2}/{n}/index.html"{" aria-current=page" if y2 == y else ""}><i aria-hidden="true">{sm2}</i>{ad2.removesuffix(" Çalışmaları")}</a>'
+                            for y2, ad2, sm2, _, _ in EK_CALISMALAR)
             govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
 <nav class="ekmek"><a href="../../../sinif/{n}/index.html">← {n}. Sınıf</a> · Ek Çalışmalar</nav>
-<h1 class="p-baslik">{n}. Sınıf <span class="bas-ders"></span>{ad}</h1>
+<h1 class="p-baslik">{n}. Sınıf {ad}</h1>
 <p class="p-giris">{acik}</p>
-<div class="filtreler sinif-gecis">{siniflar}</div>{kartlar}</div></section>
-<section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{bolumler}</div></section>
-{DERS_BETIGI}"""
+<div class="filtreler sinif-gecis">{siniflar}</div>{tur_gecis(n, "../../../", "ek")}
+<nav class="ek-gecis" aria-label="Ek çalışma türü">{ekler}</nav></div></section>
+<section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{yakinda_kutu(f'{n}. sınıf {ad.lower()} çok yakında burada.')}</div></section>
+{EK_BETIGI}"""
             yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
 
 
@@ -912,13 +947,11 @@ def bilgi_sayfalari():
 
     # Sınıf sayfaları: o sınıfın beş içerik türü
     for n in range(1, 5):
-        kartlar = "".join(
-            f'<a class="sinif-tur" href="../../{kl}/{n}/index.html" style="--r:{TUR_RENK[kl]};--p:{TUR_PASTEL[kl]}">'
-            f'<i>{TUR_SIMGE[kl]}</i><b>{ad}</b><span>→</span></a>' for kl, ad, _, _ in TURLER) + ek_calisma_kutusu(n, "../../", "", "sinif-tur")
+        kartlar = sinif_kutulari(n, "../../", "", "sinif-tur")
         diger = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">İçeriklerimiz</p><h1 class="p-baslik">{n}. Sınıf</h1>
-<p class="p-giris">{n}. sınıf için Maarif Modeli uyumlu içerikler. Türünü seç.</p>
+<p class="p-giris">{n}. sınıf için Maarif Modeli uyumlu içerikler. Türüne dokun, dersini seç.</p>
 <div class="filtreler sinif-gecis">{diger}</div></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="sinif-turler" style="--s:{SINIF_PASTEL[n]}">{kartlar}</div></div></section>"""
         yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf", govde, aktif="sinif",
