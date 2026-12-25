@@ -40,9 +40,12 @@ DIST = KOK / "dist"
 
 site = json.loads((KOK / "data/site.json").read_text(encoding="utf-8"))
 veri = json.loads((KOK / "data/kitaplar.json").read_text(encoding="utf-8"))
+# "ornek": true olan kitabın sayfaları durur ama listelerde, aramada ve site haritasında görünmez.
+gercek_kitaplar = [k for k in veri["kitaplar"] if not k.get("ornek")]
 urunler = json.loads((KOK / "data/urunler.json").read_text(encoding="utf-8"))["urunler"]
 kagit_veri = json.loads((KOK / "data/kagitlar.json").read_text(encoding="utf-8"))
 pdf_veri = json.loads((KOK / "data/pdfler.json").read_text(encoding="utf-8"))
+unite_veri = json.loads((KOK / "data/uniteler.json").read_text(encoding="utf-8"))["dersler"]
 ALAN = site["alan_adi"].strip().rstrip("/")
 BASE_URL = f"https://{ALAN}"
 
@@ -286,6 +289,34 @@ def youtube_id(link):
 _gorsel_onbellek = {}
 
 
+def pdf_yolu(pdf_adi):
+    """Elle eklenen PDF src/pdf/ altındadır; cevap anahtarları üretimde dist/pdf/ altına yazılır."""
+    kaynak = SRC / "pdf" / pdf_adi
+    return kaynak if kaynak.exists() else DIST / "pdf" / pdf_adi
+
+
+def cevap_pdf(d):
+    """PDF'nin cevap anahtarı: (dosya adı, sayfa görselleri); yoksa None.
+    "cevap" ya src/pdf/ altındaki bir PDF'dir ya da kâğıt kodu + tür harfi (ör. "3-mat-paralar-t").
+    İkincisinde QR sayfalarındaki cevaplı yapraklar sırayla tek PDF'de toplanır."""
+    cevap = d.get("cevap")
+    if not cevap:
+        return None
+    if cevap.endswith(".pdf"):
+        return cevap, pdf_gorselleri(cevap)
+    ad = f"{Path(d['dosya']).stem}-cevap-anahtari.pdf"
+    kod, harf = cevap.rsplit("-", 1)
+    konu = next(k for k in kagit_veri["konular"] if k["kod"] == kod)
+    gorseller = [g for no in range(1, konu["yapraklar"][harf] + 1)
+                 for g in sorted((SRC / "c" / f"{cevap}{no}").glob("[0-9]*.jpg"), key=lambda g: int(g.stem))]
+    if not (DIST / "pdf" / ad).exists():
+        sayfalar = [Image.open(g) for g in gorseller]
+        # A4 genişliği 8,27 inç: çözünürlük buna göre verilince PDF sayfası tam A4 olur.
+        sayfalar[0].save(DIST / "pdf" / ad, save_all=True, append_images=sayfalar[1:],
+                         resolution=sayfalar[0].width / 8.27, quality=90, title=f"{d['ad']} – Cevap Anahtarı")
+    return ad, [g.relative_to(SRC).as_posix() for g in gorseller]
+
+
 def pdf_gorselleri(pdf_adi):
     """PDF sayfalarını telefonda da açılsın diye JPEG'e çevirir (pdftoppm gerekir).
     2339 piksel yükseklik A4'te 200 dpi eder: ön izleme de yazdırma da bu görselleri kullanır."""
@@ -295,17 +326,20 @@ def pdf_gorselleri(pdf_adi):
     hedef = DIST / "pdf" / "sayfalar"
     hedef.mkdir(parents=True, exist_ok=True)
     subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=85", "-scale-to", "2339",
-                    str(SRC / "pdf" / pdf_adi), str(hedef / kok)], check=True)
+                    str(pdf_yolu(pdf_adi)), str(hedef / kok)], check=True)
     dosyalar = sorted((d for d in hedef.iterdir() if re.fullmatch(re.escape(kok) + r"-\d+\.jpg", d.name)),
                       key=lambda d: int(d.stem.rsplit("-", 1)[1]))
     _gorsel_onbellek[pdf_adi] = [d.relative_to(DIST).as_posix() for d in dosyalar]
     return _gorsel_onbellek[pdf_adi]
 
 
-def pdf_kapagi(pdf_adi):
+def pdf_kapagi(pdf_adi, ilk_sayfa):
     """İlk sayfanın küçük görseli (listedeki kapak)."""
     yol = f"pdf/sayfalar/{Path(pdf_adi).stem}-kapak.jpg"
-    with Image.open(DIST / pdf_gorselleri(pdf_adi)[0]) as im:
+    if (DIST / yol).exists():
+        return yol
+    (DIST / yol).parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(DIST / ilk_sayfa) as im:
         im.resize((400, round(im.height * 400 / im.width)), Image.LANCZOS).save(DIST / yol, quality=85)
     return yol
 
@@ -367,8 +401,8 @@ def son_eklenenler(adet=4):
         kl, ad = turler[d["tur"]]
         gosterilen.add(kl)
         alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders", ""), ad) if x)
-        satirlar.append(f'<a class="as-satir" href="{kl}/{int(d["sinif"])}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>'
-                        f'<span><b>{e(d["ad"])}</b><small>{e(alt)}</small></span><em data-tarih="{e(d.get("tarih", ""))}" hidden>Yeni</em></a>')
+        satirlar.append(f'<a class="as-satir" href="{pdf_adresi(d, kl)}"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>'
+                        f'<span><b>{e(pdf_adi(d["ad"]))}</b><small>{e(alt)}</small></span><em data-tarih="{e(d.get("tarih", ""))}" hidden>Yeni</em></a>')
     satirlar += [f'<a class="as-satir" href="{yol}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span>'
                  f'<em class="as-yakinda">Yakında</em></a>' for yol, sm, pr, ad, alt in YAKINDA_SATIRLARI if yol not in gosterilen]
     return "".join(satirlar[:adet])
@@ -499,20 +533,153 @@ def magaza_sayfasi():
         yaz(f"urunlerimiz/{n}/index.html", sayfa(f"urunlerimiz/{n}/index.html", f"{n}. Sınıf Kitapları", govde, aktif="urun"))
 
 
-def pdf_satiri(d):
-    """Sınıf sayfasındaki tek PDF. Ücretsizse ön izlenir, yazdırılır, indirilir; değilse satış linkine gider."""
-    if d.get("ucretsiz", True) and d.get("dosya"):
-        pdf = e("../../pdf/" + d["dosya"])
-        sayfalar = ["../../" + g for g in pdf_gorselleri(d["dosya"])]
-        ders = f'<span>{e(d["ders"])}</span>' if d.get("ders") else ""
-        return f"""<article class="pdf-kart" data-ad="{e(d["ad"])}" data-pdf="{pdf}" data-sayfalar="{e(json.dumps(sayfalar))}">
-<a class="pk-kapak" href="{pdf}" data-onizle aria-label="{e(d["ad"])}: ön izle"><img src="../../{e(pdf_kapagi(d["dosya"]))}" alt="" width="400" height="566" loading="lazy"><span aria-hidden="true">🔍</span></a>
-<div class="pk-yazi"><h2 class="pk-ad">{e(d["ad"])}</h2>
-<div class="pk-bilgi">{ders}<span>{len(sayfalar)} sayfa</span><span class="pdf-rozet pdf-ucretsiz">Ücretsiz</span></div></div>
+def pdf_karti(dosya, sayfalar, baslik, tam_ad, k, sinif=""):
+    """Ön izlenen, yazdırılan ve indirilen tek PDF. tam_ad ön izlemenin başlığında görünür."""
+    pdf = e(f"{k}pdf/{dosya}")
+    return f"""<article class="pdf-kart{sinif}" data-ad="{e(tam_ad)}" data-pdf="{pdf}" data-sayfalar="{e(json.dumps([k + g for g in sayfalar]))}">
+<a class="pk-kapak" href="{pdf}" data-onizle aria-label="{e(tam_ad)}: ön izle"><img src="{k}{e(pdf_kapagi(dosya, sayfalar[0]))}" alt="" width="400" height="566" loading="lazy"><span aria-hidden="true">🔍</span></a>
+<div class="pk-yazi"><h2 class="pk-ad">{e(baslik)}</h2>
+<div class="pk-bilgi"><span>{len(sayfalar)} sayfa</span><span class="pdf-rozet pdf-ucretsiz">Ücretsiz</span></div></div>
 <div class="pk-dugmeler"><a class="pk-dugme" href="{pdf}" data-onizle>👁️ Ön İzle</a><a class="pk-dugme" href="{pdf}" data-yazdir>🖨️ Yazdır</a><a class="pk-dugme pk-ana" href="{pdf}" download>⬇️ İndir</a></div></article>"""
-    return (f'<a class="pdf-satir" href="{e(d.get("link") or "#")}" rel="noopener">'
-            f'<span class="cs-ad">{e(d["ad"])}<small>{e(d.get("ders", ""))}</small></span>'
-            f'<span class="pdf-rozet">Kitapta</span><span class="pdf-eylem">İncele →</span></a>')
+
+
+def konu_satiri(adres, ad, alt, kapak=""):
+    """Listede bir konu; dokununca konunun kendi sayfası açılır."""
+    gorsel = f'<img src="{e(kapak)}" alt="" width="400" height="566" loading="lazy">' if kapak else ""
+    return (f'<a class="konu" href="{e(adres)}">{gorsel}<span class="konu-yazi"><b>{e(ad)}</b><small>{e(alt)}</small></span>'
+            f'<span class="konu-ok" aria-hidden="true">→</span></a>')
+
+
+def pdf_adi(ad):
+    """Paralar -> Paralar (PDF); Paralar (kesme kâğıtlı) -> Paralar (kesme kâğıtlı, PDF)"""
+    return f"{ad[:-1]}, PDF)" if ad.endswith(")") else f"{ad} (PDF)"
+
+
+def konu_sayfasi_var(d):
+    return bool(d.get("dosya") and d.get("ucretsiz", True))
+
+
+def cevap_var(d):
+    return bool(d.get("cevap") and konu_sayfasi_var(d))
+
+
+def pdf_adresi(d, klasor):
+    """PDF'nin adresi: ücretsizse konunun kendi sayfası, değilse sınıf listesi."""
+    return f'{klasor}/{int(d["sinif"])}/' + (f'{Path(d["dosya"]).stem}/' if konu_sayfasi_var(d) else "") + "index.html"
+
+
+def konu_sayfasi(d, klasor, tur_adi):
+    """Bir konunun sayfası: üstte kâğıdın kendisi, varsa altında cevap anahtarı."""
+    k, yol, tur = "../../../", pdf_adresi(d, klasor), TUR_TEKIL[d["tur"]]
+    ek = cevap = ""
+    if cevap_var(d):
+        dosya, sayfalar = cevap_pdf(d)
+    if cevap_var(d) and not d["cevap"].endswith(".pdf"):
+        kod, harf = d["cevap"].rsplit("-", 1)
+        adet = next(x for x in kagit_veri["konular"] if x["kod"] == kod)["yapraklar"][harf]
+        yapraklar = "".join(f'<a href="{k}c/{d["cevap"]}{no}/index.html" aria-label="{no}. yaprağın cevapları">{no}</a>' for no in range(1, adet + 1))
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2, box_size=10)
+        qr.add_data(f"{BASE_URL}/c/{kod}/#{harf}")
+        qr.make(fit=True)
+        gorsel = f"pdf/sayfalar/{Path(dosya).stem}-qr.svg"
+        qr.make_image(image_factory=SvgPathImage).save(str(DIST / gorsel))
+        ek = (f'<div class="konu-qr"><img src="{k}{gorsel}" alt="Cevap anahtarı QR kodu" width="132" height="132">'
+              f'<div><b>Cevapları Telefonda Aç</b><p>QR kodu okut ya da yaprak numarasını seç.</p></div><div class="konu-yapraklar">{yapraklar}</div></div>')
+    if cevap_var(d):
+        cevap = f'<div id="cevap">{pdf_karti(dosya, sayfalar, "Cevap Anahtarı", f"{d["ad"]} – Cevap Anahtarı", k, sinif=" pk-cevap")}{ek}</div>'
+    alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
+    govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
+<nav class="ekmek"><a href="../index.html">← {int(d['sinif'])}. Sınıf {e(tur_adi)}</a></nav>
+<p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1></div></section>
+<section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
+{pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
+{cevap}</div></section>
+{betik("yazdir.js", k)}{betik("onizleme.js", k)}"""
+    yaz(yol, sayfa(yol, f"{pdf_adi(d['ad'])} – {int(d['sinif'])}. Sınıf {tur}", govde, aktif=klasor,
+                   aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''} PDF. Ücretsiz ön izle, yazdır, indir."))
+
+
+# Ünite kutularının renkleri (zemin, vurgu); sırayla döner
+UNITE_RENK = [("#CFE0FB", "#2F6FDB"), ("#FFE0BF", "#F28C28"), ("#CDEFDD", "#2BA36B"),
+              ("#E3D8F8", "#7A52C7"), ("#FAD4D4", "#D64541"), ("#FFF0B8", "#B98900")]
+
+
+def konu_karesi(ad, simge, d=None, klasor=""):
+    """Ünitenin altındaki tek kare. d varsa konunun sayfasına gider, yoksa "Yakında" yazar."""
+    if d and konu_sayfasi_var(d):
+        ad = pdf_adi(ad)
+    ic = f'<span class="kr-simge" aria-hidden="true">{simge}</span><span class="kr-ad">{e(ad)}</span>'
+    if not d:
+        return f'<div class="konu-kare">{ic}<small>Yakında</small></div>'
+    if konu_sayfasi_var(d):
+        return f'<a class="konu-kare hazir" href="../../{pdf_adresi(d, klasor)}">{ic}<small>Hazır</small></a>'
+    return f'<a class="konu-kare hazir" href="{e(d.get("link") or "#")}" rel="noopener">{ic}<small>Kitapta</small></a>'
+
+
+def unite_kutulari(ders, ogeler, klasor):
+    """Bir dersin üniteleri ve konu kareleri. Bilgisayarda hep açık; telefonda başlığa dokununca açılır (DERS_BETIGI)."""
+    kutular = []
+    for no, u in enumerate(ders["uniteler"], 1):
+        kayitlar = [d for d in ogeler if d["ders"] == ders["ders"] and d["unite"] == no]
+        kareler, sayi = [], 0
+        ek_konular = dict.fromkeys(d["konu"] for d in kayitlar)
+        for k in u["konular"]:
+            ek_konular.pop(k["ad"], None)
+        for k in u["konular"] + [{"ad": x, "simge": u["simge"]} for x in ek_konular]:
+            bu = [d for d in kayitlar if d["konu"] == k["ad"]]
+            sayi += 1
+            # Aynı konuda birden çok kâğıt varsa her biri kendi adıyla kare olur.
+            kareler += [konu_karesi(d["ad"] if len(bu) > 1 else k["ad"], k["simge"], d, klasor) for d in bu] or [konu_karesi(k["ad"], k["simge"])]
+        zemin, vurgu = UNITE_RENK[(no - 1) % len(UNITE_RENK)]
+        ic = f'<div class="konu-kareler">{"".join(kareler)}</div>' if kareler else '<p class="unite-bos">Bu ünitenin çalışmaları yakında burada.</p>'
+        kimlik = f"unite-{arama_kisa(ders['ders'])}-{no}"
+        bilgi = " · ".join([f"{no}. Ünite"] + ([f"{sayi} konu"] if sayi else []) + ([f"{len(kayitlar)} hazır"] if kayitlar else []))
+        kutular.append(f"""<section class="unite" style="--zemin:{zemin};--vurgu:{vurgu}">
+<h2 class="unite-ust"><button type="button" class="unite-ac" aria-expanded="true" aria-controls="{kimlik}" disabled><span class="unite-simge" aria-hidden="true">{u["simge"]}</span><span class="unite-yazi"><small>{bilgi}</small>{e(u["ad"])}</span><span class="unite-ok" aria-hidden="true">▾</span></button></h2>
+<div class="unite-ic" id="{kimlik}">{ic}</div></section>""")
+    return "".join(kutular)
+
+
+def unite_listesi(n, ogeler, klasor):
+    """Sınıf sayfasının içi: (ders düğmeleri, derslerin ünite kutuları). Betik kapalıysa bütün dersler alt alta görünür."""
+    dersler = [x for x in unite_veri if x["sinif"] == n]
+    dolu = {d["ders"] for d in ogeler}
+    acik = next((x["ders"] for x in dersler if x["ders"] in dolu), "Matematik")
+    dugmeler = "".join(f'<button type="button" class="filtre" data-ders="{arama_kisa(x["ders"])}" aria-pressed="{str(x["ders"] == acik).lower()}">{e(x["ders"])}</button>'
+                       for x in dersler)
+    bolumler = "".join(f'<div class="ders-bolum" data-ders="{arama_kisa(x["ders"])}"><h2 class="ders-ad">{e(x["ders"])}</h2>{unite_kutulari(x, ogeler, klasor)}</div>'
+                       for x in dersler)
+    return f'<div class="filtreler ders-gecis" role="group" aria-label="Ders seç" hidden>{dugmeler}</div>', bolumler
+
+
+def arama_kisa(ad):
+    """Hayat Bilgisi -> hayat-bilgisi"""
+    return ad.lower().translate(str.maketrans("çğıöşü ", "cgiosu-"))
+
+
+DERS_BETIGI = """<script>
+(function () {
+  var cubuk = document.querySelector(".ders-gecis"), dugmeler = cubuk.querySelectorAll("button");
+  var bolumler = document.querySelectorAll(".ders-bolum"), siniflar = document.querySelectorAll(".sinif-gecis a");
+  function sec(ders) {
+    dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ders === ders)); });
+    bolumler.forEach(function (b) { b.hidden = b.dataset.ders !== ders; });
+    siniflar.forEach(function (a) { a.hash = ders; });
+  }
+  var var_mi = function (ders) { return [].some.call(dugmeler, function (b) { return b.dataset.ders === ders; }); };
+  var ilk = cubuk.querySelector('[aria-pressed="true"]').dataset.ders;
+  function adresten() { var h = location.hash.slice(1); sec(var_mi(h) ? h : ilk); }
+  dugmeler.forEach(function (b) { b.addEventListener("click", function () { history.replaceState(null, "", "#" + b.dataset.ders); sec(b.dataset.ders); }); });
+  window.addEventListener("hashchange", adresten);
+  cubuk.hidden = false; document.documentElement.classList.add("ders-secili"); adresten();
+  // Telefonda üniteler kapalı gelir, başlığa dokununca açılır; geniş ekranda hep açık durur.
+  var telefon = matchMedia("(max-width: 699px)"), basliklar = document.querySelectorAll(".unite-ac");
+  function ac(b, acik) { b.setAttribute("aria-expanded", String(acik)); document.getElementById(b.getAttribute("aria-controls")).hidden = !acik; }
+  function ekran() { basliklar.forEach(function (b) { b.disabled = !telefon.matches; ac(b, !telefon.matches); }); }
+  basliklar.forEach(function (b) { b.addEventListener("click", function () { ac(b, b.getAttribute("aria-expanded") !== "true"); }); });
+  telefon.addEventListener("change", ekran); ekran();
+})();
+</script>"""
 
 
 TURLER = [
@@ -523,6 +690,8 @@ TURLER = [
     ("yeni-nesil-sorular", "Yeni Nesil Sorular", "yeni-nesil", "yeni nesil soru"),
     ("yaprak-testler", "Yaprak Testler", "yaprak-test", "yaprak test"),
 ]
+# Tek bir PDF'nin adı
+TUR_TEKIL = {"konu-anlatimi": "Konu Anlatımı", "defter-notu": "Defter Notu", "etkinlik": "Etkinlik Kağıdı", "yeni-nesil": "Yeni Nesil Sorular", "yaprak-test": "Yaprak Test"}
 # Her içerik türünün kendi rengi (menü noktası, kart şeridi, sınıf düğmeleri)
 TUR_RENK = {
     "konu-anlatimi": "#2F6FDB", "defter-notlari": "#2BA36B", "etkinlik-kagitlari": "#F28C28",
@@ -582,16 +751,14 @@ def tur_sayfalari():
         for n in range(1, 5):
             ogeler = [d for d in pdf_veri["pdfler"] if int(d["sinif"]) == n and d.get("tur") == tur]
 
-            def liste(ogeler):
-                if not ogeler:
-                    return '<p class="pdf-yakinda">Bu bölüme yakında yeni PDF\'ler eklenecek.</p>'
-                return f'<div class="cevap-liste">{"".join(pdf_satiri(d) for d in ogeler)}</div>'
-
-            icerik = liste(ogeler)
+            dersler, icerik = unite_listesi(n, ogeler, klasor)
+            for d in ogeler:
+                if konu_sayfasi_var(d):
+                    konu_sayfasi(d, klasor, ad)
             ek = ""
             if klasor == CEVAP_TURU:
                 satir = []
-                for kitap in veri["kitaplar"]:
+                for kitap in gercek_kitaplar:
                     if int(kitap["sinif"]) != n:
                         continue
                     for t in kitap["testler"]:
@@ -605,13 +772,13 @@ def tur_sayfalari():
             diger_siniflar = "".join(
                 f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>'
                 for m in range(1, 5))
-            govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+            govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
-<p class="p-ust">{e(ad)}</p><h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
-<p class="p-giris">{n}. sınıf {ifade} PDF'leri. Çoğu ücretsiz: ön izle, yazdır, indir.</p>
-<div class="filtreler sinif-gecis">{diger_siniflar}</div></div></section>
-<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}</div></section>{ek}
-{betik("yazdir.js", "../../")}{betik("onizleme.js", "../../")}"""
+<h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
+<p class="p-giris">Dersini seç, konuya dokun: ön izle, yazdır, indir.</p>
+<div class="filtreler sinif-gecis">{diger_siniflar}</div>{dersler}</div></section>
+<section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{icerik}</div></section>{ek}
+{DERS_BETIGI}"""
             yaz(f"{klasor}/{n}/index.html", sayfa(f"{klasor}/{n}/index.html", f"{n}. Sınıf {ad}", govde, aktif=klasor,
                 aciklama=f"{n}. sınıf ücretsiz {ifade} PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. AtomKafa Eğitim."))
 
@@ -766,60 +933,45 @@ def yasal_sayfalar():
         yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", baslik, govde, aciklama=aciklama))
 
 
-def liste_sayfasi():
-    kartlar = []
-    for kitap in veri["kitaplar"]:
-        for t in kitap["testler"]:
-            kod = test_kodu(kitap, t)
-            pdf_var = bool(t.get("pdf"))
-            vid_var = bool(youtube_id(t.get("video", "")))
-            ara = f"{kitap['ad']} {kitap['ders']} {t['baslik']} {kod}".lower()
-            kartlar.append(f"""<article class="kart test-kart" data-sinif="{kitap['sinif']}" data-ara="{e(ara)}">
-<div class="ust-bilgi"><span class="rozet rozet-turuncu">{kitap['sinif']}. Sınıf</span><span class="rozet">{e(kitap['ders'])}</span><span class="rozet">Test {int(t['no'])}</span></div>
-<h3>{e(t['baslik'])}</h3>
-<p>{e(kitap['ad'])}</p>
-<div class="dugmeler">
-<a class="btn btn-ana" href="../c/{kod}/index.html"{'' if pdf_var else ' aria-disabled="true"'}>Cevap Anahtarı</a>
-<a class="btn btn-ikincil" href="../v/{kod}/index.html"{'' if vid_var else ' aria-disabled="true"'}>Çözüm Videosu</a>
-</div></article>""")
-    filtre = '<button class="filtre" aria-pressed="true" data-sinif="hepsi">Tümü</button>' + "".join(
-        f'<button class="filtre" aria-pressed="false" data-sinif="{n}">{n}. Sınıf</button>' for n in range(1, 5))
-    govde = f"""
-<section class="sayfa-baslik"><div class="kapsayici">
-<h1>Cevap Anahtarları</h1><p>Kitabını ve testini bul, cevap anahtarına ve çözüm videosuna ulaş.</p>
-</div></section>
-<section class="bolum" style="padding-top:1rem"><div class="kapsayici">
-<input class="arama" type="search" placeholder="Test ara (ör. toplama)" aria-label="Test ara">
-<div class="filtreler">{filtre}</div>
-<div class="test-listesi">{''.join(kartlar)}</div>
-<p class="bos" hidden>Bu aramaya uygun test bulunamadı.</p>
-</div></section>
+def cevap_anahtarlari_sayfasi():
+    """Bütün cevap anahtarları, sınıf sınıf. Konuya dokununca konunun sayfası cevap anahtarından açılır."""
+    k = "../"
+    bolumler = []
+    for n in range(1, 5):
+        kutular = []
+        for klasor, _, tur, _ in TURLER:
+            for d in pdf_veri["pdfler"]:
+                if int(d["sinif"]) == n and d.get("tur") == tur and cevap_var(d):
+                    dosya, sayfalar = cevap_pdf(d)
+                    alt = " · ".join(x for x in (d.get("ders"), TUR_TEKIL[tur]) if x)
+                    kutular.append(konu_satiri(f"{k}{pdf_adresi(d, klasor)}#cevap", pdf_adi(d["ad"]), alt, k + pdf_kapagi(dosya, sayfalar[0])))
+        kutular += [konu_satiri(f"{k}k/{kitap['kod']}/index.html", kitap["ad"], f"{kitap['ders']} · Kitap")
+                    for kitap in gercek_kitaplar if int(kitap["sinif"]) == n]
+        icerik = f'<div class="cevap-liste">{"".join(kutular)}</div>' if kutular else '<p class="pdf-yakinda">Bu sınıfın cevap anahtarları yakında eklenecek.</p>'
+        bolumler.append(f'<section class="ca-sinif" data-sinif="{n}"{"" if kutular else " data-bos hidden"}><h2 class="ca-sinif-ad">{n}. Sınıf</h2>{icerik}</section>')
+    filtre = '<button class="filtre" type="button" aria-pressed="true" data-sinif="">Tümü</button>' + "".join(
+        f'<button class="filtre" type="button" aria-pressed="false" data-sinif="{n}">{n}. Sınıf</button>' for n in range(1, 5))
+    govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+<p class="p-ust">Cevap Anahtarları</p><h1 class="p-baslik">Cevap Anahtarları</h1>
+<p class="p-giris">Konuya dokun, cevapları yeşille işaretlenmiş kâğıtları gör.</p>
+<div class="filtreler sinif-gecis">{filtre}</div></div></section>
+<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{"".join(bolumler)}</div></section>
 <script>
 (function () {{
-  var sinif = "hepsi", arama = document.querySelector(".arama");
-  var kartlar = document.querySelectorAll(".test-kart"), bos = document.querySelector(".bos");
-  var butonlar = document.querySelectorAll(".filtre");
-  function uygula() {{
-    var q = arama.value.toLocaleLowerCase("tr"), gorunen = 0;
-    kartlar.forEach(function (k) {{
-      var ok = (sinif === "hepsi" || k.dataset.sinif === sinif) && k.dataset.ara.indexOf(q) !== -1;
-      k.hidden = !ok; if (ok) gorunen++;
+  var dugmeler = document.querySelectorAll(".filtre"), bolumler = document.querySelectorAll(".ca-sinif");
+  dugmeler.forEach(function (d) {{
+    d.addEventListener("click", function () {{
+      var s = d.dataset.sinif;
+      dugmeler.forEach(function (x) {{ x.setAttribute("aria-pressed", String(x === d)); }});
+      // "Tümü" boş sınıfları göstermez; boş bir sınıf seçilirse "yakında" yazısı çıkar.
+      bolumler.forEach(function (b) {{ b.hidden = s ? b.dataset.sinif !== s : "bos" in b.dataset; }});
     }});
-    bos.hidden = gorunen > 0;
-  }}
-  function sec(s) {{
-    sinif = s;
-    butonlar.forEach(function (b) {{ b.setAttribute("aria-pressed", String(b.dataset.sinif === s)); }});
-    uygula();
-  }}
-  butonlar.forEach(function (b) {{ b.addEventListener("click", function () {{ sec(b.dataset.sinif); }}); }});
-  arama.addEventListener("input", uygula);
-  var m = location.hash.match(/sinif-(\\d)/); if (m) sec(m[1]);
+  }});
 }})();
-</script>
-"""
+</script>"""
     yaz("cevap-anahtarlari/index.html",
-        sayfa("cevap-anahtarlari/index.html", "Cevap Anahtarları", govde, aktif=CEVAP_TURU))
+        sayfa("cevap-anahtarlari/index.html", "Cevap Anahtarları", govde, aktif="cevap",
+              aciklama="İlkokul etkinlik kağıtları, yaprak testler ve yeni nesil soruların ücretsiz cevap anahtarları. Ön izle, yazdır, indir."))
 
 
 def test_sayfalari():
@@ -947,7 +1099,8 @@ def kagit_cevap_sayfalari():
 {betik("yazdir.js", "../../")}{betik("yaprak.js", "../../")}"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{konu['konu']} – {tur} {no}. Yaprak Cevapları",
                                              govde, aktif=klasor, aciklama=f"{konu['konu']}: {bilgi} cevap anahtarı"))
-            satirlar.append(f"""<a class="cevap-satir" href="../{kod}/index.html">
+            kimlik = f' id="{kod.rsplit("-", 1)[1][0]}"' if no == 1 else ""  # konu sayfasındaki QR ilgili türe iner
+            satirlar.append(f"""<a class="cevap-satir"{kimlik} href="../{kod}/index.html">
 <span class="cs-kod">{no}. yaprak</span><span class="cs-ad">{e(tur)}</span><span class="ss-ok">→</span></a>""")
 
         # Konu adresi: yaprak QR'ından önce basılmış kâğıtlar buraya gelir, kendi yaprağını seçer.
@@ -1028,8 +1181,10 @@ def diger():
     for d in pdf_veri.get("pdfler", []):
         kl = tur_kl.get(d.get("tur"))
         if kl:
-            dizin.append({"b": d["ad"], "a": f"{d.get('sinif')}. Sınıf · {d.get('ders', '')}", "u": f"{kl}/{d.get('sinif')}/index.html"})
-    for kitap in veri["kitaplar"]:
+            dizin.append({"b": pdf_adi(d["ad"]), "a": f"{d.get('sinif')}. Sınıf · {d.get('ders', '')}", "u": pdf_adresi(d, kl)})
+            if cevap_var(d):
+                dizin.append({"b": f"{d['ad']} – Cevap Anahtarı", "a": f"{d['sinif']}. Sınıf · {TUR_TEKIL[d['tur']]}", "u": pdf_adresi(d, kl) + "#cevap", "e": f"cevap anahtari {d.get('ders', '')}"})
+    for kitap in gercek_kitaplar:
         for t in kitap["testler"]:
             kod = test_kodu(kitap, t)
             dizin.append({"b": f"{t['baslik']} – Cevap Anahtarı", "a": f"{kitap['ad']} · {kitap['sinif']}. Sınıf · {kod}",
@@ -1052,7 +1207,9 @@ def diger():
               + ["/cevap-anahtarlari/", "/ogretmenler/", "/ogrenciler/"] + [f"/sinif/{n}/" for n in range(1, 5)]
               + [f"/ogretmenler/{y}/" for y, *_ in OGRETMEN_SAYFALARI] + [f"/ogrenciler/{y}/" for y, *_ in OGRENCI_SAYFALARI]
               + ["/hakkimizda/", "/iletisim/"] + [f"/{y}/" for y, *_ in YASAL])
-    for kitap in veri["kitaplar"]:
+    urller += ["/" + pdf_adresi(d, tur_kl[d["tur"]]).removesuffix("index.html")
+               for d in pdf_veri["pdfler"] if d.get("tur") in tur_kl and konu_sayfasi_var(d)]
+    for kitap in gercek_kitaplar:
         urller.append(f"/k/{kitap['kod']}/")
         for t in kitap["testler"]:
             urller += [f"/c/{test_kodu(kitap, t)}/", f"/v/{test_kodu(kitap, t)}/"]
@@ -1074,6 +1231,20 @@ def dogrula():
                 raise SystemExit(f"PDF bulunamadı: src/pdf/{t['pdf']} ({kod})")
 
 
+    kagitlar = {f"{k['kod']}-{h}" for k in kagit_veri["konular"] for h, adet in k["yapraklar"].items() if adet}
+    for d in pdf_veri["pdfler"]:
+        cevap = d.get("cevap")
+        if d.get("tur") not in TUR_TEKIL:
+            raise SystemExit(f"Bilinmeyen tür: {d.get('tur')} ({d['ad']})")
+        if cevap and not ((SRC / "pdf" / cevap).exists() if cevap.endswith(".pdf") else cevap in kagitlar):
+            raise SystemExit(f"Cevap anahtarı bulunamadı: {cevap} ({d['ad']})")
+        ders = next((x for x in unite_veri if x["sinif"] == int(d["sinif"]) and x["ders"] == d.get("ders")), None)
+        if not ders:
+            raise SystemExit(f"data/uniteler.json içinde bu ders yok: {d['sinif']}. sınıf {d.get('ders')} ({d['ad']})")
+        if not d.get("konu") or d.get("unite") not in range(1, len(ders["uniteler"]) + 1):
+            raise SystemExit(f"unite (1-{len(ders['uniteler'])}) ve konu yazılmalı: {d['ad']} ({d['tur']})")
+
+
 def main():
     dogrula()
     if DIST.exists():
@@ -1085,7 +1256,7 @@ def main():
     bilgi_sayfalari()
     yasal_sayfalar()
     ek_calisma_sayfalari()
-    liste_sayfasi()
+    cevap_anahtarlari_sayfasi()
     test_sayfalari()
     kagit_cevap_sayfalari()
     qr_kodlari()
