@@ -45,6 +45,7 @@ gercek_kitaplar = [k for k in veri["kitaplar"] if not k.get("ornek")]
 urunler = json.loads((KOK / "data/urunler.json").read_text(encoding="utf-8"))["urunler"]
 kagit_veri = json.loads((KOK / "data/kagitlar.json").read_text(encoding="utf-8"))
 pdf_veri = json.loads((KOK / "data/pdfler.json").read_text(encoding="utf-8"))
+unite_veri = json.loads((KOK / "data/uniteler.json").read_text(encoding="utf-8"))["dersler"]
 ALAN = site["alan_adi"].strip().rstrip("/")
 BASE_URL = f"https://{ALAN}"
 
@@ -596,16 +597,77 @@ def konu_sayfasi(d, klasor, tur_adi):
                    aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''}. Ücretsiz ön izle, yazdır, indir."))
 
 
-def pdf_satiri(d):
-    """Sınıf sayfasındaki tek konu. Ücretsizse kendi sayfasına, değilse satış linkine gider."""
+# Ünite kutularının renkleri (zemin, vurgu); sırayla döner
+UNITE_RENK = [("#CFE0FB", "#2F6FDB"), ("#FFE0BF", "#F28C28"), ("#CDEFDD", "#2BA36B"),
+              ("#E3D8F8", "#7A52C7"), ("#FAD4D4", "#D64541"), ("#FFF0B8", "#B98900")]
+
+
+def konu_karesi(ad, simge, d=None, klasor=""):
+    """Ünitenin altındaki tek kare. d varsa konunun sayfasına gider, yoksa "Yakında" yazar."""
+    ic = f'<span class="kr-simge" aria-hidden="true">{simge}</span><span class="kr-ad">{e(ad)}</span>'
+    if not d:
+        return f'<div class="konu-kare">{ic}<small>Yakında</small></div>'
     if konu_sayfasi_var(d):
-        tur = TUR_TEKIL[d["tur"]] + (" ve Cevap Anahtarı" if cevap_var(d) else "")
-        alt = " · ".join(x for x in (d.get("ders"), tur) if x)
-        return konu_satiri(f"{Path(d['dosya']).stem}/index.html", d["ad"], alt,
-                           "../../" + pdf_kapagi(d["dosya"], pdf_gorselleri(d["dosya"])[0]))
-    return (f'<a class="pdf-satir" href="{e(d.get("link") or "#")}" rel="noopener">'
-            f'<span class="cs-ad">{e(d["ad"])}<small>{e(d.get("ders", ""))}</small></span>'
-            f'<span class="pdf-rozet">Kitapta</span><span class="pdf-eylem">İncele →</span></a>')
+        return f'<a class="konu-kare hazir" href="../../{pdf_adresi(d, klasor)}">{ic}<small>Hazır</small></a>'
+    return f'<a class="konu-kare hazir" href="{e(d.get("link") or "#")}" rel="noopener">{ic}<small>Kitapta</small></a>'
+
+
+def unite_kutulari(ders, ogeler, klasor):
+    """Bir dersin üniteleri; her ünitenin altında konu kareleri hep açık durur."""
+    kutular = []
+    for no, u in enumerate(ders["uniteler"], 1):
+        kayitlar = [d for d in ogeler if d["ders"] == ders["ders"] and d["unite"] == no]
+        kareler, sayi = [], 0
+        ek_konular = dict.fromkeys(d["konu"] for d in kayitlar)
+        for k in u["konular"]:
+            ek_konular.pop(k["ad"], None)
+        for k in u["konular"] + [{"ad": x, "simge": u["simge"]} for x in ek_konular]:
+            bu = [d for d in kayitlar if d["konu"] == k["ad"]]
+            sayi += 1
+            # Aynı konuda birden çok kâğıt varsa her biri kendi adıyla kare olur.
+            kareler += [konu_karesi(d["ad"] if len(bu) > 1 else k["ad"], k["simge"], d, klasor) for d in bu] or [konu_karesi(k["ad"], k["simge"])]
+        zemin, vurgu = UNITE_RENK[(no - 1) % len(UNITE_RENK)]
+        ic = f'<div class="konu-kareler">{"".join(kareler)}</div>' if kareler else '<p class="unite-bos">Bu ünitenin çalışmaları yakında burada.</p>'
+        kutular.append(f"""<section class="unite" style="--zemin:{zemin};--vurgu:{vurgu}">
+<div class="unite-ust"><span class="unite-simge" aria-hidden="true">{u["simge"]}</span><div><span class="unite-no">{no}. Ünite{f" · {sayi} konu" if sayi else ""}</span><h2>{e(u["ad"])}</h2></div></div>
+{ic}</section>""")
+    return "".join(kutular)
+
+
+def unite_listesi(n, ogeler, klasor):
+    """Sınıf sayfasının içi: (ders düğmeleri, derslerin ünite kutuları). Betik kapalıysa bütün dersler alt alta görünür."""
+    dersler = [x for x in unite_veri if x["sinif"] == n]
+    dolu = {d["ders"] for d in ogeler}
+    acik = next((x["ders"] for x in dersler if x["ders"] in dolu), "Matematik")
+    dugmeler = "".join(f'<button type="button" class="filtre" data-ders="{arama_kisa(x["ders"])}" aria-pressed="{str(x["ders"] == acik).lower()}">{e(x["ders"])}</button>'
+                       for x in dersler)
+    bolumler = "".join(f'<div class="ders-bolum" data-ders="{arama_kisa(x["ders"])}"><h2 class="ders-ad">{e(x["ders"])}</h2>{unite_kutulari(x, ogeler, klasor)}</div>'
+                       for x in dersler)
+    return f'<div class="filtreler ders-gecis" role="group" aria-label="Ders seç" hidden>{dugmeler}</div>', bolumler
+
+
+def arama_kisa(ad):
+    """Hayat Bilgisi -> hayat-bilgisi"""
+    return ad.lower().translate(str.maketrans("çğıöşü ", "cgiosu-"))
+
+
+DERS_BETIGI = """<script>
+(function () {
+  var cubuk = document.querySelector(".ders-gecis"), dugmeler = cubuk.querySelectorAll("button");
+  var bolumler = document.querySelectorAll(".ders-bolum"), siniflar = document.querySelectorAll(".sinif-gecis a");
+  function sec(ders) {
+    dugmeler.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ders === ders)); });
+    bolumler.forEach(function (b) { b.hidden = b.dataset.ders !== ders; });
+    siniflar.forEach(function (a) { a.hash = ders; });
+  }
+  var var_mi = function (ders) { return [].some.call(dugmeler, function (b) { return b.dataset.ders === ders; }); };
+  var ilk = cubuk.querySelector('[aria-pressed="true"]').dataset.ders;
+  function adresten() { var h = location.hash.slice(1); sec(var_mi(h) ? h : ilk); }
+  dugmeler.forEach(function (b) { b.addEventListener("click", function () { history.replaceState(null, "", "#" + b.dataset.ders); sec(b.dataset.ders); }); });
+  window.addEventListener("hashchange", adresten);
+  cubuk.hidden = false; document.documentElement.classList.add("ders-secili"); adresten();
+})();
+</script>"""
 
 
 TURLER = [
@@ -677,12 +739,7 @@ def tur_sayfalari():
         for n in range(1, 5):
             ogeler = [d for d in pdf_veri["pdfler"] if int(d["sinif"]) == n and d.get("tur") == tur]
 
-            def liste(ogeler):
-                if not ogeler:
-                    return '<p class="pdf-yakinda">Bu bölüme yakında yeni PDF\'ler eklenecek.</p>'
-                return f'<div class="cevap-liste">{"".join(pdf_satiri(d) for d in ogeler)}</div>'
-
-            icerik = liste(ogeler)
+            dersler, icerik = unite_listesi(n, ogeler, klasor)
             for d in ogeler:
                 if konu_sayfasi_var(d):
                     konu_sayfasi(d, klasor, ad)
@@ -703,12 +760,13 @@ def tur_sayfalari():
             diger_siniflar = "".join(
                 f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>'
                 for m in range(1, 5))
-            govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
+            govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
-<p class="p-ust">{e(ad)}</p><h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
-<p class="p-giris">{n}. sınıf {ifade} PDF'leri. Konuya dokun: ön izle, yazdır, indir.</p>
-<div class="filtreler sinif-gecis">{diger_siniflar}</div></div></section>
-<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{icerik}</div></section>{ek}"""
+<h1 class="p-baslik">{n}. Sınıf {e(ad)}</h1>
+<p class="p-giris">Dersini seç, konuya dokun: ön izle, yazdır, indir.</p>
+<div class="filtreler sinif-gecis">{diger_siniflar}</div>{dersler}</div></section>
+<section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{icerik}</div></section>{ek}
+{DERS_BETIGI}"""
             yaz(f"{klasor}/{n}/index.html", sayfa(f"{klasor}/{n}/index.html", f"{n}. Sınıf {ad}", govde, aktif=klasor,
                 aciklama=f"{n}. sınıf ücretsiz {ifade} PDF'leri. Maarif Modeli (TYMM) uyumlu, indir ve yazdır. AtomKafa Eğitim."))
 
@@ -1168,6 +1226,11 @@ def dogrula():
             raise SystemExit(f"Bilinmeyen tür: {d.get('tur')} ({d['ad']})")
         if cevap and not ((SRC / "pdf" / cevap).exists() if cevap.endswith(".pdf") else cevap in kagitlar):
             raise SystemExit(f"Cevap anahtarı bulunamadı: {cevap} ({d['ad']})")
+        ders = next((x for x in unite_veri if x["sinif"] == int(d["sinif"]) and x["ders"] == d.get("ders")), None)
+        if not ders:
+            raise SystemExit(f"data/uniteler.json içinde bu ders yok: {d['sinif']}. sınıf {d.get('ders')} ({d['ad']})")
+        if not d.get("konu") or d.get("unite") not in range(1, len(ders["uniteler"]) + 1):
+            raise SystemExit(f"unite (1-{len(ders['uniteler'])}) ve konu yazılmalı: {d['ad']} ({d['tur']})")
 
 
 def main():
