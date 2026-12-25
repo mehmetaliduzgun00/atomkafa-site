@@ -140,11 +140,10 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 
     mega = "".join(
         f'<div class="mega-sinif" style="--p:{SINIF_PASTEL[n]}"><a class="mega-baslik" href="{k}sinif/{n}/index.html">{n}. Sınıf</a>'
-        + "".join(f'<a class="mega-oge" href="{k}{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>'
-                  for kl, ad, _, _ in TURLER)
-        + f'<div class="mega-ek"><span class="mega-oge mega-ek-bas" tabindex="0"><i style="background:#FFE3C4">🎁</i>Ek Çalışmalar<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
-        + "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
-        + '</div></div></div>' for n in range(1, 5))
+        + "".join(f'<div class="mega-ek" style="--p:{pastel};--r:{renk}"><span class="mega-oge mega-ek-bas" tabindex="0"><i style="background:{pastel}">{simge}</i>{ad}<em aria-hidden="true">▸</em></span><div class="mega-ek-alt">'
+                  + "".join(f'<a href="{adres}"><i style="background:{pr}">{sm}</i>{oge}</a>' for adres, oge, sm, pr in ogeler)
+                  + '</div></div>' for ad, simge, pastel, renk, ogeler in sinif_satirlari(n, k))
+        + '</div>' for n in range(1, 5))
     icerik_aktif = aktif in [t[0] for t in TURLER] or aktif in ("sinif", CEVAP_TURU)
     menu = f"""<a href="{k}index.html"{cur("ana")}>Ana Sayfa</a>
 <a href="{k}urunlerimiz/index.html"{cur("urun")}>Kitaplarımız</a>
@@ -763,6 +762,21 @@ EK_CALISMALAR = [
     ("ara-tatil-calismalari", "Ara Tatil Çalışmaları", "🏕️", "#CDEFDD", "Bir haftalık ara tatiller için hazırlanan çalışma paketleri."),
     ("donem-sonu-calismalari", "Dönem Sonu Çalışmaları", "🎓", "#CFE0FB", "Sömestr ve yaz tatili için dönemin genel tekrarı."),
 ]
+# Serbest Etkinlikler dersi (4. sınıfta yok): MEB'in konu listesi yok, çalışmalar türüne göre ayrılır.
+# Boyama ve ekranda oynanan oyunlar "Öğrenciler İçin"de durur, burada tekrarlanmaz.
+SERBEST_ETKINLIKLER = [
+    ("bulmacalar", "Bulmacalar", "🔎", "#CFE0FB", "Labirent, kelime avı, sudoku ve dikkat soruları."),
+    ("sanat-ve-el-isi", "Sanat ve El İşi", "🎨", "#FAD4D4", "Kes, katla, yapıştır: sınıfta kolayca yapılan el işleri."),
+    ("masal-saati", "Masal Saati", "🏰", "#E3D8F8", "Okunacak masallar ve masal üzerine küçük çalışmalar."),
+    ("geleneksel-oyunlar", "Geleneksel Oyunlar", "🤸", "#CDEFDD", "Sınıfta ve bahçede hep birlikte oynanan oyunların anlatımı."),
+]
+# Ders ayrımı olmayan satırlar: dokununca dersler yerine kendi türleri açılır.
+DERSSIZ_GRUPLAR = [
+    {"klasor": "ek-calismalar", "ad": "Ek Çalışmalar", "simge": "🎁", "pastel": "#FFE3C4", "renk": "#C2570C",
+     "etiket": "Ek çalışma türü", "siniflar": (1, 2, 3, 4), "ogeler": EK_CALISMALAR},
+    {"klasor": "serbest-etkinlikler", "ad": "Serbest Etkinlikler", "simge": "🎈", "pastel": "#C9ECEE", "renk": "#0E7480",
+     "etiket": "Serbest etkinlik türü", "siniflar": (1, 2, 3), "ogeler": SERBEST_ETKINLIKLER},
+]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
     ("oyunlar", "Oyunlar", KAYDIRAK, "#C7EDD9", "Oynayarak öğren"),
@@ -797,8 +811,11 @@ def tur_gecis(n, k, aktif, d=None):
         hedef = pdf_adresi(es, kl) if es else f"{kl}/{n}/index.html{ders}"
         ogeler += (f'<a href="{k}{hedef}" style="--zemin:{TUR_PASTEL[kl]};--vurgu:{TUR_RENK[kl]}"{" aria-current=page" if kl == aktif else ""}>'
                    f'<i aria-hidden="true">{TUR_SIMGE[kl]}</i>{ad}</a>')
-    ogeler += (f'<a href="{k}ek-calismalar/{EK_CALISMALAR[0][0]}/{n}/index.html{ders}" style="--zemin:#FFE3C4;--vurgu:#C2570C"'
-               f'{" aria-current=page" if aktif == "ek" else ""}><i aria-hidden="true">🎁</i>Ek Çalışmalar</a>')
+    for g in DERSSIZ_GRUPLAR:
+        if n not in g["siniflar"]:
+            continue
+        ogeler += (f'<a href="{k}{g["klasor"]}/{g["ogeler"][0][0]}/{n}/index.html{ders}" style="--zemin:{g["pastel"]};--vurgu:{g["renk"]}"'
+                   f'{" aria-current=page" if aktif == g["klasor"] else ""}><i aria-hidden="true">{g["simge"]}</i>{g["ad"]}</a>')
     return f'<nav class="tur-gecis" aria-label="İçerik türü">{ogeler}</nav>'
 
 
@@ -890,41 +907,48 @@ def acilir_kutu(n, ad, simge, pastel, renk, ogeler, sinif, bas_sinif):
             f'<em aria-hidden="true">▾</em></summary><div class="ek-ac-ic">{ogeler}</div></details>')
 
 
+def sinif_satirlari(n, k):
+    """Sınıf kartındaki ve menüdeki satırlar: (ad, simge, pastel, renk, [(adres, ad, simge, pastel)]).
+    Önce dersler (altında içerik türleri), sonra Serbest Etkinlikler, en altta Ek Çalışmalar."""
+    for d in (x["ders"] for x in unite_veri if x["sinif"] == n):
+        simge, pastel, renk = DERS_KART[d]
+        yield d, simge, pastel, renk, [(f"{k}{kl}/{n}/index.html#{arama_kisa(d)}", ad, TUR_SIMGE[kl], TUR_PASTEL[kl]) for kl, ad, _, _ in TURLER]
+    for g in reversed(DERSSIZ_GRUPLAR):
+        if n in g["siniflar"]:
+            yield g["ad"], g["simge"], g["pastel"], g["renk"], [(f"{k}{g['klasor']}/{y}/{n}/index.html", ad, sm, pr) for y, ad, sm, pr, _ in g["ogeler"]]
+
+
 def sinif_kutulari(n, k, sinif, bas_sinif):
-    """Bir sınıfın içerik türleri. Türe dokununca o sınıfın dersleri açılır, sayfaya ancak derse basınca gidilir.
-    Ek Çalışmalar'da dersler yerine Hafta Sonu, Ara Tatil ve Dönem Sonu vardır."""
-    dersler = [x["ders"] for x in unite_veri if x["sinif"] == n]
-    kutular = ""
-    for kl, ad, _, _ in TURLER:
-        ogeler = "".join(f'<a class="ders-oge" href="{k}{kl}/{n}/index.html#{arama_kisa(d)}" style="--zemin:{DERS_KART[d][1]};--vurgu:{DERS_KART[d][2]}">'
-                         f'<i aria-hidden="true">{DERS_KART[d][0]}</i>{e(d)}</a>' for d in dersler)
-        kutular += acilir_kutu(n, ad, TUR_SIMGE[kl], TUR_PASTEL[kl], TUR_RENK[kl], ogeler, sinif, bas_sinif)
-    ekler = "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i aria-hidden="true" style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
-    return kutular + acilir_kutu(n, "Ek Çalışmalar", "🎁", "#FFE3C4", "#C2570C", ekler, sinif, bas_sinif)
+    """Bir sınıfın dersleri. Derse dokununca içerik türleri altında açılır."""
+    return "".join(
+        acilir_kutu(n, ad, simge, pastel, renk, "".join(
+            f'<a href="{adres}"><i aria-hidden="true" style="background:{pr}">{sm}</i>{oge}</a>' for adres, oge, sm, pr in ogeler), sinif, bas_sinif)
+        for ad, simge, pastel, renk, ogeler in sinif_satirlari(n, k))
 
 
-# Ek çalışmalarda ders ayrımı yok; adresle gelen ders (#matematik) öbür türlere geçerken korunur.
+# Bu sayfalarda ders ayrımı yok; adresle gelen ders (#matematik) öbür türlere geçerken korunur.
 EK_BETIGI = """<script>
 document.querySelectorAll(".sinif-gecis a, .tur-gecis a, .ek-gecis a").forEach(function (a) { a.hash = location.hash; });
 </script>"""
 
 
-def ek_calisma_sayfalari():
-    for y, ad, sm, pr, acik in EK_CALISMALAR:
-        for n in range(1, 5):
-            yol = f"ek-calismalar/{y}/{n}/index.html"
-            siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
-            ekler = "".join(f'<a href="../../{y2}/{n}/index.html"{" aria-current=page" if y2 == y else ""}><i aria-hidden="true">{sm2}</i>{ad2.removesuffix(" Çalışmaları")}</a>'
-                            for y2, ad2, sm2, _, _ in EK_CALISMALAR)
-            govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
-<nav class="ekmek"><a href="../../../sinif/{n}/index.html">{n}. Sınıf</a>{EKMEK_OK}<span>Ek Çalışmalar</span></nav>
+def derssiz_grup_sayfalari():
+    for g in DERSSIZ_GRUPLAR:
+        for y, ad, _, _, acik in g["ogeler"]:
+            for n in g["siniflar"]:
+                yol = f"{g['klasor']}/{y}/{n}/index.html"
+                siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in g["siniflar"])
+                kardesler = "".join(f'<a href="../../{y2}/{n}/index.html"{" aria-current=page" if y2 == y else ""}><i aria-hidden="true">{sm2}</i>{ad2.removesuffix(" Çalışmaları")}</a>'
+                                    for y2, ad2, sm2, _, _ in g["ogeler"])
+                govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
+<nav class="ekmek"><a href="../../../sinif/{n}/index.html">{n}. Sınıf</a>{EKMEK_OK}<span>{g["ad"]}</span></nav>
 <h1 class="p-baslik">{n}. Sınıf {ad}</h1>
 <p class="p-giris">{acik}</p>
-<div class="filtreler sinif-gecis">{siniflar}</div>{tur_gecis(n, "../../../", "ek")}
-<nav class="ek-gecis" aria-label="Ek çalışma türü">{ekler}</nav></div></section>
+<div class="filtreler sinif-gecis">{siniflar}</div>{tur_gecis(n, "../../../", g["klasor"])}
+<nav class="ek-gecis" style="--p:{g["pastel"]};--r:{g["renk"]}" aria-label="{g["etiket"]}">{kardesler}</nav></div></section>
 <section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{yakinda_kutu(f'{n}. sınıf {ad.lower()} çok yakında burada.')}</div></section>
 {EK_BETIGI}"""
-            yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
+                yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
 
 
 def bilgi_sayfalari():
@@ -967,7 +991,7 @@ def bilgi_sayfalari():
         diger = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">İçeriklerimiz</p><h1 class="p-baslik">{n}. Sınıf</h1>
-<p class="p-giris">{n}. sınıf için Maarif Modeli uyumlu içerikler. Türüne dokun, dersini seç.</p>
+<p class="p-giris">{n}. sınıf için Maarif Modeli uyumlu içerikler. Dersine dokun, içeriğini seç.</p>
 <div class="filtreler sinif-gecis">{diger}</div></div></section>
 <section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici"><div class="sinif-turler" style="--s:{SINIF_PASTEL[n]}">{kartlar}</div></div></section>"""
         yaz(f"sinif/{n}/index.html", sayfa(f"sinif/{n}/index.html", f"{n}. Sınıf", govde, aktif="sinif",
@@ -1296,7 +1320,7 @@ def diger():
     dizin += [{"b": ad, "a": "Öğretmenler İçin", "u": f"ogretmenler/{y}/index.html"} for y, ad, _, _, _ in OGRETMEN_SAYFALARI]
     dizin += [{"b": "Öğrenciler İçin", "a": "Boyama ve oyunlar", "u": "ogrenciler/index.html"}]
     dizin += [{"b": ad, "a": "Öğrenciler İçin", "u": f"ogrenciler/{y}/index.html"} for y, ad, _, _, _ in OGRENCI_SAYFALARI]
-    dizin += [{"b": f"{n}. Sınıf {ad}", "a": "Ek Çalışmalar", "u": f"ek-calismalar/{y}/{n}/index.html"} for y, ad, _, _, _ in EK_CALISMALAR for n in range(1, 5)]
+    dizin += [{"b": f"{n}. Sınıf {ad}", "a": g["ad"], "u": f"{g['klasor']}/{y}/{n}/index.html"} for g in DERSSIZ_GRUPLAR for y, ad, _, _, _ in g["ogeler"] for n in g["siniflar"]]
     dizin += [{"b": "Cevap Anahtarları", "a": "Tüm testler", "u": "cevap-anahtarlari/index.html"},
               {"b": "Hakkımızda", "a": "AtomKafa Eğitim", "u": "hakkimizda/index.html"},
               {"b": "Bizimle İletişime Geçin", "a": "Bize Ulaşın · E-posta, Instagram, YouTube", "u": "iletisim/index.html", "e": "iletisim bize ulasin eposta mail"}]
@@ -1355,7 +1379,7 @@ def main():
     tur_sayfalari()
     bilgi_sayfalari()
     yasal_sayfalar()
-    ek_calisma_sayfalari()
+    derssiz_grup_sayfalari()
     cevap_anahtarlari_sayfasi()
     test_sayfalari()
     kagit_cevap_sayfalari()
