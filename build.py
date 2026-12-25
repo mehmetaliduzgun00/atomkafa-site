@@ -435,7 +435,7 @@ def ana_sayfa():
     siniflar = "".join(
         f'<div class="as-sinif" style="--z:{z};--k:{kenar};--y:{yazi}"><h2><a href="sinif/{n}/index.html">{n}. Sınıf</a></h2>'
         + "".join(f'<a class="as-oge" href="{kl}/{n}/index.html"><i style="background:{TUR_PASTEL[kl]}">{TUR_SIMGE[kl]}</i>{ad}</a>' for kl, ad, _, _ in TURLER)
-        + f'<a class="as-tum" href="sinif/{n}/index.html">Tümünü gör →</a></div>' for n, (z, kenar, yazi) in SINIF_KART.items())
+        + ek_calisma_kutusu(n, "", "as-ek-ac", "as-oge") + f'<a class="as-tum" href="sinif/{n}/index.html">Tümünü gör →</a></div>' for n, (z, kenar, yazi) in SINIF_KART.items())
 
     def satirlar(klasor, ogeler):
         return "".join(f'<a class="as-satir" href="{klasor}/{y}/index.html"><i style="background:{pr}">{sm}</i><span><b>{ad}</b><small>{alt}</small></span></a>'
@@ -658,15 +658,23 @@ def unite_kutulari(ders, ogeler, klasor):
 def unite_listesi(n, ogeler, klasor):
     """Sınıf sayfasının içi: (ders kartları, derslerin ünite kutuları). Önce yalnız ders kartları görünür;
     ders seçilince kartlar küçülür, o dersin kutuları açılır. Betik kapalıysa bütün dersler alt alta görünür."""
-    kartlar = bolumler = ""
+    dersler = []
     for x in (x for x in unite_veri if x["sinif"] == n):
-        ders, kisa = x["ders"], arama_kisa(x["ders"])
+        hazir = sum(d["ders"] == x["ders"] for d in ogeler)
+        bilgi = f"{len(x['uniteler'])} {BOLUM_ADI[x['ders']][0]}" + (f" · {hazir} Hazır" if hazir else "")
+        dersler.append((x["ders"], bilgi, unite_kutulari(x, ogeler, klasor)))
+    return ders_secimi(dersler)
+
+
+def ders_secimi(dersler):
+    """dersler: (ders, kartın alt yazısı, ders seçilince açılan içerik) listesi. Döner: (ders kartları, bölümler)"""
+    kartlar = bolumler = ""
+    for ders, bilgi, icerik in dersler:
+        kisa = arama_kisa(ders)
         simge, zemin, kenar = DERS_KART[ders]
-        hazir = sum(d["ders"] == ders for d in ogeler)
-        bilgi = f"{len(x['uniteler'])} {BOLUM_ADI[ders][0]}" + (f" · {hazir} Hazır" if hazir else "")
         kartlar += (f'<a class="ders-kart" href="#{kisa}" data-ders="{kisa}" data-ad="{e(ders)}" style="--zemin:{zemin};--vurgu:{kenar}">'
                     f'<i aria-hidden="true">{simge}</i><b>{e(ders)}</b><small>{bilgi}</small></a>')
-        bolumler += f'<div class="ders-bolum" data-ders="{kisa}"><h2 class="ders-ad">{e(ders)}</h2>{unite_kutulari(x, ogeler, klasor)}</div>'
+        bolumler += f'<div class="ders-bolum" data-ders="{kisa}"><h2 class="ders-ad">{e(ders)}</h2>{icerik}</div>'
     return f'<nav class="ders-sec" aria-label="Ders seç" hidden><p class="ders-soru">Hangi Ders?</p><div class="ders-kartlar">{kartlar}</div></nav>', bolumler
 
 
@@ -843,12 +851,28 @@ def kart_sayfasi(yol, ust, baslik, giris, ogeler, aktif, aciklama):
     yaz(f"{yol}/index.html", sayfa(f"{yol}/index.html", ust, govde, aktif=aktif, aciklama=aciklama))
 
 
+def ek_calisma_kutusu(n, k, sinif, bas_sinif):
+    """Dokununca açılan "Ek Çalışmalar": Hafta Sonu, Ara Tatil, Dönem Sonu."""
+    ogeler = "".join(f'<a href="{k}ek-calismalar/{y}/{n}/index.html"><i aria-hidden="true" style="background:{pr}">{sm}</i>{ad}</a>' for y, ad, sm, pr, _ in EK_CALISMALAR)
+    return (f'<details class="ek-ac {sinif}"><summary class="{bas_sinif}"><i aria-hidden="true" style="background:#FFE3C4">🎁</i><b>Ek Çalışmalar</b>'
+            f'<em aria-hidden="true">▾</em></summary><div class="ek-ac-ic">{ogeler}</div></details>')
+
+
 def ek_calisma_sayfalari():
     for y, ad, sm, pr, acik in EK_CALISMALAR:
         for n in range(1, 5):
             yol = f"ek-calismalar/{y}/{n}/index.html"
-            govde = ust_bolum(f"{n}. Sınıf · Ek Çalışmalar", ad, acik) + \
-                f'<section class="p-bolum" style="padding-top:1.5rem"><div class="kapsayici">{yakinda_kutu(f"{n}. sınıf {ad.lower()} çok yakında burada.")}</div></section>'
+            kartlar, bolumler = ders_secimi([
+                (x["ders"], "Yakında", yakinda_kutu(f'{n}. sınıf {e(x["ders"])} {ad.lower()} çok yakında burada.'))
+                for x in unite_veri if x["sinif"] == n])
+            siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
+            govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
+<nav class="ekmek"><a href="../../../sinif/{n}/index.html">← {n}. Sınıf</a> · Ek Çalışmalar</nav>
+<h1 class="p-baslik">{n}. Sınıf <span class="bas-ders"></span>{ad}</h1>
+<p class="p-giris">{acik}</p>
+<div class="filtreler sinif-gecis">{siniflar}</div>{kartlar}</div></section>
+<section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{bolumler}</div></section>
+{DERS_BETIGI}"""
             yaz(yol, sayfa(yol, f"{n}. Sınıf {ad}", govde, aktif="sinif"))
 
 
@@ -890,7 +914,7 @@ def bilgi_sayfalari():
     for n in range(1, 5):
         kartlar = "".join(
             f'<a class="sinif-tur" href="../../{kl}/{n}/index.html" style="--r:{TUR_RENK[kl]};--p:{TUR_PASTEL[kl]}">'
-            f'<i>{TUR_SIMGE[kl]}</i><b>{ad}</b><span>→</span></a>' for kl, ad, _, _ in TURLER)
+            f'<i>{TUR_SIMGE[kl]}</i><b>{ad}</b><span>→</span></a>' for kl, ad, _, _ in TURLER) + ek_calisma_kutusu(n, "../../", "", "sinif-tur")
         diger = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
         govde = f"""<section class="p-sayfa-ust"><div class="kapsayici">
 <p class="p-ust">İçeriklerimiz</p><h1 class="p-baslik">{n}. Sınıf</h1>
