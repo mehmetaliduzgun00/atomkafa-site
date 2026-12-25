@@ -231,6 +231,8 @@ img { max-width: 100%; display: block; }
 .ekmek .ekmek-ana:hover { background: #FFE3C4; }
 .ekmek a:focus-visible { outline: 3px solid #2459B8; outline-offset: 2px; }
 .ekmek-tek { padding-top: 1.5rem; }
+/* Bilgisayarda üst menüde Ana Sayfa zaten görünür; düğme yalnız menünün ☰ altında kaldığı genişlikte durur */
+@media (min-width: 1080px) { .ekmek .ekmek-ana, .ekmek .ekmek-ana + i, .ekmek-tek { display: none; } }
 @media print { .ekmek { display: none; } }
 .icerik-kart { max-width: 860px; margin: 0 auto 3rem; }
 .video-kutu {
