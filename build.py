@@ -461,8 +461,8 @@ def ana_sayfa():
         f'<div class="as-k as-ek" style="background:{zemin}"><i>{sm}</i><span><b>{ad}</b><small>{alt}</small><span class="as-ek-s">'
         + "".join(f'<a href="ek-calismalar/{y}/{n}/index.html" aria-label="{n}. Sınıf {ad}">{n}</a>' for n in range(1, 5))
         + '</span></span></div>' for (y, ad, sm, _, alt), zemin in zip(EK_CALISMALAR, ("#F0EAFB", "#E6F6ED", "#F3F7FF")))
-    kitaplar = "".join(f'<a class="as-kitap" style="background:{z};color:{y}" href="urunlerimiz/{n}/index.html"><small>AtomKafa Eğitim</small>'
-                       f'<strong>{n}<span>. Sınıf</span></strong><b>Kitapları</b></a>' for n, (z, y) in KITAP_KART.items())
+    kitaplar = "".join(f'<div class="as-kitap-kutu"><a class="as-kitap" style="background:{z};color:{y}" href="urunlerimiz/{n}/index.html"><small>AtomKafa Eğitim</small>'
+                       f'<strong>{n}<span>. Sınıf</span></strong><b>Kitapları</b></a><span class="urun-yakinda">Yakında</span></div>' for n, (z, y) in KITAP_KART.items())
     govde = f"""<div class="as">
 <section class="as-giris"><div class="kapsayici"><p class="as-uyum">Türkiye Yüzyılı Maarif Modeli ile Uyumlu İlkokul Çalışmaları</p>
 <h1>Sınıfını seç,<br>hemen başla.</h1>
