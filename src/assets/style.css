@@ -1294,3 +1294,26 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 
 /* Oyunlar simgesi: emoji gibi yazı boyuna uyar */
 .simge-kaydirak { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.22em; background: url(kaydirak.svg) center / contain no-repeat; }
+
+/* ============ Ek Çalışmalar: dokununca açılır (ana sayfa sınıf kartı ve sınıf sayfası) ============ */
+.ek-ac summary { list-style: none; cursor: pointer; }
+.ek-ac summary::-webkit-details-marker { display: none; }
+.ek-ac summary:focus-visible { outline: 3px solid #2459B8; outline-offset: 2px; }
+.ek-ac summary em { font-style: normal; color: #C2570C; transition: transform .2s ease; }
+.ek-ac[open] summary em { transform: rotate(180deg); }
+.ek-ac-ic a { display: flex; align-items: center; gap: 10px; color: var(--lacivert); font-weight: 700; text-decoration: none; background: #fff; }
+.ek-ac-ic a:hover { background: #FFE3C4; }
+.ek-ac-ic i { font-style: normal; display: grid; place-items: center; flex: none; }
+.as-ek-ac summary b { flex: 1; }
+.as-ek-ac[open] summary { background: #FFE3C4; }
+.as-ek-ac .ek-ac-ic { display: grid; gap: 6px; margin-top: 6px; padding-left: 8px; border-left: 3px solid #F28C28; }
+.as-ek-ac .ek-ac-ic a { border-radius: 11px; padding: 7px 8px; font-size: 15px; line-height: 1.2; min-height: 44px; box-sizing: border-box; }
+.as-ek-ac .ek-ac-ic i { width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
+.sinif-turler .ek-ac { grid-column: 1 / -1; }
+.sinif-turler .ek-ac .sinif-tur { --r: #F28C28; flex-direction: row; align-items: center; }
+.sinif-turler .ek-ac summary em { margin-left: auto; font-size: 1.3rem; }
+.sinif-turler .ek-ac-ic { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+.sinif-turler .ek-ac-ic a { border: 2px solid #FFD8B0; border-radius: 18px; padding: 14px 16px; font-size: 17px; }
+.sinif-turler .ek-ac-ic i { width: 44px; height: 44px; border-radius: 13px; font-size: 22px; }
+@media (max-width: 600px) { .as-ek-ac .ek-ac-ic { padding-left: 5px; } .as-ek-ac .ek-ac-ic a { font-size: 13.5px; gap: 6px; padding: 6px; } .as-ek-ac .ek-ac-ic i { display: none; } }
+@media (max-width: 370px) { .as-ek-ac summary i { display: none; } .as-ek-ac summary, .as-ek-ac .ek-ac-ic a { font-size: 12.5px; } }
