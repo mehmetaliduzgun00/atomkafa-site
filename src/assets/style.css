@@ -1211,3 +1211,5 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
   .oi-baski img { display: block; width: 100%; max-height: 296mm; object-fit: contain; break-inside: avoid; break-after: page; }
   .oi-baski img:last-child { break-after: auto; }
 }
+/* Telefonda dört düğme (ön yüz, arka yüz, büyüt, yazdır) tek sıraya sığsın */
+@media (max-width: 480px) { .yaprak-dugmeler { gap: .3rem; } .yaprak-dugmeler button { font-size: .85rem; padding-left: .5rem; padding-right: .5rem; min-height: 44px; white-space: nowrap; } }

@@ -1,10 +1,10 @@
-/* PDF kartları: "Ön İzle" sayfaları indirmeden ekranda açar (büyütülür, yazdırılır), "Yazdır" doğrudan yazdırır.
+/* PDF kartları: "Ön İzle" sayfaları indirmeden ekranda açar (büyütülür, yazdırılır), "Yazdır" doğrudan yazdırır (yazdir.js).
    Sayfalar build.py'nin ürettiği görsellerdir; telefon tarayıcıları sayfa içinde PDF açamadığı için PDF gömülmez.
    Betik çalışmazsa düğmeler PDF'ye giden sıradan bağlantılardır. */
 (function () {
   var kartlar = document.querySelectorAll(".pdf-kart");
   if (!kartlar.length || !window.HTMLDialogElement) return;
-  var OLCEKLER = [1, 1.5, 2, 3], olcek = 0, acikKart = null, baski = null, temizle = 0;
+  var OLCEKLER = [1, 1.5, 2, 3], olcek = 0, acikKart = null;
 
   var p = document.createElement("dialog");
   p.className = "oi";
@@ -20,6 +20,7 @@
   function bul(s) { return p.querySelector(s); }
   var sahne = bul(".oi-sahne"), sayfalar = bul(".oi-sayfalar"), no = bul(".oi-no");
 
+  function yazdir(kart, dugme) { atomYazdir(adresler(kart), dugme, kart.dataset.pdf); }
   function adresler(kart) { return JSON.parse(kart.dataset.sayfalar); }
 
   function olcekle(yeni) {
@@ -70,47 +71,6 @@
     if (history.state && history.state.onizleme) history.back();
   });
   window.addEventListener("popstate", kapat);
-
-  function baskiyiKaldir() {
-    clearTimeout(temizle);
-    if (baski) baski.forEach(function (d) { d.remove(); });
-    baski = null;
-    document.documentElement.classList.remove("oi-baski-var");
-  }
-  function yazdir(kart, dugme) {
-    if (dugme.getAttribute("aria-busy") === "true") return;
-    // Bazı uygulama içi tarayıcılarda yazdırma yok: PDF açılır, oradan yazdırılır.
-    if (typeof window.print !== "function") { location.href = kart.dataset.pdf; return; }
-    var yazi = dugme.textContent;
-    dugme.setAttribute("aria-busy", "true");
-    dugme.textContent = "Hazırlanıyor…";
-    baskiyiKaldir();
-    var kutu = document.createElement("div"), stil = document.createElement("style");
-    kutu.className = "oi-baski";
-    stil.textContent = "@page { size: A4 portrait; margin: 0; }";
-    baski = [kutu, stil];
-    document.head.appendChild(stil);
-    document.body.appendChild(kutu);
-    Promise.all(adresler(kart).map(function (adres) {
-      return new Promise(function (tamam, hata) {
-        var g = new Image();
-        g.onload = tamam; g.onerror = hata; g.alt = "";
-        g.src = adres;
-        kutu.appendChild(g);
-      });
-    })).then(function () {
-      document.documentElement.classList.add("oi-baski-var");
-      window.print();
-    }).catch(function () {
-      baskiyiKaldir();
-      location.href = kart.dataset.pdf;
-    }).then(function () {
-      dugme.removeAttribute("aria-busy");
-      dugme.textContent = yazi;
-    });
-  }
-  // iPhone "afterprint"i baskı penceresi hâlâ açıkken verebiliyor; sayfaları hemen kaldırma.
-  window.addEventListener("afterprint", function () { clearTimeout(temizle); temizle = setTimeout(baskiyiKaldir, 60000); });
 
   kartlar.forEach(function (kart) {
     kart.querySelectorAll("[data-onizle]").forEach(function (d) {
