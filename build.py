@@ -134,6 +134,12 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 
     cur = lambda anahtar: ' aria-current="page"' if aktif == anahtar else ""
 
+    taban_eposta = ""
+    if site.get("eposta"):
+        taban_eposta = (f'<a class="taban-eposta" href="mailto:{e(site["eposta"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                        'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>'
+                        f'{e(site["eposta"])}</a>')
+
     def liste_menu(klasor, ogeler):
         return "".join(f'<a class="dd-oge" href="{k}{klasor}/{yol}/index.html"><i style="background:{pr}">{sm}</i>'
                        f'<span><b>{ad}</b><small>{alt}</small></span></a>' for yol, ad, sm, pr, alt in ogeler)
@@ -279,7 +285,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <div class="taban-sag"><h4>Bizi Takip Edin</h4><div class="sosyal">
 <a href="{e(site.get('instagram') or '#')}" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
 <a href="{e(site.get('youtube') or k + 'youtube/index.html')}" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#DCE7F7"/></svg></a></div>
-<a class="ulas-dugme" href="{k}iletisim/index.html">Bize Ulaşın</a></div>
+<h4 class="taban-ulas"><a href="{k}iletisim/index.html">Bize Ulaşın</a></h4>{taban_eposta}</div>
 </div>
 <div class="taban-alt"><span>© 2026 {e(site['site_adi'])} · {e(site['yazar'])} — Tüm hakları saklıdır.</span>
 <nav class="yasal" aria-label="Alt bağlantılar"><a href="{k}hakkimizda/index.html">Hakkımızda</a><a href="{k}kullanim-kosullari/index.html">Kullanım Koşulları</a><a href="{k}gizlilik/index.html">Gizlilik</a><a href="{k}cerezler/index.html">Çerezler</a></nav></div>
