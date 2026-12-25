@@ -1,0 +1,131 @@
+{
+  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); MEB'in 'tema' ve 'öğrenme alanı' dediği bölümler burada ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur.",
+  "dersler": [
+    {"sinif": 1, "ders": "Türkçe", "uniteler": [
+      {"ad": "Güzel Davranışlarımız", "simge": "😊", "konular": []},
+      {"ad": "Mustafa Kemal’den Atatürk’e", "simge": "🎩", "konular": []},
+      {"ad": "Çevremizdeki Yaşam", "simge": "🌳", "konular": []},
+      {"ad": "Yol Arkadaşımız Kitaplar", "simge": "📚", "konular": []},
+      {"ad": "Yeteneklerimizi Keşfediyoruz", "simge": "🎨", "konular": []},
+      {"ad": "Minik Kâşifler", "simge": "🔍", "konular": []},
+      {"ad": "Atalarımızın İzleri", "simge": "🏺", "konular": []},
+      {"ad": "Sorumluluklarımızın Farkındayız", "simge": "📋", "konular": []}
+    ]},
+    {"sinif": 1, "ders": "Matematik", "uniteler": [
+      {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Rakamlar ve Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sıra Sayıları", "simge": "🥇"}, {"ad": "Büyüklükleri Karşılaştırma", "simge": "⚖️"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
+      {"ad": "Sayılar ve Nicelikler (2)", "simge": "📏", "konular": [{"ad": "Uzunluk ve Kütle Ölçme", "simge": "📏"}]},
+      {"ad": "Sayılar ve Nicelikler (3)", "simge": "🪙", "konular": [{"ad": "Paralarımız", "simge": "🪙"}]},
+      {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "➕", "konular": [{"ad": "Toplama ve Çıkarma İşlemlerini Çözümleme", "simge": "➕"}, {"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerinde Eşitlik", "simge": "🟰"}, {"ad": "Toplama ve Çıkarma İşlemlerinin İlişkisi", "simge": "🔄"}]},
+      {"ad": "Nesnelerin Geometrisi (1)", "simge": "🧩", "konular": [{"ad": "Uzamsal İlişkiler", "simge": "📍"}, {"ad": "Eş Nesneler", "simge": "👯"}]},
+      {"ad": "Nesnelerin Geometrisi (2)", "simge": "🔺", "konular": [{"ad": "Nesnelerin Biçimsel Özellikleri", "simge": "📦"}, {"ad": "Geometrik Yapılardaki Geometrik Şekiller", "simge": "🏠"}, {"ad": "Geometrik Şekilleri Sınıflandırma", "simge": "🔺"}]},
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+    ]},
+    {"sinif": 1, "ders": "Hayat Bilgisi", "uniteler": [
+      {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Öğretmen ve Arkadaşlar", "simge": "👩‍🏫"}, {"ad": "Okul Ortamı", "simge": "🏫"}, {"ad": "Sınıf ve Okul Kuralları", "simge": "📋"}, {"ad": "Bireysel Özellikler", "simge": "🙋"}]},
+      {"ad": "Sağlığım ve Güvenliğim", "simge": "🍎", "konular": [{"ad": "Sağlıklı Büyüme ve Gelişme", "simge": "🌱"}, {"ad": "Kişisel Alan", "simge": "🙅"}, {"ad": "Temel Trafik Kuralları", "simge": "🚦"}, {"ad": "Acil Durumlar", "simge": "🚨"}]},
+      {"ad": "Ailem ve Toplum", "simge": "👨‍👩‍👧", "konular": [{"ad": "Ailenin Önemi", "simge": "👨‍👩‍👧"}, {"ad": "Ailede Nezaket ve Görgü Kuralları", "simge": "🤝"}, {"ad": "Ailedeki Görev ve Sorumluluklar", "simge": "🧹"}]},
+      {"ad": "Yaşadığım Yer ve Ülkem", "simge": "🏡", "konular": [{"ad": "Yaşadığımız Yer ve Ülkemizin Genel Özellikleri", "simge": "🗺️"}, {"ad": "Türk Bayrağı ve İstiklâl Marşı", "simge": "🎵"}, {"ad": "Mustafa Kemal Atatürk’ün Hayatı", "simge": "🎩"}, {"ad": "Millî Gün ve Bayramlar", "simge": "🎉"}, {"ad": "Dinî Gün ve Bayramlar", "simge": "🌙"}]},
+      {"ad": "Doğa ve Çevre", "simge": "🌳", "konular": [{"ad": "Doğayı Gözlemleme", "simge": "🔍"}, {"ad": "Gök Cisimleri (Güneş, Dünya, Ay)", "simge": "🌞"}, {"ad": "Afetler", "simge": "🌋"}, {"ad": "Geri Dönüşüm", "simge": "♻️"}]},
+      {"ad": "Bilim, Teknoloji ve Sanat", "simge": "🔬", "konular": [{"ad": "Bilim ile İlgili Merak Edilenler", "simge": "🔬"}, {"ad": "Teknoloji ile İlgili Merak Edilenler", "simge": "💡"}, {"ad": "Sanat ile İlgili Merak Edilenler", "simge": "🎨"}]}
+    ]},
+    {"sinif": 2, "ders": "Türkçe", "uniteler": [
+      {"ad": "Değerlerimizle Varız", "simge": "💛", "konular": []},
+      {"ad": "Atatürk ve Çocuk", "simge": "🎩", "konular": []},
+      {"ad": "Doğada Neler Oluyor?", "simge": "🌦️", "konular": []},
+      {"ad": "Okuma Serüvenimiz", "simge": "📖", "konular": []},
+      {"ad": "Yeteneklerimizi Tanıyoruz", "simge": "🎨", "konular": []},
+      {"ad": "Mucit Çocuk", "simge": "💡", "konular": []},
+      {"ad": "Kültür Hazinemiz", "simge": "🏺", "konular": []},
+      {"ad": "Haklarımızı Biliyoruz", "simge": "⚖️", "konular": []}
+    ]},
+    {"sinif": 2, "ders": "Matematik", "uniteler": [
+      {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
+      {"ad": "Sayılar ve Nicelikler (2)", "simge": "🍕", "konular": [{"ad": "Kesirler", "simge": "🍕"}, {"ad": "Paralarımız", "simge": "🪙"}, {"ad": "Zaman Ölçme", "simge": "🕒"}, {"ad": "Uzunluk ve Kütle Ölçme Araç ve Birimleri", "simge": "📏"}, {"ad": "Uzunluk ve Kütle Ölçmede Tahmin", "simge": "⚖️"}]},
+      {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "➕", "konular": [{"ad": "Toplama ve Çıkarma İşlemleriyle İlgili Problemler", "simge": "🤔"}, {"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerinin İlişkisi", "simge": "🔄"}, {"ad": "Çarpma ve Bölme İşlemleri", "simge": "✖️"}, {"ad": "Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "🎯"}, {"ad": "Dört İşlemde Eşitlik", "simge": "🟰"}]},
+      {"ad": "Nesnelerin Geometrisi (1)", "simge": "🧊", "konular": [{"ad": "Geometrik Cisimler", "simge": "🧊"}, {"ad": "Geometrik Cisim Modelleri", "simge": "📦"}, {"ad": "Geometrik Şekil Modelleri", "simge": "🔺"}, {"ad": "Geometrik Şekil ve Cisimlerin Biçimsel Özellikleri", "simge": "🔍"}, {"ad": "Sıvı Miktarını Tahmin Etme", "simge": "🥛"}]},
+      {"ad": "Nesnelerin Geometrisi (2)", "simge": "🦋", "konular": [{"ad": "Yer ve Yön Bulma", "simge": "🧭"}, {"ad": "Simetri", "simge": "🦋"}]},
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+    ]},
+    {"sinif": 2, "ders": "Hayat Bilgisi", "uniteler": [
+      {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Zaman Yönetimi", "simge": "⏰"}, {"ad": "İletişim Kuralları", "simge": "💬"}, {"ad": "Arkadaşlık İlişkilerini Etkileyen Davranışlar", "simge": "🤝"}, {"ad": "Sınıf İçi Karar Alma Süreçleri", "simge": "🗳️"}]},
+      {"ad": "Sağlığım ve Güvenliğim", "simge": "🍎", "konular": [{"ad": "Sağlıklı Büyüme ve Gelişmeyi Etkileyen Alışkanlıklar", "simge": "🍎"}, {"ad": "Çevrim İçi Ortamlarda Kişisel Güvenlik", "simge": "🔒"}, {"ad": "Trafik İşaret Levhaları", "simge": "🚸"}, {"ad": "Acil Durumlarda İletişim", "simge": "📞"}]},
+      {"ad": "Ailem ve Toplum", "simge": "👨‍👩‍👧", "konular": [{"ad": "Ailenin Önemi", "simge": "👨‍👩‍👧"}, {"ad": "Nezaket ve Görgü Kuralları", "simge": "🤝"}, {"ad": "Görev ve Sorumluluklar", "simge": "🧹"}]},
+      {"ad": "Yaşadığım Yer ve Ülkem", "simge": "🏡", "konular": [{"ad": "Tarihî Mekânlar ve Doğal Güzellikler", "simge": "🏰"}, {"ad": "Yaşadığı Yerin Yönetim Birimleri", "simge": "🏛️"}, {"ad": "Mustafa Kemal Atatürk’ün Öğrencilik Hayatı", "simge": "🎒"}, {"ad": "Millî Gün ve Bayramların Önemi", "simge": "🎉"}, {"ad": "Dinî Gün ve Bayramların Önemi", "simge": "🌙"}]},
+      {"ad": "Doğa ve Çevre", "simge": "🌳", "konular": [{"ad": "Hava Olayları ve Mevsimler", "simge": "⛅"}, {"ad": "Doğadan Yararlanarak Yön Bulma", "simge": "🧭"}, {"ad": "Afetlere Karşı Alınacak Önlemler", "simge": "⛑️"}, {"ad": "Doğal Kaynakları Tasarruflu Kullanma", "simge": "💧"}]},
+      {"ad": "Bilim, Teknoloji ve Sanat", "simge": "🔬", "konular": [{"ad": "Bilim İnsanlarının Bilime Katkıları", "simge": "👩‍🔬"}, {"ad": "Teknolojik Ürünlerin Zaman İçerisindeki Değişimi", "simge": "📱"}, {"ad": "Sanatın Günlük Yaşamdaki Yeri", "simge": "🎭"}]}
+    ]},
+    {"sinif": 3, "ders": "Türkçe", "uniteler": [
+      {"ad": "Değerlerimizle Yaşıyoruz", "simge": "💛", "konular": []},
+      {"ad": "Atatürk ve Kahramanlarımız", "simge": "🎩", "konular": []},
+      {"ad": "Doğayı Tanıyoruz", "simge": "🌳", "konular": []},
+      {"ad": "Bilgi Hazinemiz", "simge": "📚", "konular": []},
+      {"ad": "Yeteneklerimizi Kullanıyoruz", "simge": "🎨", "konular": []},
+      {"ad": "Bilim Yolculuğu", "simge": "🔬", "konular": []},
+      {"ad": "Millî Kültürümüz", "simge": "🏺", "konular": []},
+      {"ad": "Hak ve Sorumluluklarımız", "simge": "⚖️", "konular": []}
+    ]},
+    {"sinif": 3, "ders": "Matematik", "uniteler": [
+      {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Tek ve Çift Sayılar", "simge": "🧦"}, {"ad": "Tek ve Çift Sayıların Toplamı", "simge": "➕"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
+      {"ad": "Sayılar ve Nicelikler (2)", "simge": "🍕", "konular": [{"ad": "Bütün, Yarım ve Çeyreğin Kesir Gösterimi", "simge": "🍕"}, {"ad": "Bir Bütünü Oluşturan Eş Parçalar", "simge": "🍫"}, {"ad": "Bir Kesrin Payı ile Paydası Arasındaki İlişki", "simge": "🍰"}, {"ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma", "simge": "🕒"}, {"ad": "Zaman Ölçü Birimleri", "simge": "📆"}, {"ad": "Olayların Oluş Sürelerini Tahmin Etme", "simge": "⏳"}, {"ad": "Uzunluk ve Kütle Ölçü Birimleri", "simge": "📏"}, {"ad": "Madenî ve Kâğıt Paralar", "simge": "🪙"}]},
+      {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "🧮", "konular": [{"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerini Çözümleme", "simge": "➕"}, {"ad": "Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "🎯"}, {"ad": "Çarpma ve Bölme İşlemlerini Çözümleme", "simge": "✖️"}, {"ad": "Dört İşlemi Yönergelere Göre Yorumlama", "simge": "📋"}, {"ad": "Dört İşlem Gerektiren Problemleri Çözme", "simge": "🤔"}, {"ad": "Dört İşlem Gerektiren Problemleri Yapılandırma", "simge": "🛠️"}, {"ad": "Dört İşlemde Eşitlik", "simge": "🟰"}]},
+      {"ad": "Nesnelerin Geometrisi (1)", "simge": "📐", "konular": [{"ad": "Geometrik Cisimlerin Özellikleri", "simge": "🧊"}, {"ad": "Geometrik Şekilleri Sınıflandırma", "simge": "🔺"}, {"ad": "Geometrik Şekiller ve Cisimler Çizme", "simge": "✏️"}, {"ad": "Geometrik Şekillerin Çevre Uzunluklarını Tahmin Etme", "simge": "📏"}, {"ad": "Sıvı Miktarını Tahmin Etme", "simge": "🥛"}]},
+      {"ad": "Nesnelerin Geometrisi (2)", "simge": "🦋", "konular": [{"ad": "Simetri Doğrusu", "simge": "🦋"}, {"ad": "Simetrik Şekli Tamamlama", "simge": "🧩"}, {"ad": "Simetrik Şekil Oluşturma", "simge": "🎨"}]},
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+    ]},
+    {"sinif": 3, "ders": "Hayat Bilgisi", "uniteler": [
+      {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Güçlü ve Gelişime Açık Alanlar", "simge": "💪"}, {"ad": "Okuldaki Hak ve Sorumluluklar", "simge": "⚖️"}, {"ad": "Çocuk Hakları", "simge": "🧒"}]},
+      {"ad": "Sağlığım ve Güvenliğim", "simge": "🍎", "konular": [{"ad": "Sağlığı Koruma", "simge": "🪥"}, {"ad": "Güvenliği Tehdit Eden Durumlar", "simge": "⚠️"}, {"ad": "Trafik Kuralları", "simge": "🚦"}]},
+      {"ad": "Ailem ve Toplum", "simge": "👨‍👩‍👧", "konular": [{"ad": "Aile ve Toplum", "simge": "👨‍👩‍👧"}, {"ad": "Yardımlaşma", "simge": "🤲"}, {"ad": "Toplumsal Yaşamda Meslekler", "simge": "👷"}]},
+      {"ad": "Yaşadığım Yer ve Ülkem", "simge": "🏡", "konular": [{"ad": "Tarihî Mekân ve Doğal Güzellikler", "simge": "🏰"}, {"ad": "Ülkemizin Yönetim Şekli", "simge": "🏛️"}, {"ad": "Mustafa Kemal Atatürk’ün Başarıları ve Kişilik Özellikleri", "simge": "🎩"}, {"ad": "Millî Birlik ve Beraberlik", "simge": "🤝"}]},
+      {"ad": "Doğa ve Çevre", "simge": "🌳", "konular": [{"ad": "Doğadaki Varlıkların İnsan Yaşamındaki Önemi", "simge": "🌾"}, {"ad": "Kroki ve Konum", "simge": "🧭"}, {"ad": "Afet Öncesi, Afet Anı ve Afet Sonrasında Yapılması Gerekenler", "simge": "⛑️"}, {"ad": "Çevresel Sürdürülebilirlik", "simge": "♻️"}]},
+      {"ad": "Bilim, Teknoloji ve Sanat", "simge": "🔬", "konular": [{"ad": "Bilimsel Gelişmelerin Günlük Yaşama Etkisi", "simge": "🔬"}, {"ad": "Teknolojik Gelişmelerin Günlük Yaşama Etkisi", "simge": "📱"}, {"ad": "Sanatçıların Sanata Katkıları", "simge": "🎨"}]}
+    ]},
+    {"sinif": 3, "ders": "Fen Bilimleri", "uniteler": [
+      {"ad": "Bilimsel Keşif Yolculuğu", "simge": "🔭", "konular": [{"ad": "Bilimsel Bilgiye Ulaşma Yolları", "simge": "📚"}, {"ad": "Bilim İnsanlarının Özellikleri", "simge": "👩‍🔬"}]},
+      {"ad": "Canlılar Dünyasına Yolculuk", "simge": "🐾", "konular": [{"ad": "Canlıların Sınıflandırılması", "simge": "🐾"}, {"ad": "Duyu Organlarının İşlevleri", "simge": "👂"}, {"ad": "Canlıların Yaşam Döngüleri", "simge": "🦋"}]},
+      {"ad": "Yer Bilimciler İş Başında", "simge": "🪨", "konular": [{"ad": "Kayaçlar, Madenler ve Mineraller", "simge": "🪨"}, {"ad": "Fosil Oluşumu", "simge": "🦴"}]},
+      {"ad": "Maddeyi Tanıyalım, Karıştırıp Ayıralım", "simge": "🧪", "konular": [{"ad": "Maddenin Katı, Sıvı ve Gaz Hâli", "simge": "🧊"}, {"ad": "Karışımlar ve Karışımların Ayrılması", "simge": "🥣"}, {"ad": "Atıkların Ayrıştırılması", "simge": "♻️"}]},
+      {"ad": "Hareketi Keşfediyorum", "simge": "🏃", "konular": [{"ad": "Varlıkların Hareketleri", "simge": "🏃"}, {"ad": "Kuvvet ve Etkileri", "simge": "💪"}]},
+      {"ad": "Yaşamımızı Kolaylaştıran Elektrik", "simge": "💡", "konular": [{"ad": "Elektrikli Araç Gereçler", "simge": "🔌"}, {"ad": "Elektrikli Araç Gereçlerin Güvenli Kullanımı", "simge": "⚠️"}, {"ad": "Elektriğin Tasarruflu Kullanımı", "simge": "🔋"}]},
+      {"ad": "Toprağı Tanıyorum, Tarımı Keşfediyorum", "simge": "🌱", "konular": [{"ad": "Toprak Oluşumu ve Yapısı", "simge": "🟤"}, {"ad": "Bitki Yetiştirme", "simge": "🌱"}]},
+      {"ad": "Canlıların Yaşam Alanlarına Yolculuk", "simge": "🏞️", "konular": [{"ad": "Yaşam Alanları", "simge": "🏞️"}, {"ad": "Canlı Çeşitliliği", "simge": "🦋"}, {"ad": "Yaşam Alanlarının Korunmasının Canlı Çeşitliliğine Etkisi", "simge": "🌍"}]}
+    ]},
+    {"sinif": 4, "ders": "Türkçe", "uniteler": [
+      {"ad": "Erdemler", "simge": "💛", "konular": []},
+      {"ad": "Millî Mücadele ve Atatürk", "simge": "🎩", "konular": []},
+      {"ad": "Doğa ve İnsan", "simge": "🌳", "konular": []},
+      {"ad": "Kütüphanemiz", "simge": "📚", "konular": []},
+      {"ad": "Kendimizi Geliştiriyoruz", "simge": "🌱", "konular": []},
+      {"ad": "Bilim ve Teknoloji", "simge": "💻", "konular": []},
+      {"ad": "Geçmişten Geleceğe Mirasımız", "simge": "🏺", "konular": []},
+      {"ad": "Demokratik Yaşam", "simge": "🗳️", "konular": []}
+    ]},
+    {"sinif": 4, "ders": "Matematik", "uniteler": [
+      {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}]},
+      {"ad": "Sayılar ve Nicelikler (2)", "simge": "🍕", "konular": [{"ad": "Basit, Bileşik ve Tam Sayılı Kesirler", "simge": "🍕"}, {"ad": "Denk Kesirler", "simge": "🟰"}, {"ad": "Birim Kesirlerde Büyüklük ve Küçüklük İlişkisi", "simge": "🍰"}, {"ad": "Paydaları Eşit Kesirlerde Büyüklük ve Küçüklük İlişkisi", "simge": "📶"}, {"ad": "Kesirlerde Çözümleme", "simge": "🧱"}, {"ad": "Kesirlerle Toplama ve Çıkarma İşlemi", "simge": "➕"}, {"ad": "Kesirlerle Problemler", "simge": "🤔"}, {"ad": "Uzunluk ve Kütle Ölçü Birimlerini Dönüştürme", "simge": "📏"}]},
+      {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "🧮", "konular": [{"ad": "Toplama ve Çıkarma İşlemlerinde Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerini Yapılandırma", "simge": "➕"}, {"ad": "Çarpma ve Bölme İşlemlerinde Tahmin", "simge": "🎯"}, {"ad": "Kısa Yoldan Çarpma ve Bölme İşlemleri", "simge": "⚡"}, {"ad": "Çarpma ve Bölme İşlemlerini Çözümleme", "simge": "✖️"}, {"ad": "Dört İşlem İçeren Yönergeler", "simge": "📋"}, {"ad": "Dört İşlem Gerektiren Problemleri Çözme", "simge": "🤔"}, {"ad": "Dört İşlem Gerektiren Problemleri Yapılandırma", "simge": "🛠️"}, {"ad": "Dört İşlemde Eşitlik", "simge": "🟰"}]},
+      {"ad": "Nesnelerin Geometrisi (1)", "simge": "📐", "konular": [{"ad": "Geometrik Cisimlerin Açınımları", "simge": "📦"}, {"ad": "Geometrik Şekiller", "simge": "🔺"}, {"ad": "Geometrik Şekillerin Çevre Uzunluğu", "simge": "📏"}, {"ad": "Geometrik Şekillerin Alanlarını Tahmin Etme", "simge": "🟦"}]},
+      {"ad": "Nesnelerin Geometrisi (2)", "simge": "📐", "konular": [{"ad": "Açı", "simge": "📐"}, {"ad": "Açı Ölçümü", "simge": "🧭"}, {"ad": "Dar ve Geniş Açı", "simge": "📏"}]},
+      {"ad": "Nesnelerin Geometrisi (3)", "simge": "🦋", "konular": [{"ad": "Doğruya Göre Simetriyi Yorumlama", "simge": "🦋"}, {"ad": "Doğruya Göre Simetriyi Yapılandırma", "simge": "🧩"}, {"ad": "Geometrik Şekil ve Yapı", "simge": "🏗️"}]},
+      {"ad": "Olayların Olasılığı ve Veriye Dayalı Araştırma", "simge": "🎲", "konular": [{"ad": "Olasılık", "simge": "🎲"}, {"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+    ]},
+    {"sinif": 4, "ders": "Fen Bilimleri", "uniteler": [
+      {"ad": "Bilime Yolculuk", "simge": "🔬", "konular": [{"ad": "Bilimin Özellikleri", "simge": "🔬"}, {"ad": "Bilgi Kaynaklarının Güvenilirliği", "simge": "📚"}]},
+      {"ad": "Sağlıklı Besleniyorum", "simge": "🥗", "konular": [{"ad": "Besinlerin İçerikleri", "simge": "🥕"}, {"ad": "Besinler ve Sağlıklı Yaşam", "simge": "🥗"}]},
+      {"ad": "Dünya’mızı Keşfedelim", "simge": "🌍", "konular": [{"ad": "Dünya’nın Şekli", "simge": "🌍"}, {"ad": "Dünya’nın Yapısı", "simge": "🌋"}, {"ad": "Dünya’nın Hareketleri", "simge": "🔄"}]},
+      {"ad": "Maddenin Değişimi", "simge": "🧊", "konular": [{"ad": "Maddenin Hâl Değişimleri", "simge": "🧊"}, {"ad": "Maddelerin Isı Etkisiyle Değişimi", "simge": "🔥"}]},
+      {"ad": "Mıknatısı Keşfediyorum", "simge": "🧲", "konular": [{"ad": "Mıknatısın Kutupları ve Etkileşimleri", "simge": "🧲"}, {"ad": "Mıknatısın Etki Ettiği Maddeler", "simge": "📎"}, {"ad": "Mıknatısın Kullanım Alanları", "simge": "🧭"}]},
+      {"ad": "Elektrik ve Enerji Kaynakları", "simge": "💡", "konular": [{"ad": "Basit Elektrik Devresi", "simge": "💡"}, {"ad": "Yenilenebilir ve Yenilenemeyen Enerji Kaynakları", "simge": "☀️"}]},
+      {"ad": "Işığı Tanıyalım", "simge": "🔦", "konular": [{"ad": "Işığın Görmedeki Rolü", "simge": "👀"}, {"ad": "Işık Kaynakları", "simge": "🔦"}, {"ad": "Işık Kirliliği", "simge": "🌃"}]},
+      {"ad": "Sürdürülebilir Yaşam Alanları", "simge": "♻️", "konular": [{"ad": "Sürdürülebilir Yaşam", "simge": "♻️"}]}
+    ]},
+    {"sinif": 4, "ders": "Sosyal Bilgiler", "uniteler": [
+      {"ad": "Birlikte Yaşamak", "simge": "🤝", "konular": [{"ad": "Sosyal Bilgiler Dersinin Hayatımıza Katkıları", "simge": "💡"}, {"ad": "Bireysel Özelliklere Saygı Duyma", "simge": "🙋"}, {"ad": "Toplumsal Birliğin Sürdürülmesi", "simge": "🤝"}]},
+      {"ad": "Evimiz Dünya", "simge": "🌍", "konular": [{"ad": "Temel Harita Bilgisi ve Harita Türleri", "simge": "🗺️"}, {"ad": "Doğa-İnsan İlişkisi", "simge": "🌳"}, {"ad": "Afetlerin Etkilerinin Azaltılması", "simge": "⛑️"}]},
+      {"ad": "Ortak Mirasımız", "simge": "🏺", "konular": [{"ad": "Geçmişten Bugüne Oyun ve Oyuncak", "simge": "🪀"}, {"ad": "Ailenin Tarihi", "simge": "👨‍👩‍👧"}, {"ad": "Yakın Çevredeki Ortak Miras Ögeleri", "simge": "🕌"}]},
+      {"ad": "Yaşayan Demokrasimiz", "simge": "🗳️", "konular": [{"ad": "Cumhuriyete Giden Yolda Mustafa Kemal Atatürk ve Türk Milleti", "simge": "🎩"}, {"ad": "Cumhuriyetin Getirdiği Yenilikler", "simge": "📜"}, {"ad": "Okulda Demokratik Katılım", "simge": "🗳️"}]},
+      {"ad": "Hayatımızdaki Ekonomi", "simge": "🛒", "konular": [{"ad": "Doğal Kaynakların Tüketimi", "simge": "💧"}, {"ad": "İstek ve İhtiyaçlar", "simge": "🤔"}, {"ad": "Ürünlerin Yolculuğu", "simge": "🚚"}]},
+      {"ad": "Teknoloji ve Sosyal Bilimler", "simge": "💻", "konular": [{"ad": "Çevrim İçi Ortamda Güvenlik Kuralları", "simge": "🔒"}, {"ad": "Bilim İnsanlarının Çocukluk Hayatları", "simge": "👩‍🔬"}]}
+    ]}
+  ]
+}
