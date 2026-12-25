@@ -1301,7 +1301,7 @@ def kagit_cevap_sayfalari():
             adlar = ["Ön yüz", "Arka yüz"] if adet == 2 else [f"{j}. sayfa" for j in range(1, adet + 1)]
             yuzler = "".join(
                 f'<div class="yaprak-sayfa"><img src="{j}.jpg" width="1571" height="2222" alt="Cevaplı kâğıt, {ad.lower()}" draggable="false">'
-                f'{"<i class=yaprak-kivrim></i>" if j < adet else ""}<i class="yaprak-golge"></i></div>' for j, ad in enumerate(adlar, 1))
+                f'{"<i class=yaprak-kivrim></i>" if j < adet else ""}</div>' for j, ad in enumerate(adlar, 1))
             dugmeler = "".join(f'<button type="button" data-yuz="{j}" aria-pressed="{"false" if j else "true"}">{ad}</button>'
                                for j, ad in enumerate(adlar)) if adet > 1 else ""
             cevir = '<button type="button" class="yaprak-cevir">Çevir ➜</button>' if adet > 1 else ""
