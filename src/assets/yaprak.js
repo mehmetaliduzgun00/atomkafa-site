@@ -71,7 +71,7 @@
       var arka = orta > Math.PI / 2;
       c.save(); dondur(); c.beginPath(); c.rect(Math.min(x0, x1) - .5, -B, Math.abs(x1 - x0) + 1, 2 * B); c.clip();
       c.translate(x0, 0); c.scale(k, 1); c.translate(-s0, 0); geri();
-      yuzey(arka, arka ? .04 + .3 * Math.pow(Math.abs(Math.cos(orta) + 1), 1.4) : .3 * Math.pow(Math.sin(orta), 1.6));
+      yuzey(arka, arka ? .3 * Math.pow(Math.abs(Math.cos(orta) + 1), 1.4) : .3 * Math.pow(Math.sin(orta), 1.6));
       c.restore();
     }
     // Üste devrilip düz yatan arka yüz
@@ -79,29 +79,28 @@
     c.translate(yari, 0); c.scale(-1, 1);
     c.beginPath(); c.rect(yari - .5, -B, B, 2 * B);
     var kose = [[0, 0], [G, 0], [G, Y], [0, Y]].map(function (q) { return [(q[0] - Ox) * ux + (q[1] - Oy) * uy, -(q[0] - Ox) * uy + (q[1] - Oy) * ux]; });
-    var kalan = [];
+    var kalan = [], kat = yari - 1.5; // kıvrımla birleştiği yerde çizgi kalmasın diye azıcık taşar
     kose.forEach(function (q, n) {
-      var w = kose[(n + 1) % 4], ic = q[0] >= yari;
+      var w = kose[(n + 1) % 4], ic = q[0] >= kat;
       if (ic) kalan.push(q);
-      if (ic !== w[0] >= yari) { var f = (yari - q[0]) / (w[0] - q[0]); kalan.push([yari, q[1] + f * (w[1] - q[1])]); }
+      if (ic !== w[0] >= kat) { var f = (kat - q[0]) / (w[0] - q[0]); kalan.push([kat, q[1] + f * (w[1] - q[1])]); }
     });
     if (kalan.length > 2) {
       c.beginPath(); kalan.forEach(function (q) { c.lineTo(q[0], q[1]); }); c.closePath();
-      c.save(); c.shadowColor = "rgba(20,33,61,.4)"; c.shadowBlur = 22 * o; c.fillStyle = "#fbfaf5"; c.fill(); c.restore();
-      c.clip(); geri(); yuzey(true, .04);
+      c.save(); c.shadowColor = "rgba(20,33,61,.4)"; c.shadowBlur = 22 * o; c.fillStyle = "#fff"; c.fill(); c.restore();
     }
     c.restore();
 
     function yuzey(arkasi, koyu) {
-      if (arkasi) { c.fillStyle = "#fbfaf5"; c.fillRect(0, 0, G, Y); c.globalAlpha = .07; }
-      c.drawImage(t.resim, 0, 0, G, Y); c.globalAlpha = 1;
+      // Arka yüz bembeyazdır, ön yüzdeki sorular arkadan görünmez.
+      if (arkasi) { c.fillStyle = "#fff"; c.fillRect(0, 0, G, Y); } else c.drawImage(t.resim, 0, 0, G, Y);
       c.fillStyle = "rgba(20,33,61," + koyu.toFixed(3) + ")"; c.fillRect(0, 0, G, Y);
     }
   }
   function dur() { cancelAnimationFrame(kare); tur = null; tuval.style.display = "none"; goster(acik, acik); }
   // P'yi hedefe götürür; kavis, kâğıdın köşesinden kaldırılmış gibi durması içindir.
   function akit(t, hedefX, kavis) {
-    var P0 = t.P, bas = 0, sure = 350 + 550 * Math.abs(hedefX - P0.x) / (2 * t.G);
+    var P0 = t.P, bas = 0, sure = 280 + 440 * Math.abs(hedefX - P0.x) / (2 * t.G);
     cancelAnimationFrame(kare);
     kare = requestAnimationFrame(function adim(z) {
       bas = bas || z;
