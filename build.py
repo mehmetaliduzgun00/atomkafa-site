@@ -381,12 +381,16 @@ _qr_kose = lambda x, y: f'<path d="M{x} {y}h28v28h-28z" fill="none" stroke="#142
 QR_SIMGE = f'<svg viewBox="0 0 120 120" fill="#14213D" aria-hidden="true">{_qr_kose(8,8)}{_qr_kose(84,8)}{_qr_kose(8,84)}<path d="M52 6h10v10H52zM62 20h10v12H62zM50 38h12v10H50zM6 52h12v10H6zM26 50h12v10H26zM44 56h12v12H44zM64 50h10v10H64zM84 52h10v12H84zM102 50h12v10h-12zM54 74h12v10H54zM74 68h12v12H74zM94 74h20v10H94zM50 94h10v20H50zM68 90h12v10H68zM86 94h12v10H86zM102 100h12v14h-12zM74 106h14v8H74z"/></svg>'
 
 
+# Oyunlar simgesi. Emojisi (2021) eski telefonlarda boş kutu göründüğü için resim olarak durur (Noto Emoji, Apache 2.0).
+KAYDIRAK = '<span class="simge-kaydirak" aria-hidden="true"></span>'
+
+
 # "Son eklenenler"de yeterince PDF yokken boş yerleri dolduran satırlar
 YAKINDA_SATIRLARI = [
     ("yaprak-testler", "📝", "#FAD4D4", "Yaprak Testler", "İlk testler hazırlanıyor"),
     ("etkinlik-kagitlari", "✂️", "#FFE0BF", "Etkinlik Kağıtları", "Kes, yapıştır, keşfet"),
     ("ogrenciler/boyama-sayfalari", "🖍️", "#CDEFDD", "Boyama Sayfaları", "Boyalarını hazırla"),
-    ("ogrenciler/oyunlar", "🎲", "#DED1F7", "Oyunlar", "Oynarken öğreten oyunlar yolda"),
+    ("ogrenciler/oyunlar", KAYDIRAK, "#DED1F7", "Oyunlar", "Oynarken öğreten oyunlar yolda"),
 ]
 
 
@@ -716,7 +720,7 @@ EK_CALISMALAR = [
 ]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
-    ("oyunlar", "Oyunlar", "🎲", "#C7EDD9", "Oynayarak öğren"),
+    ("oyunlar", "Oyunlar", KAYDIRAK, "#C7EDD9", "Oynayarak öğren"),
 ]
 PANOLAR = [
     ("belirli-gun-ve-haftalar", "Belirli Gün ve Haftalar", "Cumhuriyet Bayramı, Atatürk Haftası, Öğretmenler Günü, 23 Nisan ve daha fazlası için pano malzemeleri."),
