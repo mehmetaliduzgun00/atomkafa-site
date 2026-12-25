@@ -604,7 +604,7 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 6px 20px rgba(242, 140, 40, .15); display: flex; flex-direction: column; gap: .2rem; transition: transform .2s ease; }
 .iletisim-kart:hover { transform: translateY(-4px); }
 .iletisim-kart .p-ust { margin: 0; }
-.iletisim-kart b { font-family: "Andika", sans-serif; font-size: 1.3rem; }
+.iletisim-kart b { font-family: "Andika", sans-serif; font-size: 1.3rem; overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .acilir-menu { left: 0; transform: translate(0, 8px); }
   .acilir:hover .acilir-menu, .acilir:focus-within .acilir-menu { transform: translate(0, 0); }
