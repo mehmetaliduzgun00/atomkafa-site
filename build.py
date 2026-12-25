@@ -97,10 +97,26 @@ def yaz(yol, icerik):
     hedef.write_text(icerik, encoding="utf-8")
 
 
+EKMEK_OK = '<i aria-hidden="true">›</i>'
+
+
+def ana_sayfa_yolu(govde, k):
+    """İç sayfaların sol üstündeki yolun başına "Ana Sayfa" bağlantısını koyar; sayfanın kendi yolu (nav.ekmek) varsa ona ekler."""
+    ana = f'<nav class="ekmek" aria-label="Neredeyim"><a class="ekmek-ana" href="{k}index.html"><span aria-hidden="true">🏠</span> Ana Sayfa</a>'
+    if '<nav class="ekmek">' in govde:
+        return govde.replace('<nav class="ekmek">', ana + EKMEK_OK, 1)
+    ust = re.search(r'<section class="(?:p-sayfa-ust|yaprak-ust)[^>]*><div class="kapsayici">', govde)
+    if ust:
+        return govde[:ust.end()] + "\n" + ana + "</nav>" + govde[ust.end():]
+    return f'<div class="kapsayici ekmek-tek">{ana}</nav></div>\n{govde}'
+
+
 def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
     """yol: dist içindeki dosya yolu. Varlık linkleri göreli üretilir."""
     derinlik = yol.count("/")
     k = "../" * derinlik  # köke göreli önek
+    if derinlik:
+        govde = ana_sayfa_yolu(govde, k)
 
     def m(href, ad, anahtar):
         cur = ' aria-current="page"' if aktif == anahtar else ""
@@ -592,7 +608,7 @@ def konu_sayfasi(d, klasor, tur_adi):
         cevap = f'<div id="cevap">{pdf_karti(dosya, sayfalar, "Cevap Anahtarı", f"{d["ad"]} – Cevap Anahtarı", k, sinif=" pk-cevap")}{ek}</div>'
     alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
     govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">← {int(d['sinif'])}. Sınıf {e(d['ders'])} {e(tur_adi)}</a></nav>
+<nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">{int(d['sinif'])}. Sınıf {e(d['ders'])}</a></nav>
 <p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(pdf_adi(d['ad']))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
 {pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
@@ -901,7 +917,7 @@ def ek_calisma_sayfalari():
             ekler = "".join(f'<a href="../../{y2}/{n}/index.html"{" aria-current=page" if y2 == y else ""}><i aria-hidden="true">{sm2}</i>{ad2.removesuffix(" Çalışmaları")}</a>'
                             for y2, ad2, sm2, _, _ in EK_CALISMALAR)
             govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
-<nav class="ekmek"><a href="../../../sinif/{n}/index.html">← {n}. Sınıf</a> · Ek Çalışmalar</nav>
+<nav class="ekmek"><a href="../../../sinif/{n}/index.html">{n}. Sınıf</a>{EKMEK_OK}<span>Ek Çalışmalar</span></nav>
 <h1 class="p-baslik">{n}. Sınıf {ad}</h1>
 <p class="p-giris">{acik}</p>
 <div class="filtreler sinif-gecis">{siniflar}</div>{tur_gecis(n, "../../../", "ek")}
@@ -1096,7 +1112,7 @@ def test_sayfalari():
                 icerik = ('<div class="ca-bos"><h2 class="p-h2">Cevap anahtarı çok yakında.</h2>'
                           '<p class="p-metin">Bu testin cevap anahtarını hazırlıyoruz. Lütfen daha sonra tekrar bak.</p></div>')
             govde = f"""<section class="ca-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a>{EKMEK_OK}<a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
 <p class="p-ust">Cevap anahtarı · Test {no}</p>
 <h1 class="ca-baslik">{e(t['baslik'])}</h1>
 <p class="ca-bilgi">{e(bilgi)}</p>
@@ -1118,7 +1134,7 @@ def test_sayfalari():
                 icerik = ('<div class="ca-bos"><h2 class="p-h2">Çözüm videosu çok yakında.</h2>'
                           '<p class="p-metin">Bu testin çözüm videosunu hazırlıyoruz.</p></div>')
             govde = f"""<section class="ca-ust"><div class="kapsayici">
-<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a> › <a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
+<nav class="ekmek"><a href="../../yaprak-testler/{kitap['sinif']}/index.html">{kitap['sinif']}. Sınıf Yaprak Testler</a>{EKMEK_OK}<a href="{kitap_link}">{e(kitap['ad'])}</a></nav>
 <p class="p-ust">Çözüm videosu · Test {no}</p><h1 class="ca-baslik">{e(t['baslik'])}</h1><p class="ca-bilgi">{e(bilgi)}</p>
 <div class="dugmeler ca-eylemler"><a class="btn btn-lacivert" href="../../c/{kod}/index.html">Cevap anahtarı</a></div>
 </div></section>
