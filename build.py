@@ -381,8 +381,8 @@ def urun_karti(u, k=""):
 <div class="urun-bilgi"><div class="ust-bilgi"><span class="rozet rozet-turuncu">{int(u['sinif'])}. Sınıf</span><span class="rozet">{e(u['ders'])}</span></div>
 <h3>{e(u['ad'])}</h3><p>{e(u['aciklama'])}</p>"""
     if not site.get("satis_acik"):
-        # Satış kapalı: yalnızca tanıtım (fiyat, satın al, "çok yakında" yok).
-        return bilgi + "</div></article>"
+        # Satış kapalı: yalnızca tanıtım (fiyat, satın al yok) ve "Yakında" etiketi.
+        return bilgi + '<span class="urun-yakinda">Yakında</span></div></article>'
     fiyat = e(u["fiyat"]) if u.get("fiyat") else ""
     if u.get("link"):
         dugme = f'<a class="btn btn-ana" href="{e(u["link"])}" rel="noopener">Satın al</a>'
