@@ -11,6 +11,7 @@ Statik site. `main` dalına her gönderimde GitHub Actions siteyi üretir ve Git
 | Sınıf PDF'leri (ana sayfadaki "Son eklenenler" de buradan gelir; `tarih`: `2026-12-22`) | `data/pdfler.json` |
 | Bir PDF'nin cevap anahtarı | `data/pdfler.json` içinde `cevap`: `src/pdf/` altındaki PDF ya da `data/kagitlar.json` kodu + tür harfi (`3-mat-paralar-t`) |
 | İnsanların Google'da aradığı konu adı | `data/pdfler.json` içinde `aranan` (her yeni PDF'de yazılır, aşağıya bak) |
+| Konu sayfasındaki görselli özet | `data/ozetler.json` + `src/assets/ozet/` (her yeni konuda yazılır, aşağıya bak) |
 | Alan adı, sosyal medya | `data/site.json` |
 
 ### Google'da bulunma: `aranan`
@@ -26,6 +27,18 @@ Her PDF kaydına, insanların Google'a yazdığı kısa konu adı `aranan` alan�
 - Google başlığı: `Maddenin Hâlleri – 3. Sınıf Yaprak Test (PDF) | Maddenin Katı, Sıvı ve Gaz Hâli | AtomKafa Eğitim`
 - Arada dik çizgi `|` durur; onu, sınıfı, türü ve `(PDF)` yazısını `build.py` ekler, `aranan` alanına yazılmaz.
 - Sözü seçerken konuyu Google'da ara, benzer sitelerin en çok kullandığı adı al. Aynı konunun bütün PDF'lerinde aynı söz yazılır. Her kelime büyük harfle başlar, şapkalar korunur (Hâl, Kâğıt).
+- Yazılmazsa site yine yayınlanır, ama üretim sırasında uyarı çıkar.
+
+### Konu özeti: `ozet`
+
+Her yeni konu görselli bir özetle paylaşılır. Google PDF'in içindeki konuyu sayfada göremez; özet, konuyu sayfada anlatır.
+
+1. `data/ozetler.json` içine konu için bir kayıt ekle (örnek: `3-fen-maddenin-halleri`). Kullanılan görseller `src/assets/ozet/` altına, en çok 720 piksel genişlikte JPG.
+2. Konunun beş türdeki bütün PDF kayıtlarına aynı adı yaz: `"ozet": "3-fen-maddenin-halleri"`.
+
+- Sıra: konu nedir (yazi), görselli kartlar, soru-cevap, en sonda "Bu PDF'te Neler Var?" (liste). Başlıklarda her kelime büyük harfle başlar ("ve", "ile" küçük).
+- `kisa`: iki üç cümlelik tanıtım. Test, etkinlik ve defter notu sayfalarında bu ve "Konuyu Oku" düğmesi görünür; özetin tamamı konu anlatımı sayfasındadır.
+- Yazı ve görseller konunun kendi PDF'inden alınır, PDF kısaltılmaz. Yüzü görünen çocuk fotoğrafı kullanılmaz.
 - Yazılmazsa site yine yayınlanır, ama üretim sırasında uyarı çıkar.
 
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
