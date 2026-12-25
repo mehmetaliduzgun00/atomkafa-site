@@ -234,13 +234,44 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
       if (acik) {{ dd.classList.add("acik"); b.setAttribute("aria-expanded", "true"); }}
     }});
   }});
+  var fareli = window.matchMedia("(hover: hover) and (min-width: 1080px)");
   document.querySelectorAll(".mega-ek-bas").forEach(function (b) {{
     b.setAttribute("role", "button");
     b.addEventListener("click", function (ev) {{
       ev.stopPropagation();
       var ek = b.parentNode;
+      if (fareli.matches) {{ ek.classList.add("acik"); return; }}
       ek.classList.toggle("acik");
       if (!ek.classList.contains("acik")) ek.blur();
+    }});
+    // Fareyle gelince açılır ve menüden çıkana kadar açık kalır; alttaki derse inerken liste kaymaz (Ali, 2026-12-26)
+    b.addEventListener("mouseenter", function () {{
+      if (!fareli.matches) return;
+      var ek = b.parentNode, panel = ek.closest(".mega");
+      if (ek.classList.contains("acik")) return;
+      if (panel) panel.style.minHeight = panel.offsetHeight + "px";
+      var sutun = ek.closest(".mega-sinif");
+      panel.querySelectorAll(".mega-ek.acik").forEach(function (x) {{
+        // Üstteki liste kapanınca alttaki ders yukarı kaymasın: yerini koru, fare sütundan çıkınca toparlanır
+        if (x.closest(".mega-sinif") === sutun && (x.compareDocumentPosition(ek) & Node.DOCUMENT_POSITION_FOLLOWING)) {{
+          x.style.minHeight = x.offsetHeight + "px";
+          requestAnimationFrame(function () {{ requestAnimationFrame(function () {{ x.style.minHeight = "0px"; }}); }});
+        }}
+        x.classList.remove("acik");
+      }});
+      ek.style.minHeight = "";
+      ek.classList.add("acik");
+    }});
+  }});
+  document.querySelectorAll(".mega-sinif").forEach(function (su) {{
+    su.addEventListener("mouseleave", function () {{ su.querySelectorAll(".mega-ek").forEach(function (x) {{ x.style.minHeight = ""; }}); }});
+  }});
+  document.querySelectorAll(".dd").forEach(function (dd) {{
+    dd.addEventListener("mouseleave", function () {{
+      if (!fareli.matches) return;
+      dd.querySelectorAll(".mega-ek.acik").forEach(function (x) {{ x.classList.remove("acik"); }});
+      var mg = dd.querySelector(".mega"); if (mg) mg.style.minHeight = "";
+      dd.querySelectorAll(".mega-ek").forEach(function (x) {{ x.style.minHeight = ""; }});
     }});
   }});
   document.addEventListener("click", function (ev) {{
