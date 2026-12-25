@@ -1144,16 +1144,14 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .yaprak-kagit { position: relative; }
 .yaprak-sayfa { background: #fff; border-radius: 4px; box-shadow: 0 2px 6px rgba(20, 33, 61, .18), 0 18px 34px -18px rgba(20, 33, 61, .45); margin-bottom: 1.5rem; }
 .yaprak-sayfa img { display: block; width: 100%; height: auto; border-radius: 4px; user-select: none; -webkit-user-select: none; }
-.yaprak-golge, .yaprak-kivrim, .yaprak-cevir { display: none; }
+.yaprak-kivrim, .yaprak-cevir { display: none; }
 .yaprak-ipucu { text-align: center; color: var(--gri); font-size: .95rem; margin: .9rem 0 0; }
 .yaprak.hazir .yaprak-dugmeler { display: flex; }
-.yaprak.hazir .yaprak-kagit { display: grid; perspective: 1800px; perspective-origin: 50% 40%; }
-.yaprak.hazir .yaprak-sayfa { grid-area: 1 / 1; position: relative; margin: 0; transform-origin: 0 50%; }
-.yaprak.hazir .yaprak-sahne { touch-action: pan-y pinch-zoom; cursor: grab; }
-.yaprak.hazir .yaprak-golge { display: block; position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
-  background: linear-gradient(90deg, rgba(20, 33, 61, .75), rgba(20, 33, 61, .25)); }
-.yaprak.akiyor .yaprak-sayfa { transition: transform .7s cubic-bezier(.45, .05, .3, 1), opacity .7s ease, visibility .7s; }
-.yaprak.akiyor .yaprak-golge { transition: opacity .7s ease; }
+.yaprak.hazir .yaprak-kagit { display: grid; }
+.yaprak.hazir .yaprak-sayfa { grid-area: 1 / 1; position: relative; margin: 0; }
+.yaprak.hazir .yaprak-sahne, .yaprak.hazir .yaprak-cevir { touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.yaprak.hazir .yaprak-sahne { cursor: grab; }
+.yaprak-tuval { display: none; position: absolute; z-index: 3; pointer-events: none; }
 /* Kıvrık köşe ve ekranın sağ altında duran "Çevir" düğmesi */
 .yaprak.hazir .yaprak-kivrim { display: block; position: absolute; right: 0; bottom: 0; width: 8%; aspect-ratio: 1; border-top-left-radius: 6px;
   background: linear-gradient(135deg, #fff 0 8%, #F9C78F 42%, #F28C28 50%, var(--zemin) 50.5%); filter: drop-shadow(-2px -2px 3px rgba(20, 33, 61, .3)); }
@@ -1165,7 +1163,7 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .yaprak.yakin .yaprak-sahne { overflow: auto; max-height: 82vh; touch-action: pan-x pan-y pinch-zoom; cursor: auto; border-radius: 4px; }
 .yaprak.yakin .yaprak-kagit { width: 220%; }
 @media (min-width: 900px) { .yaprak.yakin .yaprak-kagit { width: 160%; } }
-@media (prefers-reduced-motion: reduce) { .yaprak.akiyor .yaprak-sayfa, .yaprak.akiyor .yaprak-golge { transition: none; } .yaprak-cevir { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .yaprak-cevir { animation: none !important; } }
 
 /* ============ PDF kartı: ön izle, yazdır, indir ============ */
 .pdf-kart { display: grid; grid-template-columns: 132px 1fr; gap: 1.4rem; align-items: center; padding: 1.3rem 0; border-bottom: 1px solid #ecd3ad; }
