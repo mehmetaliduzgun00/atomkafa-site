@@ -614,8 +614,8 @@ BOLUM_ADI = {"Türkçe": ("Tema", "temanın"), "Matematik": ("Tema", "temanın")
 
 
 # Ders kartları: (simge, zemin, kenar)
-DERS_KART = {"Türkçe": ("📖", "#FAD4D4", "#D64541"), "Matematik": ("🔢", "#CFE0FB", "#2F6FDB"), "Hayat Bilgisi": ("🏡", "#CDEFDD", "#2BA36B"),
-             "Fen Bilimleri": ("🔬", "#E3D8F8", "#7A52C7"), "Sosyal Bilgiler": ("🌍", "#FFE0BF", "#F28C28")}
+DERS_KART = {"Türkçe": ("📖", "#FAD4D4", "#D64541"), "Matematik": ("🔢", "#CFE0FB", "#2F6FDB"), "Hayat Bilgisi": ("🏡", "#FFE0BF", "#F28C28"),
+             "Fen Bilimleri": ("🔬", "#E3D8F8", "#7A52C7"), "Sosyal Bilgiler": ("🌍", "#FFBC80", "#C2570C")}
 
 
 def konu_karesi(ad, simge, d=None, klasor=""):
