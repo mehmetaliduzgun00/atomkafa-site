@@ -7,6 +7,13 @@
       "sinif": 3,
       "ders": "Matematik",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-fen-maddenin-halleri",
+      "konu": "Maddenin Katı, Sıvı ve Gaz Hâli",
+      "sinif": 3,
+      "ders": "Fen Bilimleri",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }
