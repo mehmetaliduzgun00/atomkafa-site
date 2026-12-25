@@ -126,6 +126,69 @@
       "tarih": "2026-12-25",
       "unite": 4,
       "konu": "Maddenin Katı, Sıvı ve Gaz Hâli"
+    },
+    {
+      "ad": "Karışımlar ve Karışımların Ayrılması",
+      "aranan": "Karışımlar",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-karisimlar",
+      "dosya": "3-fen-karisimlar-konu-anlatimi.pdf",
+      "tarih": "2026-12-26",
+      "unite": 4,
+      "konu": "Karışımlar ve Karışımların Ayrılması"
+    },
+    {
+      "ad": "Karışımlar ve Karışımların Ayrılması",
+      "aranan": "Karışımlar",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-karisimlar",
+      "dosya": "3-fen-karisimlar-defter-notu.pdf",
+      "tarih": "2026-12-26",
+      "unite": 4,
+      "konu": "Karışımlar ve Karışımların Ayrılması"
+    },
+    {
+      "ad": "Karışımlar ve Karışımların Ayrılması",
+      "aranan": "Karışımlar",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-karisimlar",
+      "dosya": "3-fen-karisimlar-etkinlik-kagitlari.pdf",
+      "cevap": "3-fen-karisimlar-e",
+      "tarih": "2026-12-26",
+      "unite": 4,
+      "konu": "Karışımlar ve Karışımların Ayrılması"
+    },
+    {
+      "ad": "Karışımlar ve Karışımların Ayrılması",
+      "aranan": "Karışımlar",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-karisimlar",
+      "dosya": "3-fen-karisimlar-yaprak-test.pdf",
+      "cevap": "3-fen-karisimlar-t",
+      "tarih": "2026-12-26",
+      "unite": 4,
+      "konu": "Karışımlar ve Karışımların Ayrılması"
+    },
+    {
+      "ad": "Karışımlar ve Karışımların Ayrılması",
+      "aranan": "Karışımlar",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-karisimlar",
+      "dosya": "3-fen-karisimlar-yeni-nesil-sorular.pdf",
+      "cevap": "3-fen-karisimlar-n",
+      "tarih": "2026-12-26",
+      "unite": 4,
+      "konu": "Karışımlar ve Karışımların Ayrılması"
     }
   ]
 }
