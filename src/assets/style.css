@@ -1382,3 +1382,15 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 .oz-liste { columns: 2; gap: 2rem; line-height: 1.8; margin: 0; padding-left: 1.2rem; }
 .ozet .pk-dugme { text-decoration: none; }
 @media (max-width: 760px) { .oz-kartlar, .oz-sorular { grid-template-columns: 1fr; } .oz-liste { columns: 1; } .oz-2li img { height: auto; } }
+/* İçeriklerimiz: ders alt menüsü yana açılır, liste kaymaz (Ali, 2026-12-26: aşağı inince menü kapanıyordu) */
+@media (hover: hover) and (min-width: 1080px) {
+  .mega-sinif { overflow: visible; position: relative; }
+  .mega-sinif > .mega-baslik { border-radius: 18px 18px 0 0; }
+  .mega-ek { position: relative; }
+  .mega-ek-alt { position: absolute; z-index: 30; top: -4px; left: calc(100% + 4px); width: 215px; margin: 0; padding: 8px;
+    background: #fff; border: 2px solid var(--r); border-radius: 16px; box-shadow: 0 14px 34px rgba(20,33,61,.22); }
+  .mega-ek-alt::before { content: ""; position: absolute; top: 0; bottom: 0; left: -10px; width: 10px; }
+  .mega-sinif:last-child .mega-ek-alt { left: auto; right: calc(100% + 4px); }
+  .mega-sinif:last-child .mega-ek-alt::before { left: auto; right: -10px; }
+  .mega-ek-bas em { transform: none !important; }
+}
