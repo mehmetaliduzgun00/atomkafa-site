@@ -1,8 +1,9 @@
 {
-  "_aciklama": "Her kitap bir kod alır (kısa, değişmez). Her testin linki: /c/<kod>-<no>/ (cevap anahtarı) ve /v/<kod>-<no>/ (çözüm videosu). Kitap basıldıktan sonra kod ve numaraları DEĞİŞTİRMEYİN. pdf: src/pdf/ altındaki dosya adı. video: YouTube linki. Boş bırakılırsa sayfada 'yakında' yazar.",
+  "_aciklama": "Her kitap bir kod alır (kısa, değişmez). Her testin linki: /c/<kod>-<no>/ (cevap anahtarı) ve /v/<kod>-<no>/ (çözüm videosu). Kitap basıldıktan sonra kod ve numaraları DEĞİŞTİRMEYİN. pdf: src/pdf/ altındaki dosya adı. video: YouTube linki. Boş bırakılırsa sayfada 'yakında' yazar. ornek: true olan kitap listelerde ve aramada görünmez.",
   "kitaplar": [
     {
       "kod": "ornek3m",
+      "ornek": true,
       "ad": "ÖRNEK — 3. Sınıf Matematik Yaprak Testler",
       "sinif": 3,
       "ders": "Matematik",
