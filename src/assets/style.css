@@ -1276,3 +1276,6 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .konu-kare.hazir small { background: #CFE8D5; color: #1f6b3a; font-weight: 700; border-radius: 999px; padding: .1rem .75rem; }
 @media (min-width: 700px) { .konu-kareler { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 1.1rem; } }
 @media (min-width: 960px) { .konu-kareler { grid-template-columns: repeat(4, minmax(0, 1fr)); } .konu-kare { min-height: 190px; } .kr-simge { font-size: 2.8rem; } .kr-ad { font-size: 1.08rem; } .unite-ac { padding: .9rem 1.2rem; } .unite-ust { font-size: 1.35rem; } }
+
+/* Oyunlar simgesi: emoji gibi yazı boyuna uyar */
+.simge-kaydirak { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.22em; background: url(kaydirak.svg) center / contain no-repeat; }
