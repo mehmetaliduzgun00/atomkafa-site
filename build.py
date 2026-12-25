@@ -762,7 +762,7 @@ EK_CALISMALAR = [
     ("ara-tatil-calismalari", "Ara Tatil Çalışmaları", "🏕️", "#CDEFDD", "Bir haftalık ara tatiller için hazırlanan çalışma paketleri."),
     ("donem-sonu-calismalari", "Dönem Sonu Çalışmaları", "🎓", "#CFE0FB", "Sömestr ve yaz tatili için dönemin genel tekrarı."),
 ]
-# Serbest Etkinlikler dersi: MEB'in konu listesi yok, çalışmalar türüne göre ayrılır.
+# Serbest Etkinlikler dersi (4. sınıfta yok): MEB'in konu listesi yok, çalışmalar türüne göre ayrılır.
 # Boyama ve ekranda oynanan oyunlar "Öğrenciler İçin"de durur, burada tekrarlanmaz.
 SERBEST_ETKINLIKLER = [
     ("bulmacalar", "Bulmacalar", "🔎", "#CFE0FB", "Labirent, kelime avı, sudoku ve dikkat soruları."),
@@ -773,9 +773,9 @@ SERBEST_ETKINLIKLER = [
 # Ders ayrımı olmayan satırlar: dokununca dersler yerine kendi türleri açılır.
 DERSSIZ_GRUPLAR = [
     {"klasor": "ek-calismalar", "ad": "Ek Çalışmalar", "simge": "🎁", "pastel": "#FFE3C4", "renk": "#C2570C",
-     "etiket": "Ek çalışma türü", "ogeler": EK_CALISMALAR},
+     "etiket": "Ek çalışma türü", "siniflar": (1, 2, 3, 4), "ogeler": EK_CALISMALAR},
     {"klasor": "serbest-etkinlikler", "ad": "Serbest Etkinlikler", "simge": "🎈", "pastel": "#C9ECEE", "renk": "#0E7480",
-     "etiket": "Serbest etkinlik türü", "ogeler": SERBEST_ETKINLIKLER},
+     "etiket": "Serbest etkinlik türü", "siniflar": (1, 2, 3), "ogeler": SERBEST_ETKINLIKLER},
 ]
 OGRENCI_SAYFALARI = [
     ("boyama-sayfalari", "Boyama Sayfaları", "🖍️", "#FFD8B0", "Yazdır, boya, eğlen"),
@@ -812,6 +812,8 @@ def tur_gecis(n, k, aktif, d=None):
         ogeler += (f'<a href="{k}{hedef}" style="--zemin:{TUR_PASTEL[kl]};--vurgu:{TUR_RENK[kl]}"{" aria-current=page" if kl == aktif else ""}>'
                    f'<i aria-hidden="true">{TUR_SIMGE[kl]}</i>{ad}</a>')
     for g in DERSSIZ_GRUPLAR:
+        if n not in g["siniflar"]:
+            continue
         ogeler += (f'<a href="{k}{g["klasor"]}/{g["ogeler"][0][0]}/{n}/index.html{ders}" style="--zemin:{g["pastel"]};--vurgu:{g["renk"]}"'
                    f'{" aria-current=page" if aktif == g["klasor"] else ""}><i aria-hidden="true">{g["simge"]}</i>{g["ad"]}</a>')
     return f'<nav class="tur-gecis" aria-label="İçerik türü">{ogeler}</nav>'
@@ -912,7 +914,8 @@ def sinif_satirlari(n, k):
         simge, pastel, renk = DERS_KART[d]
         yield d, simge, pastel, renk, [(f"{k}{kl}/{n}/index.html#{arama_kisa(d)}", ad, TUR_SIMGE[kl], TUR_PASTEL[kl]) for kl, ad, _, _ in TURLER]
     for g in reversed(DERSSIZ_GRUPLAR):
-        yield g["ad"], g["simge"], g["pastel"], g["renk"], [(f"{k}{g['klasor']}/{y}/{n}/index.html", ad, sm, pr) for y, ad, sm, pr, _ in g["ogeler"]]
+        if n in g["siniflar"]:
+            yield g["ad"], g["simge"], g["pastel"], g["renk"], [(f"{k}{g['klasor']}/{y}/{n}/index.html", ad, sm, pr) for y, ad, sm, pr, _ in g["ogeler"]]
 
 
 def sinif_kutulari(n, k, sinif, bas_sinif):
@@ -932,9 +935,9 @@ document.querySelectorAll(".sinif-gecis a, .tur-gecis a, .ek-gecis a").forEach(f
 def derssiz_grup_sayfalari():
     for g in DERSSIZ_GRUPLAR:
         for y, ad, _, _, acik in g["ogeler"]:
-            for n in range(1, 5):
+            for n in g["siniflar"]:
                 yol = f"{g['klasor']}/{y}/{n}/index.html"
-                siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in range(1, 5))
+                siniflar = "".join(f'<a class="filtre" href="../{m}/index.html" aria-pressed="{str(m == n).lower()}">{m}. Sınıf</a>' for m in g["siniflar"])
                 kardesler = "".join(f'<a href="../../{y2}/{n}/index.html"{" aria-current=page" if y2 == y else ""}><i aria-hidden="true">{sm2}</i>{ad2.removesuffix(" Çalışmaları")}</a>'
                                     for y2, ad2, sm2, _, _ in g["ogeler"])
                 govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
@@ -1317,7 +1320,7 @@ def diger():
     dizin += [{"b": ad, "a": "Öğretmenler İçin", "u": f"ogretmenler/{y}/index.html"} for y, ad, _, _, _ in OGRETMEN_SAYFALARI]
     dizin += [{"b": "Öğrenciler İçin", "a": "Boyama ve oyunlar", "u": "ogrenciler/index.html"}]
     dizin += [{"b": ad, "a": "Öğrenciler İçin", "u": f"ogrenciler/{y}/index.html"} for y, ad, _, _, _ in OGRENCI_SAYFALARI]
-    dizin += [{"b": f"{n}. Sınıf {ad}", "a": g["ad"], "u": f"{g['klasor']}/{y}/{n}/index.html"} for g in DERSSIZ_GRUPLAR for y, ad, _, _, _ in g["ogeler"] for n in range(1, 5)]
+    dizin += [{"b": f"{n}. Sınıf {ad}", "a": g["ad"], "u": f"{g['klasor']}/{y}/{n}/index.html"} for g in DERSSIZ_GRUPLAR for y, ad, _, _, _ in g["ogeler"] for n in g["siniflar"]]
     dizin += [{"b": "Cevap Anahtarları", "a": "Tüm testler", "u": "cevap-anahtarlari/index.html"},
               {"b": "Hakkımızda", "a": "AtomKafa Eğitim", "u": "hakkimizda/index.html"},
               {"b": "Bizimle İletişime Geçin", "a": "Bize Ulaşın · E-posta, Instagram, YouTube", "u": "iletisim/index.html", "e": "iletisim bize ulasin eposta mail"}]
