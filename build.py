@@ -608,6 +608,11 @@ UNITE_RENK = [("#CFE0FB", "#2F6FDB"), ("#FFE0BF", "#F28C28"), ("#CDEFDD", "#2BA3
               ("#E3D8F8", "#7A52C7"), ("#FAD4D4", "#D64541"), ("#FFF0B8", "#B98900")]
 
 
+# MEB programındaki bölüm adı derse göre değişir: (ad, "Bu ... çalışmaları" cümlesindeki hâli)
+BOLUM_ADI = {"Türkçe": ("Tema", "temanın"), "Matematik": ("Tema", "temanın"), "Fen Bilimleri": ("Ünite", "ünitenin"),
+             "Hayat Bilgisi": ("Öğrenme Alanı", "öğrenme alanının"), "Sosyal Bilgiler": ("Öğrenme Alanı", "öğrenme alanının")}
+
+
 def konu_karesi(ad, simge, d=None, klasor=""):
     """Ünitenin altındaki tek kare. d varsa konunun sayfasına gider, yoksa "Yakında" yazar."""
     if d and konu_sayfasi_var(d):
@@ -623,6 +628,7 @@ def konu_karesi(ad, simge, d=None, klasor=""):
 def unite_kutulari(ders, ogeler, klasor):
     """Bir dersin üniteleri ve konu kareleri. Bilgisayarda hep açık; telefonda başlığa dokununca açılır (DERS_BETIGI)."""
     kutular = []
+    bolum, bolumun = BOLUM_ADI[ders["ders"]]
     for no, u in enumerate(ders["uniteler"], 1):
         kayitlar = [d for d in ogeler if d["ders"] == ders["ders"] and d["unite"] == no]
         kareler, sayi = [], 0
@@ -635,9 +641,9 @@ def unite_kutulari(ders, ogeler, klasor):
             # Aynı konuda birden çok kâğıt varsa her biri kendi adıyla kare olur.
             kareler += [konu_karesi(d["ad"] if len(bu) > 1 else k["ad"], k["simge"], d, klasor) for d in bu] or [konu_karesi(k["ad"], k["simge"])]
         zemin, vurgu = UNITE_RENK[(no - 1) % len(UNITE_RENK)]
-        ic = f'<div class="konu-kareler">{"".join(kareler)}</div>' if kareler else '<p class="unite-bos">Bu ünitenin çalışmaları yakında burada.</p>'
+        ic = f'<div class="konu-kareler">{"".join(kareler)}</div>' if kareler else '<p class="unite-bos">Bu ' + bolumun + ' çalışmaları yakında burada.</p>'
         kimlik = f"unite-{arama_kisa(ders['ders'])}-{no}"
-        bilgi = " · ".join([f"{no}. Ünite"] + ([f"{sayi} konu"] if sayi else []) + ([f"{len(kayitlar)} hazır"] if kayitlar else []))
+        bilgi = " · ".join([f"{no}. {bolum}"] + ([f"{sayi} konu"] if sayi else []) + ([f"{len(kayitlar)} hazır"] if kayitlar else []))
         kutular.append(f"""<section class="unite" style="--zemin:{zemin};--vurgu:{vurgu}">
 <h2 class="unite-ust"><button type="button" class="unite-ac" aria-expanded="true" aria-controls="{kimlik}" disabled><span class="unite-simge" aria-hidden="true">{u["simge"]}</span><span class="unite-yazi"><small>{bilgi}</small>{e(u["ad"])}</span><span class="unite-ok" aria-hidden="true">▾</span></button></h2>
 <div class="unite-ic" id="{kimlik}">{ic}</div></section>""")
