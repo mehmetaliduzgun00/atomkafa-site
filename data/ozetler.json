@@ -306,6 +306,140 @@
           ]
         }
       ]
+    },
+    "3-mat-uzunluk-ve-kutle": {
+      "kisa": "Uzunluğu santimetre, metre ve kilometreyle, kütleyi gram, kilogram ve tonla ölçeriz. 1 metre 100 santimetre, 1 kilometre 1000 metredir. 1 kilogram 1000 gram, 1 ton 1000 kilogramdır.",
+      "bolumler": [
+        {
+          "baslik": "Uzunluk ve Kütle Nedir?",
+          "yazi": [
+            "Uzunluk, “Ne kadar uzun?” sorusunun cevabıdır. İki nokta arasındaki mesafeyi anlatır. Uzunluğu cetvel, mezura ve şerit metreyle ölçeriz.",
+            "Kütle, bir varlığın içindeki madde miktarıdır. Kütleyi teraziyle ölçeriz. Büyük görünen her şey ağır değildir: Balon bilyeden büyüktür ama bilyenin kütlesi daha fazladır."
+          ]
+        },
+        {
+          "baslik": "Uzunluk Ölçü Birimleri",
+          "kartlar": [
+            {
+              "ad": "Santimetre (cm)",
+              "gorsel": "uzunluk-kutle-santimetre.jpg",
+              "alt": "Cetvelle ölçüm",
+              "yazi": "Kısa uzunlukları ölçeriz.",
+              "maddeler": [
+                "Cetvelde ölçmeye 0 çizgisinden başlarız.",
+                "100 santimetre 1 metre eder."
+              ],
+              "ornek": "kalem, silgi, defter",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Metre (m)",
+              "gorsel": "uzunluk-kutle-metre.jpg",
+              "alt": "Şerit metre",
+              "yazi": "Çevremizdeki daha uzun yerleri ölçeriz.",
+              "maddeler": [
+                "1 metre 100 santimetredir.",
+                "Yarım metre 50 santimetredir."
+              ],
+              "ornek": "kapı, oda, bahçe",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Kilometre (km)",
+              "gorsel": "uzunluk-kutle-kilometre.jpg",
+              "alt": "Uzayıp giden bir yol",
+              "yazi": "Çok uzun mesafeleri ölçeriz.",
+              "maddeler": [
+                "1 kilometre 1000 metredir.",
+                "Yaklaşık 15 dakikalık yürüyüştür."
+              ],
+              "ornek": "şehirler arası yol, nehir",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Kütle Ölçü Birimleri",
+          "kartlar": [
+            {
+              "ad": "Gram (g)",
+              "gorsel": "uzunluk-kutle-gram.jpg",
+              "alt": "Yüzük",
+              "yazi": "Hafif varlıkları ölçeriz.",
+              "maddeler": [
+                "Bir ataş yaklaşık 1 gramdır.",
+                "1000 gram 1 kilogram eder."
+              ],
+              "ornek": "yüzük, limon, ekmek",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Kilogram (kg)",
+              "gorsel": "uzunluk-kutle-kilogram.jpg",
+              "alt": "Karpuz",
+              "yazi": "Elimizle taşıdığımız pek çok şeyi ve insanları ölçeriz.",
+              "maddeler": [
+                "1 kilogram 1000 gramdır.",
+                "Yarım kilogram 500 gramdır."
+              ],
+              "ornek": "karpuz, okul çantası, bir çuval patates",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Ton (t)",
+              "gorsel": "uzunluk-kutle-ton.jpg",
+              "alt": "Yolda giden yüklü tır",
+              "yazi": "Çok ağır varlıkları ölçeriz.",
+              "maddeler": [
+                "1 ton 1000 kilogramdır.",
+                "Yarım ton 500 kilogramdır."
+              ],
+              "ornek": "fil, tır, gemi",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Toplama ve Çıkarma",
+          "yazi": [
+            "Aynı birimleri kendi arasında toplarız. 1 kg 700 g ile 2 kg 600 g'ı toplayınca 3 kg 1300 g olur. 1300 gramın 1000 gramı 1 kilogram eder, sonuç 4 kg 300 g'dır.",
+            "Çıkarmada küçük birim yetmezse büyük birimden 1 tane bozarız. 5 kg 200 g'dan 2 kg 500 g çıkarırken 1 kilogramı 1000 gram yaparız: 4 kg 1200 g − 2 kg 500 g = 2 kg 700 g."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "2 m 5 cm kaç santimetredir?",
+              "cevap": "2 metre 200 santimetredir, üstüne 5 santimetre ekleriz: 205 cm."
+            },
+            {
+              "soru": "2 kg 50 g, 250 gram mıdır?",
+              "cevap": "Hayır. 2 kilogram 2000 gramdır, üstüne 50 gram ekleriz: 2050 g."
+            },
+            {
+              "soru": "900 gram mı ağırdır, 1 kilogram mı?",
+              "cevap": "1 kilogram 1000 gramdır, bu yüzden 1 kilogram daha ağırdır. Karşılaştırmadan önce birimleri aynı yaparız."
+            },
+            {
+              "soru": "1 kilogram pamuk mu ağırdır, 1 kilogram bilye mi?",
+              "cevap": "İkisi eşittir. Pamuk daha çok yer kaplar ama ikisinin kütlesi de 1 kilogramdır."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Uzunluk ve kütle için iki ayrı bölüm",
+            "Cetvel, mezura, şerit metre ve terazi kullanma",
+            "Santimetre, metre ve kilometre dönüşümleri",
+            "Gram, kilogram ve ton dönüşümleri",
+            "Uzunluk ve kütleyle toplama ve çıkarma",
+            "Adım adım çözülen problemler",
+            "Kavram haritası ve 15 “Sıra sende” çalışması"
+          ]
+        }
+      ]
     }
   }
 }

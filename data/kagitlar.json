@@ -21,6 +21,13 @@
       "sinif": 3,
       "ders": "Fen Bilimleri",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-mat-uzunluk-ve-kutle",
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri",
+      "sinif": 3,
+      "ders": "Matematik",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }

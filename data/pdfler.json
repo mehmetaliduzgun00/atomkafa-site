@@ -189,6 +189,69 @@
       "tarih": "2026-12-26",
       "unite": 4,
       "konu": "Karışımlar ve Karışımların Ayrılması"
+    },
+    {
+      "ad": "Uzunluk ve Kütle Ölçü Birimleri",
+      "aranan": "Uzunluk ve Kütle Ölçme",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Matematik",
+      "ozet": "3-mat-uzunluk-ve-kutle",
+      "dosya": "3-mat-uzunluk-ve-kutle-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri"
+    },
+    {
+      "ad": "Uzunluk ve Kütle Ölçü Birimleri",
+      "aranan": "Uzunluk ve Kütle Ölçme",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Matematik",
+      "ozet": "3-mat-uzunluk-ve-kutle",
+      "dosya": "3-mat-uzunluk-ve-kutle-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri"
+    },
+    {
+      "ad": "Uzunluk ve Kütle Ölçü Birimleri",
+      "aranan": "Uzunluk ve Kütle Ölçme",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Matematik",
+      "ozet": "3-mat-uzunluk-ve-kutle",
+      "dosya": "3-mat-uzunluk-ve-kutle-etkinlik-kagitlari.pdf",
+      "cevap": "3-mat-uzunluk-ve-kutle-e",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri"
+    },
+    {
+      "ad": "Uzunluk ve Kütle Ölçü Birimleri",
+      "aranan": "Uzunluk ve Kütle Ölçme",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Matematik",
+      "ozet": "3-mat-uzunluk-ve-kutle",
+      "dosya": "3-mat-uzunluk-ve-kutle-yaprak-test.pdf",
+      "cevap": "3-mat-uzunluk-ve-kutle-t",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri"
+    },
+    {
+      "ad": "Uzunluk ve Kütle Ölçü Birimleri",
+      "aranan": "Uzunluk ve Kütle Ölçme",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Matematik",
+      "ozet": "3-mat-uzunluk-ve-kutle",
+      "dosya": "3-mat-uzunluk-ve-kutle-yeni-nesil-sorular.pdf",
+      "cevap": "3-mat-uzunluk-ve-kutle-n",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Uzunluk ve Kütle Ölçü Birimleri"
     }
   ]
 }
