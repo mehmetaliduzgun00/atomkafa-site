@@ -28,6 +28,13 @@
       "sinif": 3,
       "ders": "Matematik",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-mat-olus-sureleri",
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme",
+      "sinif": 3,
+      "ders": "Matematik",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }

@@ -440,6 +440,119 @@
           ]
         }
       ]
+    },
+    "3-mat-olus-sureleri": {
+      "kisa": "Bir olayın başlangıcından bitişine kadar geçen zamana oluş süresi denir. Süreleri saniye, dakika, saat, gün, ay ve yılla söyleriz. İyi bir tahmin, daha önce yaşadıklarımıza dayanır.",
+      "bolumler": [
+        {
+          "baslik": "Oluş Süresi Nedir?",
+          "yazi": [
+            "Bir olayın başlangıcından bitişine kadar geçen zamana oluş süresi denir. Ders saat 09.00’da başlayıp 09.40’ta biterse dersin oluş süresi 40 dakikadır.",
+            "“Film saat 14.00’te başlıyor.” cümlesi olayın ne zaman olduğunu söyler. “Film 2 saat sürüyor.” cümlesi ise ne kadar sürdüğünü, yani oluş süresini söyler."
+          ]
+        },
+        {
+          "baslik": "Hangi Olayı Hangi Birimle Söyleriz?",
+          "kartlar": [
+            {
+              "ad": "Saniye",
+              "gorsel": "olus-sureleri-saniye.jpg",
+              "alt": "Gökyüzünde çakan şimşek",
+              "yazi": "Çok kısa olayları anlatırız.",
+              "maddeler": [
+                "Yavaşça “yirmi bir” demek yaklaşık 1 saniye sürer.",
+                "60 saniye 1 dakika eder."
+              ],
+              "ornek": "şimşek çakması, el yıkama",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Dakika",
+              "gorsel": "olus-sureleri-dakika.jpg",
+              "alt": "Tencerede haşlanan yumurtalar",
+              "yazi": "Kısa süren işleri anlatırız.",
+              "maddeler": [
+                "Yavaşça 60’a kadar saymak yaklaşık 1 dakika sürer.",
+                "60 dakika 1 saat eder."
+              ],
+              "ornek": "diş fırçalama, yumurta haşlama",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Saat",
+              "gorsel": "olus-sureleri-saat.jpg",
+              "alt": "Havadaki uçak",
+              "yazi": "Uzun süren olayları anlatırız.",
+              "maddeler": [
+                "Bir ders ile bir teneffüsün toplamı 1 saatten biraz kısadır.",
+                "24 saat 1 gün eder."
+              ],
+              "ornek": "gece uykusu, uçak yolculuğu",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Gün, Ay, Yıl",
+              "gorsel": "olus-sureleri-ay.jpg",
+              "alt": "Yapımı süren bina",
+              "yazi": "Bitmeden günler geçen olayları anlatırız.",
+              "maddeler": [
+                "Civcivin yumurtadan çıkması 21 gün sürer.",
+                "Bina yapımı aylar sürer."
+              ],
+              "ornek": "atkı örme, bina yapımı",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Süreyi Tahmin Etmenin Üç Yolu",
+          "yazi": [
+            "Benzerine bak: Geçen kitap 30 dakikada bittiyse aynı kalınlıktaki kitap da yaklaşık 30 dakika sürer.",
+            "Parçasını çoğalt: Bir katı 20 saniyede çıkıyorsan 3 katı 20 + 20 + 20 = 60 saniyede, yani 1 dakikada çıkarsın.",
+            "Böl ve topla: Salata için yıkama 5, doğrama 10, karıştırma 1 dakika sürerse toplam 16 dakika eder."
+          ]
+        },
+        {
+          "baslik": "Tahmin Et, Ölç, Karşılaştır",
+          "yazi": [
+            "Önce tahminimizi yazarız, sonra süreyi ölçeriz. Büyük süreden küçük süreyi çıkarıp farkı buluruz. Fark küçükse tahminimiz gerçeğe yakındır.",
+            "Tahminimiz tutmazsa yanlış yapmış olmayız. Ölçtükçe deneyimimiz artar, sonraki tahminimiz gerçeğe daha çok yaklaşır."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "50 saniye, 2 dakikadan uzun mudur?",
+              "cevap": "Hayır. 2 dakika 120 saniyedir. Karşılaştırmadan önce süreleri aynı birime çeviririz."
+            },
+            {
+              "soru": "Aynı iş her zaman aynı sürede mi biter?",
+              "cevap": "Hayır. İşin miktarı, kaç kişi olduğumuz, kullandığımız araç ve alışkanlığımız süreyi değiştirir."
+            },
+            {
+              "soru": "“Bütün gece 8 dakika uyudum.” cümlesi doğru olabilir mi?",
+              "cevap": "Olamaz. Gece uykusu saatler sürer, doğrusu 8 saat olabilir."
+            },
+            {
+              "soru": "Bir derse kaç teneffüs sığar?",
+              "cevap": "Ders 40, teneffüs 10 dakikaysa bir dersin içine 4 teneffüs sığar."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Saniyeden yıla kadar süre birimleri",
+            "Süreleri karşılaştırma ve sıralama",
+            "Süre tahmin etmenin üç yolu",
+            "Tahmini ölçümle karşılaştırma",
+            "“Bu süre gerçek olabilir mi?” örnekleri",
+            "Adım adım çözülen problemler",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }

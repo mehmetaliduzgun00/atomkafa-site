@@ -252,6 +252,69 @@
       "tarih": "2026-12-27",
       "unite": 2,
       "konu": "Uzunluk ve Kütle Ölçü Birimleri"
+    },
+    {
+      "ad": "Olayların Oluş Sürelerini Tahmin Etme",
+      "aranan": "Olayların Oluş Süreleri",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Matematik",
+      "ozet": "3-mat-olus-sureleri",
+      "dosya": "3-mat-olus-sureleri-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme"
+    },
+    {
+      "ad": "Olayların Oluş Sürelerini Tahmin Etme",
+      "aranan": "Olayların Oluş Süreleri",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Matematik",
+      "ozet": "3-mat-olus-sureleri",
+      "dosya": "3-mat-olus-sureleri-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme"
+    },
+    {
+      "ad": "Olayların Oluş Sürelerini Tahmin Etme",
+      "aranan": "Olayların Oluş Süreleri",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Matematik",
+      "ozet": "3-mat-olus-sureleri",
+      "dosya": "3-mat-olus-sureleri-etkinlik-kagitlari.pdf",
+      "cevap": "3-mat-olus-sureleri-e",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme"
+    },
+    {
+      "ad": "Olayların Oluş Sürelerini Tahmin Etme",
+      "aranan": "Olayların Oluş Süreleri",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Matematik",
+      "ozet": "3-mat-olus-sureleri",
+      "dosya": "3-mat-olus-sureleri-yaprak-test.pdf",
+      "cevap": "3-mat-olus-sureleri-t",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme"
+    },
+    {
+      "ad": "Olayların Oluş Sürelerini Tahmin Etme",
+      "aranan": "Olayların Oluş Süreleri",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Matematik",
+      "ozet": "3-mat-olus-sureleri",
+      "dosya": "3-mat-olus-sureleri-yeni-nesil-sorular.pdf",
+      "cevap": "3-mat-olus-sureleri-n",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Olayların Oluş Sürelerini Tahmin Etme"
     }
   ]
 }
