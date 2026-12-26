@@ -553,6 +553,112 @@
           ]
         }
       ]
+    },
+    "3-mat-analog-dijital-saatler": {
+      "kisa": "Analog saat zamanı akrep ve yelkovanla, dijital saat rakamlarla gösterir. Akrep saati, yelkovan dakikayı söyler. Bir saate süre ekleyerek bitişi, süre çıkararak başlangıcı buluruz.",
+      "bolumler": [
+        {
+          "baslik": "Analog Saat ve Dijital Saat Nedir?",
+          "yazi": [
+            "Analog saat, zamanı kadranın üstünde dönen akrep ve yelkovanla gösterir. Kısa çubuk akreptir, saati söyler. Uzun çubuk yelkovandır, dakikayı söyler.",
+            "Dijital saat, zamanı doğrudan rakamlarla gösterir. İki noktanın solunda saat, sağında dakika yazar. Ekranda 10:10 gördüğümüz saati defterimize 10.10 diye yazarız."
+          ]
+        },
+        {
+          "baslik": "Saati Okurken Bilmemiz Gerekenler",
+          "kartlar": [
+            {
+              "ad": "Analog Saat",
+              "gorsel": "analog-dijital-saatler-analog.jpg",
+              "alt": "10.10’u gösteren kadranlı saat",
+              "yazi": "Önce akrebe, sonra yelkovana bakarız.",
+              "maddeler": [
+                "Akrep iki sayının arasındaysa geride bıraktığı sayıyı okuruz.",
+                "Yelkovan bir sayıdan ötekine 5 dakikada gider."
+              ],
+              "ornek": "akrep 10’u geçmiş, yelkovan 2’de: 10.10",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Dijital Saat",
+              "gorsel": "analog-dijital-saatler-dijital.jpg",
+              "alt": "Ekranında 10:10 yazan dijital saat",
+              "yazi": "Rakamları soldan sağa okuruz.",
+              "maddeler": [
+                "Saat ve dakika ikişer basamakla yazılır.",
+                "Öğleden sonra saate 12 eklenir."
+              ],
+              "ornek": "öğleden sonra 3.20 → 15.20",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Geçiyor mu, Var mı?",
+              "gorsel": "analog-dijital-saatler-okunus.jpg",
+              "alt": "Sağ yarısında geçiyor, sol yarısında var yazan kadran",
+              "yazi": "Dakika 30’dan azsa geçiyor, çoksa var deriz.",
+              "maddeler": [
+                "15 dakikaya çeyrek, 30 dakikaya buçuk deriz.",
+                "Kaç dakika var? 60’tan dakikayı çıkarırız."
+              ],
+              "ornek": "06.50 → yediye on var",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Saatlerde Toplama",
+              "gorsel": "analog-dijital-saatler-islem.jpg",
+              "alt": "03.20’yi ve 25 dakika sonrası 03.45’i gösteren iki saat",
+              "yazi": "Sonrasını bulmak için süreyi ekleriz.",
+              "maddeler": [
+                "Dakikaları dakikalarla, saatleri saatlerle toplarız.",
+                "60 dakika dolunca 1 saat yaparız."
+              ],
+              "ornek": "03.20 + 25 dakika = 03.45",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Saatlerde Toplama ve Çıkarma Nasıl Yapılır?",
+          "yazi": [
+            "Toplama: Film 02.45’te başladı, 1 saat 30 dakika sürdü. Dakikaları toplarız: 45 + 30 = 75. 75 dakika, 1 saat 15 dakikadır. Film 04.15’te bitti.",
+            "Çıkarma: Kurs 05.10’da bitti, 1 saat 40 dakika sürdü. 10’dan 40 çıkmaz, 1 saati bozup 60 dakika yaparız. 5 saat 10 dakika, 4 saat 70 dakika olur. Kurs 03.30’da başladı.",
+            "Geçen süreyi bulmak için bitişten başlangıcı çıkarırız: 09.10’dan 09.50’ye 40 dakika geçer."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "Yelkovan 4’ün üstündeyse dakika 4 müdür?",
+              "cevap": "Hayır. Sayıları beşer beşer sayarız: 5, 10, 15, 20. Dakika 20’dir."
+            },
+            {
+              "soru": "Akrep 9’a çok yakın, yelkovan 11’de. Saat 9 olmuş mudur?",
+              "cevap": "Hayır. Akrep 9’a henüz ulaşmadı. Saat 08.55’tir."
+            },
+            {
+              "soru": "02.75 diye bir saat olur mu?",
+              "cevap": "Olmaz. Bir saatte 60 dakika vardır. 75 dakikanın 60 dakikası 1 saat yapılır, saat 03.15 olur."
+            },
+            {
+              "soru": "Yediye on var ile altıyı elli geçiyor aynı mıdır?",
+              "cevap": "Evet. İkisi de 06.50’yi anlatır."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Kadran, akrep, yelkovan ve saniye çubuğu",
+            "Saati okuma ve yazma, geçiyor ve var",
+            "Dijital saat ve günün 24 saati",
+            "Akrep ve yelkovanı çizme",
+            "Saatlerde toplama ve çıkarma, çözümlü örnekler",
+            "Başlangıç, süre ve bitiş problemleri",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }

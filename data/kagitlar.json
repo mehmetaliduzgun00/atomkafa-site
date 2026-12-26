@@ -35,6 +35,13 @@
       "sinif": 3,
       "ders": "Matematik",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-mat-analog-dijital-saatler",
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "sinif": 3,
+      "ders": "Matematik",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }

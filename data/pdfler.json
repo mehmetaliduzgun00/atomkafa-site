@@ -315,6 +315,69 @@
       "tarih": "2026-12-27",
       "unite": 2,
       "konu": "Olayların Oluş Sürelerini Tahmin Etme"
+    },
+    {
+      "ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "aranan": "Analog ve Dijital Saatler",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Matematik",
+      "ozet": "3-mat-analog-dijital-saatler",
+      "dosya": "3-mat-analog-dijital-saatler-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
+    },
+    {
+      "ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "aranan": "Analog ve Dijital Saatler",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Matematik",
+      "ozet": "3-mat-analog-dijital-saatler",
+      "dosya": "3-mat-analog-dijital-saatler-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
+    },
+    {
+      "ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "aranan": "Analog ve Dijital Saatler",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Matematik",
+      "ozet": "3-mat-analog-dijital-saatler",
+      "dosya": "3-mat-analog-dijital-saatler-etkinlik-kagitlari.pdf",
+      "cevap": "3-mat-analog-dijital-saatler-e",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
+    },
+    {
+      "ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "aranan": "Analog ve Dijital Saatler",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Matematik",
+      "ozet": "3-mat-analog-dijital-saatler",
+      "dosya": "3-mat-analog-dijital-saatler-yaprak-test.pdf",
+      "cevap": "3-mat-analog-dijital-saatler-t",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
+    },
+    {
+      "ad": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma",
+      "aranan": "Analog ve Dijital Saatler",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Matematik",
+      "ozet": "3-mat-analog-dijital-saatler",
+      "dosya": "3-mat-analog-dijital-saatler-yeni-nesil-sorular.pdf",
+      "cevap": "3-mat-analog-dijital-saatler-n",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
     }
   ]
 }
