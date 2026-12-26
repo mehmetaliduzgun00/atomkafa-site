@@ -378,6 +378,69 @@
       "tarih": "2026-12-27",
       "unite": 2,
       "konu": "Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma"
+    },
+    {
+      "ad": "Zaman Ölçü Birimleri",
+      "aranan": "Zaman Ölçme",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Matematik",
+      "ozet": "3-mat-zaman-olcu-birimleri",
+      "dosya": "3-mat-zaman-olcu-birimleri-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Zaman Ölçü Birimleri"
+    },
+    {
+      "ad": "Zaman Ölçü Birimleri",
+      "aranan": "Zaman Ölçme",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Matematik",
+      "ozet": "3-mat-zaman-olcu-birimleri",
+      "dosya": "3-mat-zaman-olcu-birimleri-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Zaman Ölçü Birimleri"
+    },
+    {
+      "ad": "Zaman Ölçü Birimleri",
+      "aranan": "Zaman Ölçme",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Matematik",
+      "ozet": "3-mat-zaman-olcu-birimleri",
+      "dosya": "3-mat-zaman-olcu-birimleri-etkinlik-kagitlari.pdf",
+      "cevap": "3-mat-zaman-olcu-birimleri-e",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Zaman Ölçü Birimleri"
+    },
+    {
+      "ad": "Zaman Ölçü Birimleri",
+      "aranan": "Zaman Ölçme",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Matematik",
+      "ozet": "3-mat-zaman-olcu-birimleri",
+      "dosya": "3-mat-zaman-olcu-birimleri-yaprak-test.pdf",
+      "cevap": "3-mat-zaman-olcu-birimleri-t",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Zaman Ölçü Birimleri"
+    },
+    {
+      "ad": "Zaman Ölçü Birimleri",
+      "aranan": "Zaman Ölçme",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Matematik",
+      "ozet": "3-mat-zaman-olcu-birimleri",
+      "dosya": "3-mat-zaman-olcu-birimleri-yeni-nesil-sorular.pdf",
+      "cevap": "3-mat-zaman-olcu-birimleri-n",
+      "tarih": "2026-12-27",
+      "unite": 2,
+      "konu": "Zaman Ölçü Birimleri"
     }
   ]
 }

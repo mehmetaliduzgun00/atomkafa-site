@@ -659,6 +659,120 @@
           ]
         }
       ]
+    },
+    "3-mat-zaman-olcu-birimleri": {
+      "kisa": "Zamanı ölçmek için kullandığımız birimlere zaman ölçü birimleri denir. Küçükten büyüğe saniye, dakika, saat, gün, hafta, ay ve yıl diye sıralanır. 1 dakika 60 saniye, 1 saat 60 dakika, 1 gün 24 saattir.",
+      "bolumler": [
+        {
+          "baslik": "Zaman Ölçü Birimleri Nelerdir?",
+          "yazi": [
+            "Zamanı ölçmek için kullandığımız birimlere zaman ölçü birimleri denir. Küçükten büyüğe sırası şöyledir: saniye, dakika, saat, gün, hafta, ay, yıl.",
+            "Kısa süreleri kronometre ve saatle ölçeriz. Gün, hafta, ay ve yılı takvimden izleriz."
+          ]
+        },
+        {
+          "baslik": "Birimler Arasındaki İlişki",
+          "kartlar": [
+            {
+              "ad": "Saniye",
+              "gorsel": "zaman-olcu-birimleri-saniye.jpg",
+              "alt": "Pistte koşan sporcu",
+              "yazi": "Çok kısa süreleri ölçeriz.",
+              "maddeler": [
+                "1 dakika 60 saniyedir.",
+                "70 saniye, 1 dakika 10 saniye eder."
+              ],
+              "ornek": "50 metre koşusu, yüzme yarışı",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Dakika ve Saat",
+              "gorsel": "zaman-olcu-birimleri-dakika-saat.jpg",
+              "alt": "Masanın üstünde çalar saat",
+              "yazi": "Günlük işlerin süresini ölçeriz.",
+              "maddeler": [
+                "1 saat 60 dakikadır.",
+                "Yarım saat 30, çeyrek saat 15 dakikadır.",
+                "1 gün 24 saattir."
+              ],
+              "ornek": "ders, film, yolculuk",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Gün ve Hafta",
+              "gorsel": "zaman-olcu-birimleri-gun-hafta.jpg",
+              "alt": "Nisan 2027 takvim yaprağı",
+              "yazi": "Takvimde her satır bir haftadır.",
+              "maddeler": [
+                "1 hafta 7 gündür.",
+                "7 gün sonra yine aynı gün gelir."
+              ],
+              "ornek": "kütüphaneden alınan kitabın süresi",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Ay ve Yıl",
+              "gorsel": "zaman-olcu-birimleri-ay-yil.jpg",
+              "alt": "İlkbaharda çiçek açmış ağaçlar",
+              "yazi": "Uzun süreleri anlatırız.",
+              "maddeler": [
+                "1 ay yaklaşık 30 gün, yaklaşık 4 haftadır.",
+                "1 yıl 12 ay, 52 hafta, 365 gündür.",
+                "Bir yılda dört mevsim, her mevsimde 3 ay vardır."
+              ],
+              "ornek": "yaşımız, mevsimler",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Birimleri Nasıl Çeviririz?",
+          "yazi": [
+            "Büyük birimden küçüğe geçerken sayı büyür. 2 saat = 60 + 60 = 120 dakika.",
+            "Küçük birimden büyüğe geçerken sayı küçülür. 85 dakikanın içinden 60 dakikayı ayırırız: 85 dakika = 1 saat 25 dakika."
+          ]
+        },
+        {
+          "baslik": "Süreleri Toplama ve Çıkarma",
+          "yazi": [
+            "Toplarken aynı birimleri alt alta yazarız. 1 saat 45 dakika + 2 saat 30 dakika = 3 saat 75 dakika. 75 dakikanın 60 dakikası 1 saat eder, sonuç 4 saat 15 dakikadır.",
+            "Çıkarırken dakika yetmezse 1 saati 60 dakika olarak bozarız. 5 saat 10 dakika − 2 saat 40 dakika işleminde 5 saat 10 dakikayı 4 saat 70 dakika yaparız. Sonuç 2 saat 30 dakikadır."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "1 saat 20 dakika kaç dakikadır?",
+              "cevap": "80 dakikadır. 1 saat 100 değil 60 dakikadır: 60 + 20 = 80."
+            },
+            {
+              "soru": "90 dakika, 2 saatten uzun mudur?",
+              "cevap": "Hayır. 2 saat 120 dakikadır. Karşılaştırmadan önce aynı birime çeviririz."
+            },
+            {
+              "soru": "1 yıl neden 48 hafta değildir?",
+              "cevap": "Şubat dışındaki aylar 4 haftadan 2 ya da 3 gün uzundur. Bu yüzden 1 yıl 52 haftadır."
+            },
+            {
+              "soru": "Hangi aylar 31 gün sürer?",
+              "cevap": "Ocak, mart, mayıs, temmuz, ağustos, ekim ve aralık. Yumruk yönteminde bu aylar çıkıntılara gelir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Saniyeden yıla kadar bütün birimler",
+            "Saatlerdeki Romen rakamları (1-24)",
+            "Takvim okuma ve yumruk yöntemi",
+            "Birim çevirme ve karşılaştırma",
+            "Süreleri toplama ve çıkarma",
+            "Adım adım çözülen problemler",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }

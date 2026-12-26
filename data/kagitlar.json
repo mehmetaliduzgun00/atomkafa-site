@@ -42,6 +42,13 @@
       "sinif": 3,
       "ders": "Matematik",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-mat-zaman-olcu-birimleri",
+      "konu": "Zaman Ölçü Birimleri",
+      "sinif": 3,
+      "ders": "Matematik",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }
