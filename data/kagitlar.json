@@ -56,6 +56,13 @@
       "sinif": 3,
       "ders": "Fen Bilimleri",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-fen-fosil-olusumu",
+      "konu": "Fosil Oluşumu",
+      "sinif": 3,
+      "ders": "Fen Bilimleri",
+      "yapraklar": { "e": 5, "t": 2, "n": 2 }
     }
   ]
 }

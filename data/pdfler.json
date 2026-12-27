@@ -504,6 +504,69 @@
       "tarih": "2026-12-27",
       "unite": 3,
       "konu": "Kayaçlar, Madenler ve Mineraller"
+    },
+    {
+      "ad": "Fosil Oluşumu",
+      "aranan": "Fosiller",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-fosil-olusumu",
+      "dosya": "3-fen-fosil-olusumu-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Fosil Oluşumu"
+    },
+    {
+      "ad": "Fosil Oluşumu",
+      "aranan": "Fosiller",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-fosil-olusumu",
+      "dosya": "3-fen-fosil-olusumu-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Fosil Oluşumu"
+    },
+    {
+      "ad": "Fosil Oluşumu",
+      "aranan": "Fosiller",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-fosil-olusumu",
+      "dosya": "3-fen-fosil-olusumu-etkinlik-kagitlari.pdf",
+      "cevap": "3-fen-fosil-olusumu-e",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Fosil Oluşumu"
+    },
+    {
+      "ad": "Fosil Oluşumu",
+      "aranan": "Fosiller",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-fosil-olusumu",
+      "dosya": "3-fen-fosil-olusumu-yaprak-test.pdf",
+      "cevap": "3-fen-fosil-olusumu-t",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Fosil Oluşumu"
+    },
+    {
+      "ad": "Fosil Oluşumu",
+      "aranan": "Fosiller",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-fosil-olusumu",
+      "dosya": "3-fen-fosil-olusumu-yeni-nesil-sorular.pdf",
+      "cevap": "3-fen-fosil-olusumu-n",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Fosil Oluşumu"
     }
   ]
 }

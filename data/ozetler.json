@@ -866,6 +866,109 @@
           ]
         }
       ]
+    },
+    "3-fen-fosil-olusumu": {
+      "kisa": "Çok eski zamanlarda yaşamış canlıların doğada korunarak günümüze ulaşan kalıntı ve izlerine fosil denir. Fosil dört aşamada ve çok uzun sürede oluşur. Fosilleri paleontologlar inceler.",
+      "bolumler": [
+        {
+          "baslik": "Fosil Nedir?",
+          "yazi": [
+            "Çok eski zamanlarda yaşamış canlıların, doğada korunarak günümüze ulaşan kalıntılarına ve izlerine fosil denir. Kemik, diş ve kabuk birer kalıntıdır. Ayak izi ve yaprak izi ise izdir.",
+            "Her eski şey fosil değildir. Toprağın altından çıkan eski bir testiyi insanlar yapmıştır, bu yüzden testi fosil değildir."
+          ]
+        },
+        {
+          "baslik": "Fosil Nasıl Oluşur?",
+          "kartlar": [
+            {
+              "ad": "1. Canlı Ölür",
+              "gorsel": "fosil-olusumu-1.jpg",
+              "alt": "Kumun üstünde yatan balık",
+              "yazi": "Balık ölür ve suyun dibine çöker.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "2. Üstü Örtülür",
+              "gorsel": "fosil-olusumu-2.jpg",
+              "alt": "Yarısı kumla örtülmüş balık (canlandırma)",
+              "yazi": "Çamur ve kum, balığın üstünü kısa sürede kapatır. Bu yüzden kalıntı korunur.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "3. Katmanlar Birikir",
+              "gorsel": "fosil-olusumu-3.jpg",
+              "alt": "Kum katmanlarının arasında kalan balık (canlandırma)",
+              "yazi": "Üst üste yeni katmanlar birikir. Yumuşak kısımlar çürür, kemikler kalır.",
+              "renk": "mor"
+            },
+            {
+              "ad": "4. Taşlaşır",
+              "gorsel": "fosil-olusumu-4.jpg",
+              "alt": "Taşın içindeki balık fosili",
+              "yazi": "Çok uzun sürede katmanlar kayaç olur, kemikler taşlaşır. Fosil oluşur.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Fosiller Nerede Bulunur?",
+          "kartlar": [
+            {
+              "ad": "Kayaçlarda",
+              "gorsel": "fosil-olusumu-kayac.jpg",
+              "alt": "Üst üste kayaç katmanları",
+              "yazi": "Fosillerin çoğu kayaçların içindedir.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Buzullarda",
+              "gorsel": "fosil-olusumu-buzul.jpg",
+              "alt": "Suda yüzen buzul parçaları",
+              "yazi": "Çok soğukta donan canlı çürümeden kalabilir.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Bitki Reçinesinde",
+              "gorsel": "fosil-olusumu-recine.jpg",
+              "alt": "Kehribarın içinde korunmuş sinek",
+              "yazi": "Ağaçtan akan reçine böceği sarar, çok uzun sürede sertleşir.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Her canlı fosil olur mu?",
+              "cevap": "Hayır. Canlının sert kısımlarının olması, üstünün kısa sürede örtülmesi ve çok uzun süre geçmesi gerekir."
+            },
+            {
+              "soru": "Fosilleri kim inceler?",
+              "cevap": "Fosilleri inceleyen bilim dalına paleontoloji, bu işi yapan bilim insanına paleontolog denir."
+            },
+            {
+              "soru": "Dağda deniz kabuğu fosili bulunması ne anlatır?",
+              "cevap": "Orasının çok eskiden su altında olduğunu anlatır."
+            },
+            {
+              "soru": "Fosil bulursak ne yapmalıyız?",
+              "cevap": "Yerinden oynatmayız. Bir büyüğümüze haber veririz, büyüğümüz de müzeye bildirir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Gerçek fosil fotoğrafları",
+            "Bir balığın ve bir yaprağın fosil olma hikâyesi",
+            "Fosil olma koşulları",
+            "Fosillerin bulunduğu yerler",
+            "Paleontologun işi ve çantası",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }
