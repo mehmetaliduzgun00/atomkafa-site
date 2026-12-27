@@ -756,6 +756,69 @@
       "tarih": "2026-12-27",
       "unite": 1,
       "konu": "Zaman Yönetimi"
+    },
+    {
+      "ad": "Nezaket ve Görgü Kuralları",
+      "aranan": "Nazik Sözler",
+      "sinif": 2,
+      "tur": "konu-anlatimi",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-nezaket-kurallari",
+      "dosya": "2-hayat-nezaket-kurallari-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Nezaket ve Görgü Kuralları"
+    },
+    {
+      "ad": "Nezaket ve Görgü Kuralları",
+      "aranan": "Nazik Sözler",
+      "sinif": 2,
+      "tur": "defter-notu",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-nezaket-kurallari",
+      "dosya": "2-hayat-nezaket-kurallari-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Nezaket ve Görgü Kuralları"
+    },
+    {
+      "ad": "Nezaket ve Görgü Kuralları",
+      "aranan": "Nazik Sözler",
+      "sinif": 2,
+      "tur": "etkinlik",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-nezaket-kurallari",
+      "dosya": "2-hayat-nezaket-kurallari-etkinlik-kagitlari.pdf",
+      "cevap": "2-hayat-nezaket-kurallari-e",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Nezaket ve Görgü Kuralları"
+    },
+    {
+      "ad": "Nezaket ve Görgü Kuralları",
+      "aranan": "Nazik Sözler",
+      "sinif": 2,
+      "tur": "yaprak-test",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-nezaket-kurallari",
+      "dosya": "2-hayat-nezaket-kurallari-yaprak-test.pdf",
+      "cevap": "2-hayat-nezaket-kurallari-t",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Nezaket ve Görgü Kuralları"
+    },
+    {
+      "ad": "Nezaket ve Görgü Kuralları",
+      "aranan": "Nazik Sözler",
+      "sinif": 2,
+      "tur": "yeni-nesil",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-nezaket-kurallari",
+      "dosya": "2-hayat-nezaket-kurallari-yeni-nesil-sorular.pdf",
+      "cevap": "2-hayat-nezaket-kurallari-n",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Nezaket ve Görgü Kuralları"
     }
   ]
 }

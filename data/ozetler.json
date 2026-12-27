@@ -1273,6 +1273,96 @@
           ]
         }
       ]
+    },
+    "2-hayat-nezaket-kurallari": {
+      "kisa": "Başkalarına saygılı, kibar ve anlayışlı davranmaya nezaket denir. Toplum içinde nasıl davranacağımızı gösteren kurallara görgü kuralları denir. Nazik davrandığımızda insanlara değer verdiğimizi gösteririz.",
+      "bolumler": [
+        {
+          "baslik": "Nezaket ve Görgü Nedir?",
+          "yazi": [
+            "Başkalarına saygılı, kibar ve anlayışlı davranmaya nezaket denir. Selam vermek, teşekkür etmek, özür dilemek, sıramızı beklemek ve karşımızdakini sözünü kesmeden dinlemek nezaket kurallarıdır.",
+            "Toplum içinde nasıl davranacağımızı gösteren kurallara görgü kuralları denir. Ağzımız doluyken konuşmamak, kütüphanede gürültü yapmamak ve otobüste yaşlılara yer vermek görgü kurallarıdır."
+          ]
+        },
+        {
+          "baslik": "Nerede Nasıl Davranırız?",
+          "kartlar": [
+            {
+              "ad": "Sofrada",
+              "gorsel": "nezaket-kurallari-sofra.jpg",
+              "alt": "Sofradaki yemek tabakları ve yemek yiyenlerin elleri",
+              "yazi": "Yemeğe birlikte başlarız. Ağzımız doluyken konuşmayız.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Otobüste",
+              "gorsel": "nezaket-kurallari-otobus.jpg",
+              "alt": "Otobüsün içindeki mavi koltuklar",
+              "yazi": "İnenlere yol, yaşlılara yer veririz.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Kütüphanede",
+              "gorsel": "nezaket-kurallari-kutuphane.jpg",
+              "alt": "Kütüphane rafında yan yana duran kitaplar",
+              "yazi": "Fısıldayarak konuşur, kitabı yerine koyarız.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Müzede",
+              "gorsel": "nezaket-kurallari-muze.jpg",
+              "alt": "Müzede camın arkasındaki eserler",
+              "yazi": "Sessizce gezer, eserlere dokunmayız.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Hangi Nazik Sözü Ne Zaman Söyleriz?",
+          "yazi": [
+            "Sabah biriyle karşılaşınca “Günaydın.” deriz. Bir şey isterken “lütfen” sözünü kullanırız. Biri bize yardım edince “Teşekkür ederim.”, biri bize teşekkür edince “Rica ederim.” deriz.",
+            "Çalışan birini görünce “Kolay gelsin.”, biri hastalanınca “Geçmiş olsun.” deriz. Yemek yiyen birine “Afiyet olsun.”, yemeği hazırlayana “Elinize sağlık.” deriz."
+          ]
+        },
+        {
+          "baslik": "Hata Yaparsak Ne Yaparız?",
+          "yazi": [
+            "Herkes hata yapabilir. Önemli olan hatamızı fark edip düzeltmektir. Önce yaptığımızın karşımızdakini üzdüğünü anlarız. Sonra ona bakarak “Özür dilerim.” deriz. En sonunda hatamızı düzeltmek için yardım ederiz."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Arkadaşımızın oyuncağıyla oynamak istersek ne deriz?",
+              "cevap": "“Oyunun bitince ben de oynayabilir miyim, lütfen?” deriz."
+            },
+            {
+              "soru": "Koşarken arkadaşımıza çarpıp kitaplarını düşürürsek ne yaparız?",
+              "cevap": "Özür diler, kitaplarını toplamasına yardım ederiz."
+            },
+            {
+              "soru": "Nerelerde kısık sesle konuşuruz?",
+              "cevap": "Kütüphanede, müzede, camide ve hastanede kısık sesle konuşuruz."
+            },
+            {
+              "soru": "Kurallara uyarsak ne olur?",
+              "cevap": "İnsanlar da bize saygı duyar. Evde, okulda ve sokakta huzur içinde yaşarız."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Aynı isteği iki farklı sözle söyleyen Atlas ile Zeynep’in hikâyesi",
+            "Hangi durumda hangi nazik sözü söyleyeceğimizi gösteren tablo",
+            "Hata yapınca izleyeceğimiz üç adım",
+            "Sekiz yerde uyduğumuz görgü kuralları",
+            "“Sen ne dersin?” soruları ve bir haftalık nezaket çizelgesi",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }

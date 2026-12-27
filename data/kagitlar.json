@@ -84,6 +84,13 @@
       "sinif": 2,
       "ders": "Hayat Bilgisi",
       "yapraklar": { "e": 3, "t": 2, "n": 2 }
+    },
+    {
+      "kod": "2-hayat-nezaket-kurallari",
+      "konu": "Nezaket ve Görgü Kuralları",
+      "sinif": 2,
+      "ders": "Hayat Bilgisi",
+      "yapraklar": { "e": 3, "t": 2, "n": 2 }
     }
   ]
 }
