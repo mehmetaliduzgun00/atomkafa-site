@@ -693,6 +693,69 @@
       "tarih": "2026-12-27",
       "unite": 4,
       "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Zaman Yönetimi",
+      "aranan": "Planlı Olmak",
+      "sinif": 2,
+      "tur": "konu-anlatimi",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-zaman-yonetimi",
+      "dosya": "2-hayat-zaman-yonetimi-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 1,
+      "konu": "Zaman Yönetimi"
+    },
+    {
+      "ad": "Zaman Yönetimi",
+      "aranan": "Planlı Olmak",
+      "sinif": 2,
+      "tur": "defter-notu",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-zaman-yonetimi",
+      "dosya": "2-hayat-zaman-yonetimi-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 1,
+      "konu": "Zaman Yönetimi"
+    },
+    {
+      "ad": "Zaman Yönetimi",
+      "aranan": "Planlı Olmak",
+      "sinif": 2,
+      "tur": "etkinlik",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-zaman-yonetimi",
+      "dosya": "2-hayat-zaman-yonetimi-etkinlik-kagitlari.pdf",
+      "cevap": "2-hayat-zaman-yonetimi-e",
+      "tarih": "2026-12-27",
+      "unite": 1,
+      "konu": "Zaman Yönetimi"
+    },
+    {
+      "ad": "Zaman Yönetimi",
+      "aranan": "Planlı Olmak",
+      "sinif": 2,
+      "tur": "yaprak-test",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-zaman-yonetimi",
+      "dosya": "2-hayat-zaman-yonetimi-yaprak-test.pdf",
+      "cevap": "2-hayat-zaman-yonetimi-t",
+      "tarih": "2026-12-27",
+      "unite": 1,
+      "konu": "Zaman Yönetimi"
+    },
+    {
+      "ad": "Zaman Yönetimi",
+      "aranan": "Planlı Olmak",
+      "sinif": 2,
+      "tur": "yeni-nesil",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-zaman-yonetimi",
+      "dosya": "2-hayat-zaman-yonetimi-yeni-nesil-sorular.pdf",
+      "cevap": "2-hayat-zaman-yonetimi-n",
+      "tarih": "2026-12-27",
+      "unite": 1,
+      "konu": "Zaman Yönetimi"
     }
   ]
 }

@@ -1183,6 +1183,96 @@
           ]
         }
       ]
+    },
+    "2-hayat-zaman-yonetimi": {
+      "kisa": "Yapacağımız işleri önceden belirleyip sıraya koymaya plan yapmak denir. Zamanımızı işlerimize uygun ve dengeli paylaştırmaya zaman yönetimi denir. Planlı olunca işlerimiz zamanında biter, sevdiğimiz işlere de vakit kalır.",
+      "bolumler": [
+        {
+          "baslik": "Zaman Yönetimi Nedir?",
+          "yazi": [
+            "Yapacağımız işleri önceden belirleyip sıraya koymaya plan yapmak denir. Zamanımızı işlerimize uygun ve dengeli paylaştırmaya zaman yönetimi denir. Plan yapan ve yaptığı plana uyan kişi planlı kişidir.",
+            "Kaybolan bir kalemin yerine yenisini alabiliriz. Ama geçen zaman geri gelmez. Bu yüzden zamanımızı iyi kullanırız."
+          ]
+        },
+        {
+          "baslik": "Günün Bölümlerinde Neler Yaparız?",
+          "kartlar": [
+            {
+              "ad": "Güne Başlarken",
+              "gorsel": "zaman-yonetimi-sabah.jpg",
+              "alt": "Komodinin üstünde duran çalar saat",
+              "yazi": "Yatağımızı toplar, kahvaltı yaparız.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Okuldan Sonra",
+              "gorsel": "zaman-yonetimi-oyun.jpg",
+              "alt": "Çimenli alanda topa doğru yürüyen bir çocuğun ayakları",
+              "yazi": "Ödevimizi yapar, dışarıda oynarız.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Dinlenirken",
+              "gorsel": "zaman-yonetimi-dinlenme.jpg",
+              "alt": "Battaniyenin üstünde açık duran kitap",
+              "yazi": "Kitap okur, ailemizle sohbet ederiz.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Günü Tamamlarken",
+              "gorsel": "zaman-yonetimi-canta.jpg",
+              "alt": "İçi okul eşyasıyla dolu beyaz sırt çantası",
+              "yazi": "Çantamızı hazırlar, dişlerimizi fırçalarız.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Nasıl Plan Yaparız?",
+          "yazi": [
+            "Önce yapacağımız işleri belirleriz. Sonra bu işleri sıraya koyar, önce yapmamız gereken işi en üste yazarız. İşlerimizi bir listeye ya da çizelgeye yerleştiririz. Planı uygularken biten işi işaretler, gerekirse planımızı değiştiririz.",
+            "İyi bir planda derse, oyuna, dinlenmeye, aileye ve uykuya ayrı ayrı zaman ayrılır. Bütün gün yalnız oyun oynamak da yalnız ders çalışmak da dengeli değildir."
+          ]
+        },
+        {
+          "baslik": "Planlı Olmak Bize Ne Kazandırır?",
+          "yazi": [
+            "Zamanı verimli kullanırız. İşlerimiz zamanında biter, daha düzenli oluruz. Ödevimiz yetişir, derse hazır geliriz. Oyuna, ailemize ve arkadaşlarımıza da vakit kalır."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "İşimizi hep ertelersek ne yapabiliriz?",
+              "cevap": "“Sonra yaparım.” demeden hemen başlarız."
+            },
+            {
+              "soru": "Ders çalışırken dikkatimiz dağılırsa ne yaparız?",
+              "cevap": "Televizyonu kapatır, tableti uzağa koyar, masamızı düzenleriz."
+            },
+            {
+              "soru": "İş çok zor gelirse ne yaparız?",
+              "cevap": "İşi küçük adımlara böler, adım adım yaparız. Yorulunca kısa bir mola veririz."
+            },
+            {
+              "soru": "İşimiz düşündüğümüzden uzun sürerse planı bırakır mıyız?",
+              "cevap": "Hayır. Planımızı gözden geçirir, işe yeni bir zaman ayırırız."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Tuna’nın karışık günüyle başlayan konu anlatımı",
+            "Sekiz günlük iş ve günün dört bölümü",
+            "Dört adımda plan yapma ve iş sırası çizelgesi",
+            "Plana uymakta zorlanınca işe yarayan çözümler",
+            "“Sen ne dersin?” soruları",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }

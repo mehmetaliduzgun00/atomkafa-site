@@ -77,6 +77,13 @@
       "sinif": 3,
       "ders": "Hayat Bilgisi",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "2-hayat-zaman-yonetimi",
+      "konu": "Zaman Yönetimi",
+      "sinif": 2,
+      "ders": "Hayat Bilgisi",
+      "yapraklar": { "e": 3, "t": 2, "n": 2 }
     }
   ]
 }
