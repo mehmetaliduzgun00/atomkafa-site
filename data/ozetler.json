@@ -1363,6 +1363,96 @@
           ]
         }
       ]
+    },
+    "2-hayat-gorev-ve-sorumluluklar": {
+      "kisa": "Yapmamız gereken işlere görev denir. Görevimizi kendiliğimizden, zamanında ve eksiksiz yapmaya sorumluluk denir. Kendimize, ailemize, okulumuza ve çevremize karşı görev ve sorumluluklarımız vardır.",
+      "bolumler": [
+        {
+          "baslik": "Görev ve Sorumluluk Nedir?",
+          "yazi": [
+            "Yapmamız gereken işlere görev denir. Görevimizi bilip kendiliğimizden, zamanında ve eksiksiz yapmaya sorumluluk denir.",
+            "Oyuncaklarımızı toplamak bir görevdir. Oyunumuz bitince kimse söylemeden toplamak ise sorumlu bir davranıştır."
+          ]
+        },
+        {
+          "baslik": "Nerede Hangi Görevlerimiz Var?",
+          "kartlar": [
+            {
+              "ad": "Kişisel",
+              "gorsel": "gorev-ve-sorumluluklar-kisisel.jpg",
+              "alt": "Lavaboda ellerini yıkayan bir çocuğun elleri",
+              "yazi": "Ellerimizi yıkar, dişlerimizi fırçalar, zamanında uyuruz.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Evde",
+              "gorsel": "gorev-ve-sorumluluklar-ev.jpg",
+              "alt": "İçinde oyuncaklar olan hasır sepet",
+              "yazi": "Odamızı toplar, yaşımıza uygun işlerde ailemize yardım ederiz.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Okulda",
+              "gorsel": "gorev-ve-sorumluluklar-okul.jpg",
+              "alt": "Masayı bezle silen bir el",
+              "yazi": "Okula zamanında gider, sınıfımızı temiz tutarız.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Çevremizde",
+              "gorsel": "gorev-ve-sorumluluklar-cevre.jpg",
+              "alt": "Şişeyi atık kutusuna atan bir el",
+              "yazi": "Çöpümüzü kutuya atar, suyu boşa harcamaz, canlıları koruruz.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Sorumluluk Sahibi Çocuk Ne Yapar?",
+          "yazi": [
+            "Hatırlatılmasını beklemez. Başladığı işi bitirir, eşyalarına sahip çıkar ve verdiği sözü tutar.",
+            "Hata yaparsa bahane bulmaz. Hatasını kabul eder ve düzeltir."
+          ]
+        },
+        {
+          "baslik": "Sorumluluğumuzu Nasıl Yerine Getiririz?",
+          "yazi": [
+            "Önce bugün hangi işlerin bizde olduğunu düşünürüz. Sonra işimizi ertelemeden, zamanında yaparız. En sonunda dönüp unuttuğumuz bir şey var mı diye bakarız."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Görev ile sorumluluk arasındaki fark nedir?",
+              "cevap": "Görev yapılacak iştir. Sorumluluk, o işi üstlenip kendiliğimizden yapmaktır."
+            },
+            {
+              "soru": "Görevimizi unutursak ne yaparız?",
+              "cevap": "Bahane bulmayız. “Unuttum, hemen yapıyorum.” deriz."
+            },
+            {
+              "soru": "Evdeki hangi işleri büyüklerimiz yapar?",
+              "cevap": "Ocak, ütü ve bıçak gibi tehlikeli işleri büyüklerimiz yapar."
+            },
+            {
+              "soru": "Herkes sorumlu davranırsa ne olur?",
+              "cevap": "Evde, okulda ve sokakta düzen olur. Çevremizdekiler bize güvenir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Çantasını hazırlamayı unutan Duru’nun hikâyesi",
+            "Görev ile sorumluluğun farkını gösteren tablo",
+            "Evdeki, okuldaki ve çevremizdeki görev ve sorumluluklarımız",
+            "Sorumluluğumuzu yerine getirmenin üç adımı",
+            "“Sen ne dersin?” soruları ve davranış takip çizelgesi",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }

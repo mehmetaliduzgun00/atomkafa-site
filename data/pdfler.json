@@ -819,6 +819,69 @@
       "tarih": "2026-12-27",
       "unite": 3,
       "konu": "Nezaket ve Görgü Kuralları"
+    },
+    {
+      "ad": "Görev ve Sorumluluklar",
+      "aranan": "Sorumluluklarımız",
+      "sinif": 2,
+      "tur": "konu-anlatimi",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-gorev-ve-sorumluluklar",
+      "dosya": "2-hayat-gorev-ve-sorumluluklar-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Görev ve Sorumluluklar"
+    },
+    {
+      "ad": "Görev ve Sorumluluklar",
+      "aranan": "Sorumluluklarımız",
+      "sinif": 2,
+      "tur": "defter-notu",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-gorev-ve-sorumluluklar",
+      "dosya": "2-hayat-gorev-ve-sorumluluklar-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Görev ve Sorumluluklar"
+    },
+    {
+      "ad": "Görev ve Sorumluluklar",
+      "aranan": "Sorumluluklarımız",
+      "sinif": 2,
+      "tur": "etkinlik",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-gorev-ve-sorumluluklar",
+      "dosya": "2-hayat-gorev-ve-sorumluluklar-etkinlik-kagitlari.pdf",
+      "cevap": "2-hayat-gorev-ve-sorumluluklar-e",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Görev ve Sorumluluklar"
+    },
+    {
+      "ad": "Görev ve Sorumluluklar",
+      "aranan": "Sorumluluklarımız",
+      "sinif": 2,
+      "tur": "yaprak-test",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-gorev-ve-sorumluluklar",
+      "dosya": "2-hayat-gorev-ve-sorumluluklar-yaprak-test.pdf",
+      "cevap": "2-hayat-gorev-ve-sorumluluklar-t",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Görev ve Sorumluluklar"
+    },
+    {
+      "ad": "Görev ve Sorumluluklar",
+      "aranan": "Sorumluluklarımız",
+      "sinif": 2,
+      "tur": "yeni-nesil",
+      "ders": "Hayat Bilgisi",
+      "ozet": "2-hayat-gorev-ve-sorumluluklar",
+      "dosya": "2-hayat-gorev-ve-sorumluluklar-yeni-nesil-sorular.pdf",
+      "cevap": "2-hayat-gorev-ve-sorumluluklar-n",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Görev ve Sorumluluklar"
     }
   ]
 }
