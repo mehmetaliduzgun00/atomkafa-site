@@ -19,6 +19,10 @@ import json
 import re
 import shutil
 import subprocess
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -1371,6 +1375,61 @@ def qr_kodlari():
     yaz("qr/index.html", sayfa("qr/index.html", "QR Kodları", govde, noindex=True))
 
 
+# Site haritasındaki son güncelleme tarihleri (lastmod). İz alma yöntemi (sayfa_izi) değişirse bu sayı bir artırılır;
+# yoksa içeriği değişmeyen sayfalar da o gün güncellenmiş görünür.
+IZ_SURUMU = 1
+
+
+def sayfa_izi(yol):
+    """Sayfanın içeriğinin izi: <main> içindeki yazılar, dış bağlantılar, gösterilen PDF ve görsellerin kendisi.
+    Menü, alt kısım, stil ve betikler dışarıda kalır; onlar değişince sayfa güncellenmiş sayılmaz."""
+    ana = re.search(r"<main>(.*)</main>", (DIST / yol).read_text(encoding="utf-8"), re.S).group(1)
+    ana = re.sub(r'<nav class="ekmek".*?</nav>|<script.*?</script>|<style.*?</style>', " ", ana, flags=re.S)
+    yazi = html.unescape(re.sub(r"<[^>]+>", " ", ana))
+    ana = html.unescape(ana)
+    iz = hashlib.md5(" ".join(yazi.split()).encode())
+    for adres in sorted(set(re.findall(r'(?:href|src)="(https?://[^"]+)"', ana))):
+        iz.update(adres.encode())
+    for dosya in sorted(set(re.findall(r'"(?:\.\./)*((?:pdf|c|assets/ozet)/[^"?#]+\.(?:pdf|jpg|png))', ana))):
+        if (SRC / dosya).is_file():  # üretimde oluşan kapak ve sayfa görselleri kaynaktaki PDF'ten gelir, ayrıca sayılmaz
+            iz.update(dosya.encode() + hashlib.md5((SRC / dosya).read_bytes()).digest())
+    return iz.hexdigest()
+
+
+def onceki_tarihler():
+    """Bir önceki yayının izleri ve tarihleri. Yayındaki tarihler.json esastır; ona ulaşılamazsa data/tarihler.json kullanılır."""
+    baslangic = json.loads((KOK / "data/tarihler.json").read_text(encoding="utf-8"))
+    for deneme in range(4):
+        try:
+            istek = urllib.request.Request(f"{BASE_URL}/tarihler.json", headers={"Cache-Control": "no-cache"})
+            with urllib.request.urlopen(istek, timeout=15) as y:
+                yayindaki = json.load(y)
+            return yayindaki if yayindaki.get("sayfalar") else baslangic
+        except urllib.error.HTTPError as h:
+            if h.code == 404:  # henüz hiç yayınlanmamış
+                return baslangic
+        except (OSError, ValueError):
+            pass
+        if deneme < 3:
+            time.sleep(3 * (deneme + 1))
+    print("::warning::Yayındaki tarihler.json okunamadı; son güncelleme tarihleri data/tarihler.json'dan alındı.")
+    return baslangic
+
+
+def son_guncellemeler(urller):
+    """Her sayfanın içeriğinin son değiştiği gün. İzi aynı kalan sayfa eski tarihini korur, değişen ve yeni sayfa bugünü alır."""
+    onceki = onceki_tarihler()
+    bugun = datetime.now(timezone(timedelta(hours=3))).date().isoformat()  # Türkiye saati
+    ayni_yontem = onceki.get("surum") == IZ_SURUMU
+    sayfalar = {}
+    for u in urller:
+        iz, eski = sayfa_izi(u.lstrip("/") + "index.html"), onceki["sayfalar"].get(u)
+        ayni = eski and (eski["iz"] == iz or not ayni_yontem)
+        sayfalar[u] = {"iz": iz, "tarih": eski["tarih"] if ayni else bugun}
+    yaz("tarihler.json", json.dumps({"surum": IZ_SURUMU, "sayfalar": sayfalar}, indent=1) + "\n")
+    return {u: s["tarih"] for u, s in sayfalar.items()}
+
+
 def diger():
     govde = """<section class="sayfa-baslik"><div class="kapsayici">
 <div class="yakinda"><div class="buyuk">🔍</div><h1>Bu sayfa bulunamadı</h1>
@@ -1434,8 +1493,9 @@ def diger():
         urller.append(f"/k/{kitap['kod']}/")
         for t in kitap["testler"]:
             urller += [f"/c/{test_kodu(kitap, t)}/", f"/v/{test_kodu(kitap, t)}/"]
+    tarihler = son_guncellemeler(urller)
     yaz("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{BASE_URL}{u}</loc></url>\n" for u in urller) + "</urlset>\n")
+        + "".join(f"<url><loc>{BASE_URL}{u}</loc><lastmod>{tarihler[u]}</lastmod></url>\n" for u in urller) + "</urlset>\n")
 
 
 def dogrula():

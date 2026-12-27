@@ -41,6 +41,13 @@ Her yeni konu görselli bir özetle paylaşılır. Google PDF'in içindeki konuy
 - Yazı ve görseller konunun kendi PDF'inden alınır, PDF kısaltılmaz. Yüzü görünen çocuk fotoğrafı kullanılmaz.
 - Yazılmazsa site yine yayınlanır, ama üretim sırasında uyarı çıkar.
 
+### Google'a son güncelleme tarihi: `lastmod`
+
+Site haritasındaki tarihler kendiliğinden yazılır, elle bir şey yapılmaz. Her üretimde sayfanın içeriği (yazılar, PDF'ler, görseller) bir önceki yayınla karşılaştırılır: değişen ve yeni sayfa o günün tarihini alır, değişmeyen eski tarihini korur. Menü, alt kısım ve renk değişiklikleri sayılmaz.
+
+- Önceki yayının kaydı sitenin kendisindedir: `/tarihler.json`. `data/tarihler.json` yalnız başlangıç ve yedektir, güncellenmesi gerekmez.
+- `build.py` içindeki `sayfa_izi` değişirse `IZ_SURUMU` bir artırılır; yoksa bütün sayfalar o gün güncellenmiş görünür.
+
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
 
 - Cevap anahtarı: `/c/<kitapkodu>-<NN>/`
