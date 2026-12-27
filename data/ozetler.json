@@ -969,6 +969,111 @@
           ]
         }
       ]
+    },
+    "3-fen-atiklar": {
+      "kisa": "Kullandıktan sonra işimize yaramadığı için elden çıkardığımız maddelere atık denir. Karışık atıkları türlerine göre gruplara ayırmaya atıkların ayrıştırılması denir. Ayrıştırılan cam, kâğıt, plastik ve metal geri dönüştürülebilir.",
+      "bolumler": [
+        {
+          "baslik": "Atık Nedir?",
+          "yazi": [
+            "Kullandıktan sonra işimize yaramadığı için elden çıkardığımız maddelere atık denir. İçtiğimiz suyun şişesi, yazdığımız defter, soyduğumuz meyvenin kabuğu birer atıktır.",
+            "Her atık çöp değildir. Boş cam şişe eritilip yeni bir şişe yapılabilir, eski gazeteden yeni kâğıt üretilebilir. Artık hiçbir işe yaramayan atıklara çöp deriz. Kullanılmış peçete buna örnektir."
+          ]
+        },
+        {
+          "baslik": "Hangi Atık Hangi Kutuya Atılır?",
+          "kartlar": [
+            {
+              "ad": "Cam",
+              "gorsel": "atiklar-cam.jpg",
+              "alt": "Boş cam şişeler",
+              "yazi": "Yeşil kutu: cam şişe, kavanoz.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Kâğıt",
+              "gorsel": "atiklar-kagit.jpg",
+              "alt": "Üst üste duran eski karton kutular",
+              "yazi": "Mavi kutu: gazete, defter, karton kutu.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Plastik",
+              "gorsel": "atiklar-plastik.jpg",
+              "alt": "Boş pet şişeler",
+              "yazi": "Sarı kutu: pet şişe, plastik kapak, poşet.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Metal",
+              "gorsel": "atiklar-metal.jpg",
+              "alt": "Boş metal kutular",
+              "yazi": "Gri kutu: konserve ve içecek kutusu.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Organik",
+              "gorsel": "atiklar-organik.jpg",
+              "alt": "Sebze ve meyve kabukları",
+              "yazi": "Kahverengi kutu: meyve ve sebze kabuğu, yumurta kabuğu.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Pil",
+              "gorsel": "atiklar-pil.jpg",
+              "alt": "Kutuda biriktirilen bitmiş piller",
+              "yazi": "Kırmızı kutu: bitmiş piller. Piller toprağa ve suya zarar verir, öbür kutulara atılmaz.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Karışık Atıklar Nasıl Ayrılır?",
+          "yazi": [
+            "Karışık atıkları türlerine göre gruplara ayırmaya atıkların ayrıştırılması denir. Karışık atık da bir karışımdır. Bu yüzden tesislerde karışımları ayırma yöntemleri kullanılır.",
+            "Demir çivi mıknatısla, iri kabuklar elekle, sudaki çöpler süzgeçle ayrılır. Plastiklerin bazısı suda yüzer, bazısı batar; onlar yüzdürmeyle ayrılır. Cam şişe ile plastik şişe elle ayrılır."
+          ]
+        },
+        {
+          "baslik": "Geri Dönüşüm Nedir?",
+          "yazi": [
+            "Cam, kâğıt, plastik, metal gibi atıkların işlenip yeniden kullanılır hâle getirilmesine geri dönüşüm denir. Atıklar biriktirilir, toplanır, ayrıştırılır, işlenir ve yeni ürün yapılır.",
+            "Geri dönüşüm sayesinde daha az ağaç kesilir, daha az enerji ve su harcanır, çevre daha az kirlenir."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Yağlı pizza kutusu kâğıt kutusuna atılır mı?",
+              "cevap": "Hayır. Yağlı ve ıslak kâğıt dönüştürülemez."
+            },
+            {
+              "soru": "Mıknatıs her metali çeker mi?",
+              "cevap": "Hayır. Birçok içecek kutusu alüminyumdan yapılır, mıknatıs onu çekmez. Demiri çeker."
+            },
+            {
+              "soru": "Yeniden kullanmak ile geri dönüştürmek aynı şey mi?",
+              "cevap": "Hayır. Kavanozu kalemlik yaparsak yeniden kullanmış oluruz, kavanoz aynı kalır. Geri dönüşümde ise kavanoz fabrikada eritilir ve yeni bir ürün olur."
+            },
+            {
+              "soru": "Sürdürülebilirlik ne demek?",
+              "cevap": "Bugünün ihtiyaçlarını karşılarken gelecekte yaşayacak insanları da düşünmektir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Altı atık türü ve kutularının renkleri",
+            "Atık ayrıştırma tesisinde kullanılan yöntemler",
+            "Geri dönüşümün beş aşaması",
+            "Azalt, yeniden kullan, dönüştür",
+            "Bir atık sorununu beş adımda çözme",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }

@@ -567,6 +567,69 @@
       "tarih": "2026-12-27",
       "unite": 3,
       "konu": "Fosil Oluşumu"
+    },
+    {
+      "ad": "Atıkların Ayrıştırılması",
+      "aranan": "Geri Dönüşüm",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-atiklar",
+      "dosya": "3-fen-atiklar-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 4,
+      "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Atıkların Ayrıştırılması",
+      "aranan": "Geri Dönüşüm",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-atiklar",
+      "dosya": "3-fen-atiklar-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 4,
+      "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Atıkların Ayrıştırılması",
+      "aranan": "Geri Dönüşüm",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-atiklar",
+      "dosya": "3-fen-atiklar-etkinlik-kagitlari.pdf",
+      "cevap": "3-fen-atiklar-e",
+      "tarih": "2026-12-27",
+      "unite": 4,
+      "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Atıkların Ayrıştırılması",
+      "aranan": "Geri Dönüşüm",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-atiklar",
+      "dosya": "3-fen-atiklar-yaprak-test.pdf",
+      "cevap": "3-fen-atiklar-t",
+      "tarih": "2026-12-27",
+      "unite": 4,
+      "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Atıkların Ayrıştırılması",
+      "aranan": "Geri Dönüşüm",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-atiklar",
+      "dosya": "3-fen-atiklar-yeni-nesil-sorular.pdf",
+      "cevap": "3-fen-atiklar-n",
+      "tarih": "2026-12-27",
+      "unite": 4,
+      "konu": "Atıkların Ayrıştırılması"
     }
   ]
 }

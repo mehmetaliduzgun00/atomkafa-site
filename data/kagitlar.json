@@ -63,6 +63,13 @@
       "sinif": 3,
       "ders": "Fen Bilimleri",
       "yapraklar": { "e": 5, "t": 2, "n": 2 }
+    },
+    {
+      "kod": "3-fen-atiklar",
+      "konu": "Atıkların Ayrıştırılması",
+      "sinif": 3,
+      "ders": "Fen Bilimleri",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }
