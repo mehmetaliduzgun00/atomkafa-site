@@ -1,0 +1,481 @@
+{
+ "surum": 1,
+ "sayfalar": {
+  "/": {
+   "iz": "739d751ffc53acd0e00f5bdc8dd47e84",
+   "tarih": "2026-12-28"
+  },
+  "/urunlerimiz/": {
+   "iz": "a4efee4e3015edd58f1f38b93642f37a",
+   "tarih": "2026-12-26"
+  },
+  "/urunlerimiz/1/": {
+   "iz": "42722aa74f2d6563dc000948244ebf12",
+   "tarih": "2026-12-26"
+  },
+  "/urunlerimiz/2/": {
+   "iz": "5baeeb90ffff7859f3822195cca52f7e",
+   "tarih": "2026-12-26"
+  },
+  "/urunlerimiz/3/": {
+   "iz": "06f45a826d0749988423ba1dfab66033",
+   "tarih": "2026-12-26"
+  },
+  "/urunlerimiz/4/": {
+   "iz": "5d1749a9fea16af83d78c38b0ef13dd2",
+   "tarih": "2026-12-26"
+  },
+  "/konu-anlatimi/": {
+   "iz": "9d21a168e7f910bea1bc71a30fb9c350",
+   "tarih": "2026-12-22"
+  },
+  "/konu-anlatimi/1/": {
+   "iz": "c26ea1bc8df7641282a2a9be8bc3b6f5",
+   "tarih": "2026-12-25"
+  },
+  "/konu-anlatimi/2/": {
+   "iz": "cf396b8fb40560301516109cb643037c",
+   "tarih": "2026-12-28"
+  },
+  "/konu-anlatimi/3/": {
+   "iz": "5fe5fb5bb30594b0230deda7dc8bd3e5",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/4/": {
+   "iz": "97b75bdf8d27941be4d8462491c43192",
+   "tarih": "2026-12-25"
+  },
+  "/defter-notlari/": {
+   "iz": "447b7793d055fd84fbc4c8cde2533d1b",
+   "tarih": "2026-12-22"
+  },
+  "/defter-notlari/1/": {
+   "iz": "80293780dc4e11cb5a39ca0b5d60edd8",
+   "tarih": "2026-12-25"
+  },
+  "/defter-notlari/2/": {
+   "iz": "8169570e5baa9614413c5506f752e714",
+   "tarih": "2026-12-28"
+  },
+  "/defter-notlari/3/": {
+   "iz": "0b5982d9c97060fe7524a204af77bf72",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/4/": {
+   "iz": "7f285208a3f5ffe9a4f2bab707fadeb4",
+   "tarih": "2026-12-25"
+  },
+  "/etkinlik-kagitlari/": {
+   "iz": "0da92214364e267a759b9fe350a2bbfc",
+   "tarih": "2026-12-22"
+  },
+  "/etkinlik-kagitlari/1/": {
+   "iz": "9d9123fd7c3919a0161fcdab4efafd77",
+   "tarih": "2026-12-25"
+  },
+  "/etkinlik-kagitlari/2/": {
+   "iz": "bf638c2824fd68692425244a075f6de8",
+   "tarih": "2026-12-28"
+  },
+  "/etkinlik-kagitlari/3/": {
+   "iz": "b41921530f86a9a13526a3ae5118baa0",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/4/": {
+   "iz": "736fbdc107b262cb5e8aaa79507092e9",
+   "tarih": "2026-12-25"
+  },
+  "/yeni-nesil-sorular/": {
+   "iz": "9818c27f9b0d61379d1abde7275e5485",
+   "tarih": "2026-12-22"
+  },
+  "/yeni-nesil-sorular/1/": {
+   "iz": "15f2618657c6113f0f98933d98af12f4",
+   "tarih": "2026-12-25"
+  },
+  "/yeni-nesil-sorular/2/": {
+   "iz": "ab635ebe7958188fa5593324616d3946",
+   "tarih": "2026-12-28"
+  },
+  "/yeni-nesil-sorular/3/": {
+   "iz": "9d3763f09ad27d888ab930fab44efeae",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/4/": {
+   "iz": "62e3f137198b72bc3120f18765f3afea",
+   "tarih": "2026-12-25"
+  },
+  "/yaprak-testler/": {
+   "iz": "f4df302234f6283151ab92035c6d8e9a",
+   "tarih": "2026-12-22"
+  },
+  "/yaprak-testler/1/": {
+   "iz": "88693e952bb32bcddcdcab50a1252a11",
+   "tarih": "2026-12-25"
+  },
+  "/yaprak-testler/2/": {
+   "iz": "2b97b02f50bf87f6f4ccef5703df461d",
+   "tarih": "2026-12-28"
+  },
+  "/yaprak-testler/3/": {
+   "iz": "91bbfe703cb88d82bb372b1b91e5c38c",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/4/": {
+   "iz": "1e5852d16d2d13d63078d187e2e793e6",
+   "tarih": "2026-12-25"
+  },
+  "/cevap-anahtarlari/": {
+   "iz": "e7dafcd09cf9ae992cc032f48d2d8183",
+   "tarih": "2026-12-28"
+  },
+  "/ogretmenler/": {
+   "iz": "1ae6467c09c48f3e3ec31665a60f7033",
+   "tarih": "2026-12-22"
+  },
+  "/ogrenciler/": {
+   "iz": "f273e8e3a66e374fe00999c3e6e9b4f0",
+   "tarih": "2026-12-25"
+  },
+  "/sinif/1/": {
+   "iz": "86e948fc5cf6cb909ac6e79d4d6db083",
+   "tarih": "2026-12-25"
+  },
+  "/sinif/2/": {
+   "iz": "0e61415d11f00e9398b8f8b4c0c4dfa0",
+   "tarih": "2026-12-25"
+  },
+  "/sinif/3/": {
+   "iz": "7498f20d07c268ee95e5a3300f14c2e2",
+   "tarih": "2026-12-25"
+  },
+  "/sinif/4/": {
+   "iz": "422fbb71ad1b0e978597afdbe5e69974",
+   "tarih": "2026-12-25"
+  },
+  "/ogretmenler/haftalik-ders-defteri/": {
+   "iz": "3f9e107066cfe9d96c82af4a8075ec55",
+   "tarih": "2026-12-22"
+  },
+  "/ogretmenler/gunluk-planlar/": {
+   "iz": "2911b94c422ba2f97925a36cd0b5c06a",
+   "tarih": "2026-12-22"
+  },
+  "/ogretmenler/yillik-planlar/": {
+   "iz": "549b91bb5fb03f2d86fda960235996a1",
+   "tarih": "2026-12-22"
+  },
+  "/ogretmenler/belirli-gun-ve-haftalar/": {
+   "iz": "43334843114883197799632880e552cc",
+   "tarih": "2026-12-22"
+  },
+  "/ogrenciler/boyama-sayfalari/": {
+   "iz": "33a950433bfc59d1c431c43a85545593",
+   "tarih": "2026-12-22"
+  },
+  "/ogrenciler/oyunlar/": {
+   "iz": "06ed612f7cb302a420d711a2aab1dfe1",
+   "tarih": "2026-12-25"
+  },
+  "/hakkimizda/": {
+   "iz": "a6e4ed20fe6ca3d1ba46fd4dac9f095a",
+   "tarih": "2026-12-22"
+  },
+  "/iletisim/": {
+   "iz": "81f2b23295e73c3f361649bc4347cf8e",
+   "tarih": "2026-12-25"
+  },
+  "/kullanim-kosullari/": {
+   "iz": "8e0e6648b4bc41eb40f309b289d65437",
+   "tarih": "2026-12-22"
+  },
+  "/gizlilik/": {
+   "iz": "c54c6d40f0c84835355b37c700f34ea9",
+   "tarih": "2026-12-25"
+  },
+  "/cerezler/": {
+   "iz": "218001f90f52b6a00293012136fc32d6",
+   "tarih": "2026-12-22"
+  },
+  "/konu-anlatimi/3/3-mat-paralar-konu-anlatimi/": {
+   "iz": "97a7a1812f80d2282811f4da7ee251d9",
+   "tarih": "2026-12-26"
+  },
+  "/defter-notlari/3/3-mat-paralar-defter-notu/": {
+   "iz": "d432e5d45d241acd964b1c64e46adf7a",
+   "tarih": "2026-12-26"
+  },
+  "/etkinlik-kagitlari/3/3-mat-paralar-etkinlik-kagitlari/": {
+   "iz": "43332cf822cf7a1a1092cc9258cef911",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-mat-paralar-yaprak-test/": {
+   "iz": "55d6090d2a18092e9c7311d2517009b8",
+   "tarih": "2026-12-26"
+  },
+  "/yeni-nesil-sorular/3/3-mat-paralar-yeni-nesil-sorular/": {
+   "iz": "a2c04a03daf08a24ced05b4f32b8b9b0",
+   "tarih": "2026-12-26"
+  },
+  "/konu-anlatimi/3/3-fen-maddenin-halleri-konu-anlatimi/": {
+   "iz": "6e7fb27847a0d33b94cc9111518d2f20",
+   "tarih": "2026-12-26"
+  },
+  "/defter-notlari/3/3-fen-maddenin-halleri-defter-notu/": {
+   "iz": "a4c89a3a561b69be05c7c2290964409f",
+   "tarih": "2026-12-26"
+  },
+  "/etkinlik-kagitlari/3/3-fen-maddenin-halleri-etkinlik-kagitlari/": {
+   "iz": "cc4f6430d1dc5145c373096578e9f315",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-fen-maddenin-halleri-yaprak-test/": {
+   "iz": "520dc279d49f30734a19d1864f614e3f",
+   "tarih": "2026-12-26"
+  },
+  "/yeni-nesil-sorular/3/3-fen-maddenin-halleri-yeni-nesil-sorular/": {
+   "iz": "848c0a23ef8aecc257b796441b60bf7c",
+   "tarih": "2026-12-26"
+  },
+  "/konu-anlatimi/3/3-fen-karisimlar-konu-anlatimi/": {
+   "iz": "d1d1f03464a1314598a3fbc178ad1907",
+   "tarih": "2026-12-26"
+  },
+  "/defter-notlari/3/3-fen-karisimlar-defter-notu/": {
+   "iz": "107052a63a6fb1231d0c52e7a90b2580",
+   "tarih": "2026-12-26"
+  },
+  "/etkinlik-kagitlari/3/3-fen-karisimlar-etkinlik-kagitlari/": {
+   "iz": "db8596f846c3e216b3316638ab148912",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-fen-karisimlar-yaprak-test/": {
+   "iz": "93260ff05a483824417b21d4994b1ef4",
+   "tarih": "2026-12-26"
+  },
+  "/yeni-nesil-sorular/3/3-fen-karisimlar-yeni-nesil-sorular/": {
+   "iz": "a1c45075fa7d83002ce572f9da9d5824",
+   "tarih": "2026-12-26"
+  },
+  "/konu-anlatimi/3/3-mat-uzunluk-ve-kutle-konu-anlatimi/": {
+   "iz": "716042db53e7cfdb59bfe596410212c4",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-mat-uzunluk-ve-kutle-defter-notu/": {
+   "iz": "d864bd4879b9adb034e57431a6458164",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-mat-uzunluk-ve-kutle-etkinlik-kagitlari/": {
+   "iz": "b8e5ecb5111364170d9a1555c5a2aee9",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-mat-uzunluk-ve-kutle-yaprak-test/": {
+   "iz": "5e75bdcb1c7745c0be2734f684d3b55a",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-mat-uzunluk-ve-kutle-yeni-nesil-sorular/": {
+   "iz": "c0023b46657eec7241ec9967c0bf5da7",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-mat-olus-sureleri-konu-anlatimi/": {
+   "iz": "f43ccdb7d69150795e415dc622dd6b99",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-mat-olus-sureleri-defter-notu/": {
+   "iz": "0f7b6063f395f12bf9c4f8e6a1bb5934",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-mat-olus-sureleri-etkinlik-kagitlari/": {
+   "iz": "64d552ffec7b0f99e2c047087360b1a4",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-mat-olus-sureleri-yaprak-test/": {
+   "iz": "29e2d42371271bd7d7cfe67747572d89",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-mat-olus-sureleri-yeni-nesil-sorular/": {
+   "iz": "bccbfdcad67970a55b4ad26f9200178a",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-mat-analog-dijital-saatler-konu-anlatimi/": {
+   "iz": "3806f75b47c973ab32bb942f6f3856ed",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-mat-analog-dijital-saatler-defter-notu/": {
+   "iz": "8cb4d9957603cb7371867f230a468304",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-mat-analog-dijital-saatler-etkinlik-kagitlari/": {
+   "iz": "82d78b8887a3e03e2947f840757f32da",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-mat-analog-dijital-saatler-yaprak-test/": {
+   "iz": "a8337be722a311beeaa1a97a07e06ed4",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-mat-analog-dijital-saatler-yeni-nesil-sorular/": {
+   "iz": "c1016ce0ff61e92c59fc3c206ebf023c",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-mat-zaman-olcu-birimleri-konu-anlatimi/": {
+   "iz": "2d505e010cd4d5bd7ca18874a13bec79",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-mat-zaman-olcu-birimleri-defter-notu/": {
+   "iz": "1a61038b55d230af326d0027deec41f1",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-mat-zaman-olcu-birimleri-etkinlik-kagitlari/": {
+   "iz": "90b9340be2c7a0dae8fb603741f34f91",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-mat-zaman-olcu-birimleri-yaprak-test/": {
+   "iz": "f7d28e544c606f70f140272258cef914",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-mat-zaman-olcu-birimleri-yeni-nesil-sorular/": {
+   "iz": "700c6b4f9b77cec94753896407518d14",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-fen-kayaclar-madenler-konu-anlatimi/": {
+   "iz": "0f32f4b65d165abfccbc076b32d8b98d",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-fen-kayaclar-madenler-defter-notu/": {
+   "iz": "264b59ebd3d5efcfeab06545a305fa21",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-fen-kayaclar-madenler-etkinlik-kagitlari/": {
+   "iz": "7594895468f602bb515c016ebc9a089a",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-fen-kayaclar-madenler-yaprak-test/": {
+   "iz": "98d0723f9d004c31f0c9916ea7c29c77",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-fen-kayaclar-madenler-yeni-nesil-sorular/": {
+   "iz": "63fe642b0aa7de5d3701cb014fbe96be",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-fen-fosil-olusumu-konu-anlatimi/": {
+   "iz": "aa06ed2768c990da8d476083be2eb8a1",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-fen-fosil-olusumu-defter-notu/": {
+   "iz": "8addac38c40b435e03738474957810f2",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-fen-fosil-olusumu-etkinlik-kagitlari/": {
+   "iz": "c7a8498dfb6bc302ea027d4deff8b7a6",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-fen-fosil-olusumu-yaprak-test/": {
+   "iz": "2f2567437c128d70684a380e86df4c61",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-fen-fosil-olusumu-yeni-nesil-sorular/": {
+   "iz": "1e0a06ba4762004b4f6ccf1a7fcb79dd",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-hayat-aile-ve-toplum-konu-anlatimi/": {
+   "iz": "b991f90a6194c65ea1bd8c248b187a23",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-hayat-aile-ve-toplum-defter-notu/": {
+   "iz": "6cc1a7781b5e1f0feafc060aaa4d9aff",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-hayat-aile-ve-toplum-etkinlik-kagitlari/": {
+   "iz": "b2b18f6c22bb5f2ad0e1cbd134f55086",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-hayat-aile-ve-toplum-yaprak-test/": {
+   "iz": "daa666789c2e35d69e89dc05d53bf0fe",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-hayat-aile-ve-toplum-yeni-nesil-sorular/": {
+   "iz": "5785918369a9a6a9e78e8a4c45ffd3bc",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/3/3-fen-atiklar-konu-anlatimi/": {
+   "iz": "d180cb019bdd9403ee9c3dbeac7649bd",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/3/3-fen-atiklar-defter-notu/": {
+   "iz": "57b81ae6594b3cc19669038014650ec7",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/3/3-fen-atiklar-etkinlik-kagitlari/": {
+   "iz": "d64651064af0d5427ad433581e94bcbc",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/3/3-fen-atiklar-yaprak-test/": {
+   "iz": "b1f78ba8f212da6837df30cfff9a72fd",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/3/3-fen-atiklar-yeni-nesil-sorular/": {
+   "iz": "279a42de9c51f1ddbeb52b1a04129ab3",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/2/2-hayat-zaman-yonetimi-konu-anlatimi/": {
+   "iz": "097202325a556a612766a4b237a8a049",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/2/2-hayat-zaman-yonetimi-defter-notu/": {
+   "iz": "c0bf83fb78884c8588bd45b2357f1445",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/2/2-hayat-zaman-yonetimi-etkinlik-kagitlari/": {
+   "iz": "91019cb8989807cdd15c4f970e227159",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/2/2-hayat-zaman-yonetimi-yaprak-test/": {
+   "iz": "b2187d44975cd5a7a54c996da61885f7",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/2/2-hayat-zaman-yonetimi-yeni-nesil-sorular/": {
+   "iz": "066e3fd2fc87bc136735e2f79ea866d5",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/2/2-hayat-nezaket-kurallari-konu-anlatimi/": {
+   "iz": "e1701cd45e1d3857ceb4f3321705c2a2",
+   "tarih": "2026-12-27"
+  },
+  "/defter-notlari/2/2-hayat-nezaket-kurallari-defter-notu/": {
+   "iz": "f65479ea3f2951f6db7eeb24f3f76024",
+   "tarih": "2026-12-27"
+  },
+  "/etkinlik-kagitlari/2/2-hayat-nezaket-kurallari-etkinlik-kagitlari/": {
+   "iz": "f98ddf6a1f6d206832342e938cb79e81",
+   "tarih": "2026-12-27"
+  },
+  "/yaprak-testler/2/2-hayat-nezaket-kurallari-yaprak-test/": {
+   "iz": "53abeb0e64af0902fb41c12b6c4767cb",
+   "tarih": "2026-12-27"
+  },
+  "/yeni-nesil-sorular/2/2-hayat-nezaket-kurallari-yeni-nesil-sorular/": {
+   "iz": "4a11da9f97531bd4188aa3dbad9d5689",
+   "tarih": "2026-12-27"
+  },
+  "/konu-anlatimi/2/2-hayat-gorev-ve-sorumluluklar-konu-anlatimi/": {
+   "iz": "8269d944bc6af5d6ebee5d02dbd941cd",
+   "tarih": "2026-12-28"
+  },
+  "/defter-notlari/2/2-hayat-gorev-ve-sorumluluklar-defter-notu/": {
+   "iz": "4c224698ae80a5a9f827a89d4319f6de",
+   "tarih": "2026-12-28"
+  },
+  "/etkinlik-kagitlari/2/2-hayat-gorev-ve-sorumluluklar-etkinlik-kagitlari/": {
+   "iz": "fe32d7b8045885a48efee4d27d2c7e4d",
+   "tarih": "2026-12-28"
+  },
+  "/yaprak-testler/2/2-hayat-gorev-ve-sorumluluklar-yaprak-test/": {
+   "iz": "6e1fada209062b6078d769b1a531fa6b",
+   "tarih": "2026-12-28"
+  },
+  "/yeni-nesil-sorular/2/2-hayat-gorev-ve-sorumluluklar-yeni-nesil-sorular/": {
+   "iz": "d9d5247977bdd8581f40cba14439ba99",
+   "tarih": "2026-12-28"
+  }
+ }
+}
