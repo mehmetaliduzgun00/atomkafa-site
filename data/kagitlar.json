@@ -70,6 +70,13 @@
       "sinif": 3,
       "ders": "Fen Bilimleri",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-hayat-aile-ve-toplum",
+      "konu": "Aile ve Toplum",
+      "sinif": 3,
+      "ders": "Hayat Bilgisi",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }

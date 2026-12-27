@@ -1074,6 +1074,115 @@
           ]
         }
       ]
+    },
+    "3-hayat-aile-ve-toplum": {
+      "kisa": "Aile, toplumun en küçük birimidir. Pek çok aile bir araya gelerek toplumu oluşturur. Aile ve toplum birbirini etkiler: Güçlü aileler güçlü bir toplum oluşturur.",
+      "bolumler": [
+        {
+          "baslik": "Aile Nedir?",
+          "yazi": [
+            "Aralarında kan bağı, evlilik bağı ya da evlat edinme yoluyla bağ bulunan, birlikte yaşayan insanlardan oluşan topluluğa aile denir. Aile, toplumun en küçük birimidir.",
+            "Aile üyeleri birbirine sevgi, saygı ve güvenle bağlıdır. Birbirleriyle konuşur, ev işlerini paylaşır, kurallara uyar ve sorunlarını birlikte çözer. İlk değerlerimizi ailemizden öğreniriz."
+          ]
+        },
+        {
+          "baslik": "Toplum Nedir?",
+          "yazi": [
+            "Aynı yerde yaşayan, birbiriyle iletişim kuran, ortak kurallara uyan ve yardımlaşan insanların oluşturduğu topluluğa toplum denir. Ailemiz, akrabalarımız, komşularımız ve ülkemizdeki insanlar toplumun parçasıdır."
+          ]
+        },
+        {
+          "baslik": "Toplumun Özellikleri",
+          "kartlar": [
+            {
+              "ad": "Kurallar Vardır",
+              "gorsel": "aile-ve-toplum-trafik.jpg",
+              "alt": "Yaya geçidinden geçen insanlar",
+              "yazi": "Kurallar düzeni sağlar. Yaya geçidini kullanmak toplumsal bir kuraldır.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Gelenekler Vardır",
+              "gorsel": "aile-ve-toplum-bayram.jpg",
+              "alt": "Fıstıklı bayram tatlısı",
+              "yazi": "Bayramda büyükleri ziyaret etmek ortak geleneğimizdir.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Farklı Meslekler Vardır",
+              "gorsel": "aile-ve-toplum-meslek.jpg",
+              "alt": "İtfaiye aracının önünde iki itfaiyeci",
+              "yazi": "İnsanların ilgi ve yetenekleri farklıdır, bu yüzden meslekleri de farklıdır.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Sürekli Değişir",
+              "gorsel": "aile-ve-toplum-haberlesme.jpg",
+              "alt": "Eski bir çevirmeli telefon",
+              "yazi": "Eskiden mektup yazılırdı, bugün görüntülü konuşuluyor.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Aile ile Toplum Arasındaki İlişki",
+          "kartlar": [
+            {
+              "ad": "İsraf Etmemek",
+              "gorsel": "aile-ve-toplum-su.jpg",
+              "alt": "Muslukta yıkanan tabak",
+              "yazi": "Suyu ve elektriği gereği kadar kullanan aile, ülke kaynaklarını korur.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Vergi Ödemek",
+              "gorsel": "aile-ve-toplum-vergi.jpg",
+              "alt": "Elde tutulan alışveriş fişi",
+              "yazi": "Vergilerle okul, hastane, yol ve park yapılır.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Komşuluk",
+              "gorsel": "aile-ve-toplum-komsuluk.jpg",
+              "alt": "Bahçede sohbet eden iki komşu",
+              "yazi": "Komşular zor günde birbirine destek olur.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Aile topluma nasıl katkı sağlar?",
+              "cevap": "İsraf etmez, vergisini öder, kurallara uyar, gönüllü çalışmalara katılır ve çocuklarına değerleri öğretir."
+            },
+            {
+              "soru": "Toplum aileye nasıl destek olur?",
+              "cevap": "Okul eğitim, hastane sağlık hizmeti verir. Belediye çöpleri toplar, itfaiye ve polis güvenliğimizi sağlar."
+            },
+            {
+              "soru": "Ailede ve toplumda ortak olan nedir?",
+              "cevap": "İletişim, yardımlaşma, kurallar, sevgi ve saygı ikisinde de vardır."
+            },
+            {
+              "soru": "Kurallara uyulmazsa ne olur?",
+              "cevap": "Düzen bozulur, insanlar arasında tartışma çıkar ve zarar görenler olabilir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Defne'nin albümüyle ilerleyen konu anlatımı",
+            "Ailenin sekiz özelliği ve örnekleri",
+            "Toplumun özellikleri ve kurumları",
+            "Aileden topluma, toplumdan aileye ilişkiler",
+            "Çözümlü örnekler ve “Sen ne dersin?” soruları",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }

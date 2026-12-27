@@ -630,6 +630,69 @@
       "tarih": "2026-12-27",
       "unite": 4,
       "konu": "Atıkların Ayrıştırılması"
+    },
+    {
+      "ad": "Aile ve Toplum",
+      "aranan": "Ailem ve Toplum",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Hayat Bilgisi",
+      "ozet": "3-hayat-aile-ve-toplum",
+      "dosya": "3-hayat-aile-ve-toplum-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Aile ve Toplum"
+    },
+    {
+      "ad": "Aile ve Toplum",
+      "aranan": "Ailem ve Toplum",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Hayat Bilgisi",
+      "ozet": "3-hayat-aile-ve-toplum",
+      "dosya": "3-hayat-aile-ve-toplum-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Aile ve Toplum"
+    },
+    {
+      "ad": "Aile ve Toplum",
+      "aranan": "Ailem ve Toplum",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Hayat Bilgisi",
+      "ozet": "3-hayat-aile-ve-toplum",
+      "dosya": "3-hayat-aile-ve-toplum-etkinlik-kagitlari.pdf",
+      "cevap": "3-hayat-aile-ve-toplum-e",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Aile ve Toplum"
+    },
+    {
+      "ad": "Aile ve Toplum",
+      "aranan": "Ailem ve Toplum",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Hayat Bilgisi",
+      "ozet": "3-hayat-aile-ve-toplum",
+      "dosya": "3-hayat-aile-ve-toplum-yaprak-test.pdf",
+      "cevap": "3-hayat-aile-ve-toplum-t",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Aile ve Toplum"
+    },
+    {
+      "ad": "Aile ve Toplum",
+      "aranan": "Ailem ve Toplum",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Hayat Bilgisi",
+      "ozet": "3-hayat-aile-ve-toplum",
+      "dosya": "3-hayat-aile-ve-toplum-yeni-nesil-sorular.pdf",
+      "cevap": "3-hayat-aile-ve-toplum-n",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Aile ve Toplum"
     }
   ]
 }
