@@ -718,7 +718,7 @@
               "yazi": "Uzun süreleri anlatırız.",
               "maddeler": [
                 "1 ay yaklaşık 30 gün, yaklaşık 4 haftadır.",
-                "1 yıl 12 ay, 52 hafta, 365 gündür.",
+                "1 yıl 12 ay ya da 365 gündür. 1 yılda 52 hafta vardır.",
                 "Bir yılda dört mevsim, her mevsimde 3 ay vardır."
               ],
               "ornek": "yaşımız, mevsimler",
@@ -753,7 +753,7 @@
             },
             {
               "soru": "1 yıl neden 48 hafta değildir?",
-              "cevap": "Şubat dışındaki aylar 4 haftadan 2 ya da 3 gün uzundur. Bu yüzden 1 yıl 52 haftadır."
+              "cevap": "Şubat dışındaki aylar 4 haftadan 2 ya da 3 gün uzundur. Bu yüzden 1 yılda 48 değil, 52 hafta vardır."
             },
             {
               "soru": "Hangi aylar 31 gün sürer?",
