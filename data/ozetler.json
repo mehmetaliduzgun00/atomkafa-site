@@ -774,6 +774,98 @@
           ]
         }
       ]
+    },
+    "3-fen-kayaclar-madenler": {
+      "kisa": "Kayaçlar yer kabuğunu oluşturan katı, doğal yapılardır. Kayaçların içinde mineraller bulunur. Ekonomik değeri olan kayaç ve minerallere maden denir. Mermer, kömür, bor, altın, bakır ve demir birer madendir.",
+      "bolumler": [
+        {
+          "baslik": "Kayaç, Mineral ve Maden Nedir?",
+          "kartlar": [
+            {
+              "ad": "Kayaç",
+              "gorsel": "kayaclar-madenler-kayac.jpg",
+              "alt": "Pembe benekli granit",
+              "yazi": "Yer kabuğunu oluşturan katı, doğal yapıdır.",
+              "maddeler": [
+                "Bir ya da birden fazla mineralden oluşur.",
+                "Rengi, parlaklığı, sertliği ve dokusu farklı olabilir."
+              ],
+              "ornek": "granit, mermer, bazalt, kömür",
+              "renk": "mor"
+            },
+            {
+              "ad": "Mineral",
+              "gorsel": "kayaclar-madenler-mineral.jpg",
+              "alt": "Beyaz kuvars kristali",
+              "yazi": "Kayaçların yapısında bulunan doğal, katı maddedir.",
+              "maddeler": [
+                "Kayaçlara renk, parlaklık ve sertlik kazandırır.",
+                "Doğada binlerce çeşidi vardır."
+              ],
+              "ornek": "kuvars, mika, bor, kaya tuzu",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Maden",
+              "gorsel": "kayaclar-madenler-maden.jpg",
+              "alt": "Doğadaki hâliyle altın",
+              "yazi": "Ekonomik değeri olan kayaç ya da mineraldir.",
+              "maddeler": [
+                "İnsanların işine yarar, alınıp satılır.",
+                "Yer kabuğunda sınırlı miktarda bulunur."
+              ],
+              "ornek": "altın, bakır, demir, bor, mermer",
+              "renk": "turuncu"
+            }
+          ]
+        },
+        {
+          "baslik": "Madenler Nerelerde Kullanılır?",
+          "yazi": [
+            "Kömür ısınmada ve elektrik üretiminde, mermer tezgâh ve merdiven yapımında, bakır kablo ve tencerede kullanılır. Demirden bina, köprü ve araba yapılır. Bor cam, deterjan ve pil yapımında işe yarar.",
+            "Dünyadaki borun yarısından fazlası ülkemizdedir. Bor Eskişehir'de, taş kömürü Zonguldak'ta, bakır Artvin'de çıkarılır."
+          ]
+        },
+        {
+          "baslik": "Bir Madenin Yolculuğu",
+          "yazi": [
+            "Yer bilimciler madenin yerini bulur. Maden, ocaktan çıkarılır ve kamyonlarla fabrikaya taşınır. Fabrikada temizlenir, eritilir ve şekil verilir. Bir maddenin işlenmemiş hâline ham madde denir.",
+            "Madenler çok uzun sürede oluşur ve bir gün bitebilir. Bu yüzden eski metal eşyaları, pilleri ve kabloları geri dönüşüme veririz."
+          ]
+        },
+        {
+          "baslik": "En Çok Karıştırılanlar",
+          "sorular": [
+            {
+              "soru": "Her kayaç maden midir?",
+              "cevap": "Hayır. Yol kenarındaki sıradan taş bir kayaçtır ama ekonomik değeri olmadığı için maden değildir."
+            },
+            {
+              "soru": "Mermer kayaç mı, maden mi?",
+              "cevap": "İkisi de. Mermer bir kayaçtır, ekonomik değeri olduğu için aynı zamanda madendir."
+            },
+            {
+              "soru": "Bor kayaç mıdır?",
+              "cevap": "Hayır, bor bir mineraldir. Ekonomik değeri olduğu için aynı zamanda madendir."
+            },
+            {
+              "soru": "Taşların renkleri neden farklıdır?",
+              "cevap": "İçlerindeki mineraller farklı olduğu için."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Yer kabuğu, kayaç, mineral ve maden kavramları",
+            "Sekiz madenin fotoğrafı, özellikleri ve kullanıldığı yerler",
+            "Türkiye maden haritası",
+            "Bir madenin ocaktan evimize yolculuğu",
+            "Bilgilerden çıkarım yapma örnekleri",
+            "Kavram haritası ve “Sıra sende” soruları"
+          ]
+        }
+      ]
     }
   }
 }

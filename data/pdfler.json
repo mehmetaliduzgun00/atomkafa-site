@@ -441,6 +441,69 @@
       "tarih": "2026-12-27",
       "unite": 2,
       "konu": "Zaman Ölçü Birimleri"
+    },
+    {
+      "ad": "Kayaçlar, Madenler ve Mineraller",
+      "aranan": "Kayaçlar ve Madenler",
+      "sinif": 3,
+      "tur": "konu-anlatimi",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-kayaclar-madenler",
+      "dosya": "3-fen-kayaclar-madenler-konu-anlatimi.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Kayaçlar, Madenler ve Mineraller"
+    },
+    {
+      "ad": "Kayaçlar, Madenler ve Mineraller",
+      "aranan": "Kayaçlar ve Madenler",
+      "sinif": 3,
+      "tur": "defter-notu",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-kayaclar-madenler",
+      "dosya": "3-fen-kayaclar-madenler-defter-notu.pdf",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Kayaçlar, Madenler ve Mineraller"
+    },
+    {
+      "ad": "Kayaçlar, Madenler ve Mineraller",
+      "aranan": "Kayaçlar ve Madenler",
+      "sinif": 3,
+      "tur": "etkinlik",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-kayaclar-madenler",
+      "dosya": "3-fen-kayaclar-madenler-etkinlik-kagitlari.pdf",
+      "cevap": "3-fen-kayaclar-madenler-e",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Kayaçlar, Madenler ve Mineraller"
+    },
+    {
+      "ad": "Kayaçlar, Madenler ve Mineraller",
+      "aranan": "Kayaçlar ve Madenler",
+      "sinif": 3,
+      "tur": "yaprak-test",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-kayaclar-madenler",
+      "dosya": "3-fen-kayaclar-madenler-yaprak-test.pdf",
+      "cevap": "3-fen-kayaclar-madenler-t",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Kayaçlar, Madenler ve Mineraller"
+    },
+    {
+      "ad": "Kayaçlar, Madenler ve Mineraller",
+      "aranan": "Kayaçlar ve Madenler",
+      "sinif": 3,
+      "tur": "yeni-nesil",
+      "ders": "Fen Bilimleri",
+      "ozet": "3-fen-kayaclar-madenler",
+      "dosya": "3-fen-kayaclar-madenler-yeni-nesil-sorular.pdf",
+      "cevap": "3-fen-kayaclar-madenler-n",
+      "tarih": "2026-12-27",
+      "unite": 3,
+      "konu": "Kayaçlar, Madenler ve Mineraller"
     }
   ]
 }

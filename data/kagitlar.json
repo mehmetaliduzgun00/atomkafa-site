@@ -49,6 +49,13 @@
       "sinif": 3,
       "ders": "Matematik",
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "3-fen-kayaclar-madenler",
+      "konu": "Kayaçlar, Madenler ve Mineraller",
+      "sinif": 3,
+      "ders": "Fen Bilimleri",
+      "yapraklar": { "e": 5, "t": 5, "n": 5 }
     }
   ]
 }
