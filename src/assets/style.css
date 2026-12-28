@@ -1399,7 +1399,7 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 .py-yerler i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; transition: transform .2s ease; }
 .py-yerler a:hover i, .py-yerler button:hover i { transform: translateY(-3px); }
 .py-yerler svg { width: 30px; height: 30px; }
-.py-whatsapp { background: #25D366; }
+.py-whatsapp { background: #25D366; color: #fff; }
 .py-facebook { background: #1877F2; color: #fff; }
 .py-telegram { background: #26A5E4; color: #fff; }
 .py-eposta { background: #FFE3C4; }
