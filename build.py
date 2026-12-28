@@ -24,6 +24,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from urllib.parse import urlencode
 
 import qrcode
@@ -589,14 +590,14 @@ def magaza_sayfasi():
         yaz(f"urunlerimiz/{n}/index.html", sayfa(f"urunlerimiz/{n}/index.html", f"{n}. Sınıf Kitapları", govde, aktif="urun"))
 
 
-def pdf_karti(dosya, sayfalar, baslik, tam_ad, k, sinif=""):
+def pdf_karti(dosya, sayfalar, baslik, tam_ad, k, sinif="", ek_dugme=""):
     """Ön izlenen, yazdırılan ve indirilen tek PDF. tam_ad ön izlemenin başlığında görünür."""
     pdf = e(f"{k}pdf/{dosya}")
     return f"""<article class="pdf-kart{sinif}" data-ad="{e(tam_ad)}" data-pdf="{pdf}" data-sayfalar="{e(json.dumps([k + g for g in sayfalar]))}">
 <a class="pk-kapak" href="{pdf}" data-onizle aria-label="{e(tam_ad)}: ön izle"><img src="{k}{e(pdf_kapagi(dosya, sayfalar[0]))}" alt="" width="400" height="566" loading="lazy"><span aria-hidden="true">🔍</span></a>
 <div class="pk-yazi"><h2 class="pk-ad">{e(baslik)}</h2>
 <div class="pk-bilgi"><span>{len(sayfalar)} sayfa</span><span class="pdf-rozet pdf-ucretsiz">Ücretsiz</span></div></div>
-<div class="pk-dugmeler"><a class="pk-dugme" href="{pdf}" data-onizle>👁️ Ön İzle</a><a class="pk-dugme" href="{pdf}" data-yazdir>🖨️ Yazdır</a><a class="pk-dugme pk-ana" href="{pdf}" download>⬇️ İndir</a></div></article>"""
+<div class="pk-dugmeler"><a class="pk-dugme" href="{pdf}" data-onizle>👁️ Ön İzle</a><a class="pk-dugme" href="{pdf}" data-yazdir>🖨️ Yazdır</a><a class="pk-dugme pk-ana" href="{pdf}" download>⬇️ İndir</a>{ek_dugme}</div></article>"""
 
 
 def konu_satiri(adres, ad, alt, kapak=""):
@@ -669,10 +670,49 @@ def konu_ozeti(d, k):
     return f'<section class="ozet" id="ozet"><div class="kapsayici">{ic}</div></section>'
 
 
+def simge(yol, cizgi=False):
+    bicim = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"' if cizgi else 'fill="currentColor"'
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true" {bicim}>{yol}</svg>'
+
+
+PAYLAS_SIMGE = {
+    "paylas": simge('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/>', cizgi=True),
+    "whatsapp": simge('<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>'),
+    "facebook": simge('<path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/>'),
+    "telegram": simge('<path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>'),
+    "eposta": simge('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>', cizgi=True),
+    "link": simge('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>', cizgi=True),
+    "instagram": simge('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/>', cizgi=True),
+}
+
+
+def paylas(d, yol):
+    """Paylaş düğmesi ve açılan pencere (paylas.js). Sayfanın bağlantısı gider, PDF'nin değil."""
+    ad = f"{d.get('aranan') or d['ad']} – {int(d['sinif'])}. Sınıf {TUR_TEKIL[d['tur']]} (PDF)"
+    adres = f"{BASE_URL}/{yol.removesuffix('index.html')}"
+    q = lambda x: quote(x, safe="")
+    mesaj = f"{ad}\nÜcretsiz ön izle, yazdır, indir:\n{adres}"
+    yerler = "".join(
+        f'<a href="{e(link)}"{"" if link.startswith("mailto:") else chr(32) + "target=_blank rel=noopener"}><i class="py-{tur}">{PAYLAS_SIMGE[tur]}</i>{yazi}</a>'
+        for tur, yazi, link in (
+            ("whatsapp", "WhatsApp", f"https://wa.me/?text={q(mesaj)}"),
+            ("facebook", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={q(adres)}"),
+            ("eposta", "E-posta", f"mailto:?subject={q(ad)}&body={q(mesaj)}"),
+            ("telegram", "Telegram", f"https://t.me/share/url?url={q(adres)}&text={q(ad)}")))
+    dugme = f'<button type="button" class="pk-dugme pk-paylas" data-paylas="{e(ad)}" data-adres="{e(adres)}" hidden>{PAYLAS_SIMGE["paylas"]}Paylaş</button>'
+    pencere = f"""<dialog class="py" id="paylas" aria-labelledby="py-baslik"><div class="py-ic">
+<div class="py-ust"><b id="py-baslik">Nerede Paylaşalım?</b><button type="button" class="oi-kapat py-kapat" aria-label="Kapat">✕</button></div>
+<p>{e(ad)}</p>
+<div class="py-yerler">{yerler}<button type="button" data-kopyala><i class="py-link">{PAYLAS_SIMGE["link"]}</i>Linki Kopyala</button><button type="button" data-menu hidden><i class="py-instagram">{PAYLAS_SIMGE["instagram"]}</i>Instagram ve Diğer</button></div>
+<p class="py-durum" role="status"></p></div></dialog>"""
+    return dugme, pencere
+
+
 def konu_sayfasi(d, klasor, tur_adi):
     """Bir konunun sayfası: üstte kâğıdın kendisi, varsa altında cevap anahtarı."""
     k, yol, tur = "../../../", pdf_adresi(d, klasor), TUR_TEKIL[d["tur"]]
     ek = cevap = ""
+    paylas_dugme, paylas_pencere = paylas(d, yol)
     if cevap_var(d):
         dosya, sayfalar = cevap_pdf(d)
     if cevap_var(d) and not d["cevap"].endswith(".pdf"):
@@ -693,10 +733,11 @@ def konu_sayfasi(d, klasor, tur_adi):
 <nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">{int(d['sinif'])}. Sınıf {e(d['ders'])}</a></nav>
 <p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(konu_basligi(d))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
-{pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k)}
+{pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k, ek_dugme=paylas_dugme)}
 {cevap}</div></section>
 {konu_ozeti(d, k)}
-{betik("yazdir.js", k)}{betik("onizleme.js", k)}"""
+{paylas_pencere}
+{betik("yazdir.js", k)}{betik("onizleme.js", k)}{betik("paylas.js", k)}"""
     yaz(yol, sayfa(yol, sekme_basligi(d), govde, aktif=klasor,
                    aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''} PDF. Ücretsiz ön izle, yazdır, indir."))
 

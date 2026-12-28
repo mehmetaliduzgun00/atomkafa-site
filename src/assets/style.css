@@ -1381,3 +1381,30 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 .ozet .pk-dugme { text-decoration: none; }
 @media (max-width: 760px) { .oz-kartlar, .oz-sorular { grid-template-columns: 1fr; } .oz-liste { columns: 1; } .oz-2li img { height: auto; } }
 @media (hover: hover) and (min-width: 1080px) { .mega-ek { transition: min-height .3s ease; } }
+
+/* ============ Konu sayfasında Paylaş düğmesi ve penceresi (paylas.js) ============ */
+.pk-paylas { background: #DCE7F7; border-color: #DCE7F7; }
+.pk-paylas:hover { background: #FFE9CF; border-color: #FFE9CF; }
+.pk-paylas[hidden], .py-yerler [hidden] { display: none; }
+.pk-paylas svg { width: 21px; height: 21px; flex: none; }
+@media (max-width: 600px) { .pk-paylas { grid-column: 1 / -1; } }
+.py { width: min(100%, 440px); max-width: none; max-height: 92dvh; margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--lacivert); }
+.py::backdrop { background: rgba(20, 33, 61, .55); }
+.py-ic { padding: 1.1rem 1.1rem max(1.3rem, env(safe-area-inset-bottom)); }
+.py-ust { display: flex; align-items: center; justify-content: space-between; }
+.py-ust b { font-size: 1.3rem; }
+.py p { margin: .3rem 0 1.1rem; color: var(--gri); line-height: 1.35; }
+.py-yerler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem .4rem; }
+.py-yerler a, .py-yerler button { display: grid; justify-items: center; align-content: start; gap: .4rem; padding: 0; border: 0; background: none; color: var(--lacivert); font: 700 .98rem/1.25 "Andika", sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.py-yerler i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; transition: transform .2s ease; }
+.py-yerler a:hover i, .py-yerler button:hover i { transform: translateY(-3px); }
+.py-yerler svg { width: 30px; height: 30px; }
+.py-whatsapp { background: #25D366; }
+.py-facebook { background: #1877F2; color: #fff; }
+.py-telegram { background: #26A5E4; color: #fff; }
+.py-eposta { background: #FFE3C4; }
+.py-link { background: #DCE7F7; }
+.py-instagram { background: #C13584; color: #fff; }
+.py .py-durum { min-height: 1.35em; margin: .8rem 0 0; text-align: center; font-weight: 700; color: #1f6b3a; overflow-wrap: anywhere; }
+.py-gizli { position: fixed; opacity: 0; pointer-events: none; }
+@media (max-width: 600px) { .py { width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; } }
