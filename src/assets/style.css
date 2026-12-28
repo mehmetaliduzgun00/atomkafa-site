@@ -1179,6 +1179,9 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .pk-dugme:hover { background: #FFE9CF; }
 .pk-ana, .pk-ana:hover { background: var(--turuncu); }
 .pk-dugme[aria-busy="true"] { opacity: .65; cursor: progress; }
+.pk-dugmeler { align-items: start; }
+.pk-sayili { display: grid; align-content: start; gap: .25rem; }
+.pk-sayi { font-size: .85rem; line-height: 1.2; text-align: center; color: var(--gri); }
 @media (max-width: 600px) {
   .pdf-kart { grid-template-columns: 104px 1fr; gap: .9rem 1rem; }
   .pk-ad { font-size: 1.12rem; }
