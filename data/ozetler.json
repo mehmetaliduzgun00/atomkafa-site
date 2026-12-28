@@ -1453,6 +1453,194 @@
           ]
         }
       ]
+    },
+    "3-turkce-yazim": {
+      "kisa": "Bir sözcüğü yazım kılavuzundaki biçiminden farklı yazmaya yazım yanlışı denir. Herkes, yalnız, çünkü ve her şey en çok karıştırılan sözcüklerdendir. Emin olmadığımız sözcüğe yazım kılavuzundan bakarız.",
+      "bolumler": [
+        {
+          "baslik": "Yazım Yanlışı Nedir?",
+          "yazi": [
+            "Bir sözcüğü yazım kılavuzundaki biçiminden farklı yazmaya yazım yanlışı denir. Bazı sözcükleri konuşurken farklı söyleriz, bu yüzden yazarken de karıştırırız.",
+            "Yazım yanlışı anlamı değiştirebilir. “Kahraman” yerine “karaman” yazarsak bir şehrimizin adını yazmış oluruz."
+          ]
+        },
+        {
+          "baslik": "Harfleri Karışan Sözcükler",
+          "kartlar": [
+            {
+              "ad": "Fasulye",
+              "gorsel": "yazimi-karistirilan-sozcukler-fasulye.jpg",
+              "alt": "Yeşil taze fasulyeler",
+              "yazi": "“Fasülye” değil, fasulye yazılır.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Karnabahar",
+              "gorsel": "yazimi-karistirilan-sozcukler-karnabahar.jpg",
+              "alt": "İki elin tuttuğu karnabahar",
+              "yazi": "“Karnıbahar” değil, karnabahar yazılır.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Dinozor",
+              "gorsel": "yazimi-karistirilan-sozcukler-dinozor.jpg",
+              "alt": "Müzede dinozor iskeleti",
+              "yazi": "“Dinazor” değil, dinozor yazılır.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Zürafa",
+              "gorsel": "yazimi-karistirilan-sozcukler-zurafa.jpg",
+              "alt": "Otların arasında duran zürafa",
+              "yazi": "“Zürefa” değil, zürafa yazılır.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Ek Gelince Düşen Harf",
+          "yazi": [
+            "Bazı sözcüklere ünlü harfle başlayan bir ek gelince ikinci ünlü düşer: ağız ağzım, burun burnum, şehir şehrimiz.",
+            "Ek ünsüz harfle başlarsa harf düşmez: burunlar, şehirden."
+          ]
+        },
+        {
+          "baslik": "Ayrı mı, Bitişik mi?",
+          "yazi": [
+            "Her şey, her gün, bir sürü, ya da, üst üste ve hafta sonu ayrı yazılır.",
+            "Herkes, birçok, birkaç, hiçbir ve okuyabilir bitişik yazılır."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Yalnız mı, yanlız mı?",
+              "cevap": "Doğrusu yalnızdır. “Yalın” sözcüğünden gelir; önce l, sonra n yazılır."
+            },
+            {
+              "soru": "Herkes mi, herkez mi?",
+              "cevap": "Doğrusu herkestir. Son harfi s’dir."
+            },
+            {
+              "soru": "Her şey ayrı mı yazılır?",
+              "cevap": "Evet. “Şey” sözcüğü her zaman ayrı yazılır."
+            },
+            {
+              "soru": "Bir sözcüğün yazımından emin değilsek ne yaparız?",
+              "cevap": "Yazım kılavuzuna bakarız. Kılavuzda sözcükler alfabe sırasıyla dizilir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Bir harfin bütün okulu durdurduğu afiş hikâyesi",
+            "Fotoğraflarla harfleri karışan sözcükler",
+            "En çok karıştırılan sözcükler tablosu ve akılda tutma ipuçları",
+            "Ek gelince ünlüsü düşen sözcükler",
+            "Ayrı ve bitişik yazılan sözcüklerin rafları",
+            "Yanlış cüzdanım tablosu ve kavram haritası"
+          ]
+        }
+      ]
+    },
+    "3-turkce-dilekce": {
+      "kisa": "Bir isteği, şikâyeti ya da öneriyi resmî bir kuruma bildiren imzalı yazıya dilekçe denir. Dilekçede kurumun adı, istek ve nedeni, tarih, imza, ad soyad ve adres bulunur.",
+      "bolumler": [
+        {
+          "baslik": "Dilekçe Nedir?",
+          "yazi": [
+            "Bir isteği, şikâyeti ya da öneriyi resmî bir kuruma bildiren imzalı yazıya dilekçe denir.",
+            "Okul, belediye ve halk kütüphanesi birer resmî kurumdur. Dilekçemizi, isteğimizi yapabilecek kuruma yazarız."
+          ]
+        },
+        {
+          "baslik": "Neden Dilekçe Yazarız?",
+          "kartlar": [
+            {
+              "ad": "İstek",
+              "gorsel": "dilekce-yazma-istek.jpg",
+              "alt": "Basketbol potası",
+              "yazi": "“Okulumuza yeni bir pota konulmasını istiyorum.”",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Şikâyet",
+              "gorsel": "dilekce-yazma-sikayet.jpg",
+              "alt": "Taşmış bir çöp kutusu",
+              "yazi": "“Sokağımızdaki çöp kutusu her gün taşıyor.”",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Öneri",
+              "gorsel": "dilekce-yazma-oneri.jpg",
+              "alt": "Parkta yan yana duran banklar",
+              "yazi": "“Parkımızda kitap okuma günü yapılabilir.”",
+              "renk": "yesil"
+            },
+            {
+              "ad": "İmza",
+              "gorsel": "dilekce-yazma-imza.jpg",
+              "alt": "Kâğıda kalemle yazan bir el",
+              "yazi": "Dilekçemizi kendi elimizle imzalarız.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Dilekçede Neler Bulunur?",
+          "liste": [
+            "Kurumun adı: En üste, ortaya, büyük harflerle yazılır.",
+            "İstek ve nedeni: Kendimizi tanıtır, sorunu ve isteğimizi yazarız.",
+            "Bitiriş cümlesi: “Gereğini bilgilerinize arz ederim.”",
+            "Tarih: Dilekçeyi yazdığımız gündür.",
+            "İmza, ad ve soyad: İmzanın altına adımızı yazarız.",
+            "Adres: Cevabın bize ulaşacağı yerdir."
+          ]
+        },
+        {
+          "baslik": "Kısa Bir Dilekçe Örneği",
+          "yazi": [
+            "CUMHURİYET İLKOKULU MÜDÜRLÜĞÜNE",
+            "Okulunuzun 3-B sınıfı öğrencisiyim. Bahçemizdeki salıncağın zinciri kopmuştur. Arkadaşlarımız salıncakta oynayamıyor. Salıncağın onarılmasını istiyorum.",
+            "Gereğini bilgilerinize arz ederim.",
+            "En alta tarih, imza, ad soyad ve adres yazılır."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Arz ederim ne demek?",
+              "cevap": "Arz etmek, saygıyla sunmak demektir. İsteğimizi saygıyla sunduğumuzu söyleriz."
+            },
+            {
+              "soru": "Dilekçede nasıl bir dil kullanırız?",
+              "cevap": "Kısa, açık ve saygılı cümleler kurarız. Konuyla ilgisi olmayan bilgileri yazmayız."
+            },
+            {
+              "soru": "Dilekçeye neden adres yazarız?",
+              "cevap": "Kurumun cevabı bize ulaşsın diye yazarız."
+            },
+            {
+              "soru": "Parktaki bozuk lamba için nereye yazarız?",
+              "cevap": "Belediye başkanlığına yazarız."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Bozuk salıncağın hikâyesi",
+            "İstek, şikâyet ve öneri örnekleri",
+            "Hangi konunun hangi kuruma yazılacağını gösteren tablo",
+            "Bölümleri numaralı örnek dilekçe",
+            "Beş adımda dilekçe yazma",
+            "Kendi dilekçeni yazma alanı ve kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }
