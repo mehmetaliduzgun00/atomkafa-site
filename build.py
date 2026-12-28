@@ -590,10 +590,10 @@ def magaza_sayfasi():
         yaz(f"urunlerimiz/{n}/index.html", sayfa(f"urunlerimiz/{n}/index.html", f"{n}. Sınıf Kitapları", govde, aktif="urun"))
 
 
-def pdf_karti(dosya, sayfalar, baslik, tam_ad, k, sinif="", ek_dugme=""):
-    """Ön izlenen, yazdırılan ve indirilen tek PDF. tam_ad ön izlemenin başlığında görünür."""
+def pdf_karti(dosya, sayfalar, baslik, tam_ad, k, say_ad, sinif="", ek_dugme=""):
+    """Ön izlenen, yazdırılan ve indirilen tek PDF. tam_ad ön izlemenin başlığında, say_ad sayaç panelinde görünür (sayac.js)."""
     pdf = e(f"{k}pdf/{dosya}")
-    return f"""<article class="pdf-kart{sinif}" data-ad="{e(tam_ad)}" data-pdf="{pdf}" data-sayfalar="{e(json.dumps([k + g for g in sayfalar]))}">
+    return f"""<article class="pdf-kart{sinif}" data-ad="{e(tam_ad)}" data-pdf="{pdf}" data-say="{e(Path(dosya).stem)}" data-say-ad="{e(say_ad)}" data-sayfalar="{e(json.dumps([k + g for g in sayfalar]))}">
 <a class="pk-kapak" href="{pdf}" data-onizle aria-label="{e(tam_ad)}: ön izle"><img src="{k}{e(pdf_kapagi(dosya, sayfalar[0]))}" alt="" width="400" height="566" loading="lazy"><span aria-hidden="true">🔍</span></a>
 <div class="pk-yazi"><h2 class="pk-ad">{e(baslik)}</h2>
 <div class="pk-bilgi"><span>{len(sayfalar)} sayfa</span><span class="pdf-rozet pdf-ucretsiz">Ücretsiz</span></div></div>
@@ -712,6 +712,7 @@ def konu_sayfasi(d, klasor, tur_adi):
     """Bir konunun sayfası: üstte kâğıdın kendisi, varsa altında cevap anahtarı."""
     k, yol, tur = "../../../", pdf_adresi(d, klasor), TUR_TEKIL[d["tur"]]
     ek = cevap = ""
+    say_ad = f"{d['ad']} – {int(d['sinif'])}. Sınıf {tur}"
     paylas_dugme, paylas_pencere = paylas(d, yol)
     if cevap_var(d):
         dosya, sayfalar = cevap_pdf(d)
@@ -727,17 +728,17 @@ def konu_sayfasi(d, klasor, tur_adi):
         ek = (f'<div class="konu-qr"><img src="{k}{gorsel}" alt="Cevap anahtarı QR kodu" width="132" height="132">'
               f'<div><b>Cevapları Telefonda Aç</b><p>QR kodu okut ya da yaprak numarasını seç.</p></div><div class="konu-yapraklar">{yapraklar}</div></div>')
     if cevap_var(d):
-        cevap = f'<div id="cevap">{pdf_karti(dosya, sayfalar, "Cevap Anahtarı", f"{d["ad"]} – Cevap Anahtarı", k, sinif=" pk-cevap")}{ek}</div>'
+        cevap = f'<div id="cevap">{pdf_karti(dosya, sayfalar, "Cevap Anahtarı", f"{d["ad"]} – Cevap Anahtarı", k, f"{say_ad} Cevap Anahtarı", sinif=" pk-cevap")}{ek}</div>'
     alt = " · ".join(x for x in (f"{int(d['sinif'])}. Sınıf", d.get("ders"), tur) if x)
     govde = f"""<section class="p-sayfa-ust konu-ust"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html#{arama_kisa(d['ders'])}">{int(d['sinif'])}. Sınıf {e(d['ders'])}</a></nav>
 <p class="p-ust">{e(alt)}</p><h1 class="p-baslik">{e(konu_basligi(d))}</h1>{tur_gecis(int(d['sinif']), k, klasor, d)}</div></section>
 <section class="p-bolum" style="padding-top:1rem"><div class="kapsayici konu-ic">
-{pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k, ek_dugme=paylas_dugme)}
+{pdf_karti(d["dosya"], pdf_gorselleri(d["dosya"]), tur, d["ad"], k, say_ad, ek_dugme=paylas_dugme)}
 {cevap}</div></section>
 {konu_ozeti(d, k)}
 {paylas_pencere}
-{betik("yazdir.js", k)}{betik("onizleme.js", k)}{betik("paylas.js", k)}"""
+{betik("yazdir.js", k)}{betik("onizleme.js", k)}{betik("paylas.js", k)}{betik("sayac.js", k)}"""
     yaz(yol, sayfa(yol, sekme_basligi(d), govde, aktif=klasor,
                    aciklama=f"{d['ad']}: {int(d['sinif'])}. sınıf {tur.lower()}{' ve cevap anahtarı' if cevap else ''} PDF. Ücretsiz ön izle, yazdır, indir."))
 
@@ -1157,7 +1158,7 @@ def bilgi_sayfalari():
 
 
 YASAL_TARIH = "22 Aralık 2026"
-YASAL_GUNCELLEME = {"gizlilik": "25 Aralık 2026"}  # sonradan değişen sayfalar
+YASAL_GUNCELLEME = {"gizlilik": "28 Aralık 2026"}  # sonradan değişen sayfalar
 YASAL = [
     ("kullanim-kosullari", "Kullanım Koşulları", "atomkafatv.com'daki içeriklerin kullanım koşulları.", [
         ("1. Kullanım amacı", ["Sitedeki konu anlatımı, defter notu, etkinlik kağıdı, test ve diğer içerikler kişisel kullanım ve sınıf içi eğitim için ücretsiz olarak sunulur.",
@@ -1178,6 +1179,7 @@ YASAL = [
         ("Bize e-posta yazarsanız", ["Bize Ulaşın sayfasındaki adrese yazarsanız e-posta adresinizi, adınızı ve mesajınızda paylaştıklarınızı görürüz. Bunları yalnızca size cevap vermek için kullanırız; reklam için kullanmaz, başkalarına vermeyiz. Silinmesini isterseniz aynı adresten yazmanız yeterlidir.",
                                      "E-postalarımız Google'ın hizmetinde tutulur; Google verileri yurt dışındaki sunucularında saklayabilir. Çocukların bize bir büyüğüyle birlikte yazmasını öneririz."]),
         ("Ziyaret istatistikleri", ["Kaç kişinin hangi sayfaları ziyaret ettiğini görmek için GoatCounter adlı istatistik aracını kullanıyoruz. GoatCounter çerez kullanmaz ve sizi kişi olarak tanımaz; yalnızca sayfa adı, ziyaretin nereden geldiği, ülke/şehir ve cihaz türü gibi toplu bilgileri gösterir.",
+                                    "Yazdır ve İndir düğmelerine kaç kez basıldığını da aynı araçla, hangi kâğıt olduğuyla birlikte sayarız. Kimin bastığını bilmeyiz.",
                                     "Reklam veya kişiye özel takip aracı kullanmıyoruz."]),
         ("Barındırma ve yazı tipleri", ["Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts'tan yüklenir. Bu hizmetler, her web sitesinde olduğu gibi, sayfayı size ulaştırabilmek için IP adresiniz gibi teknik bilgileri kendi gizlilik politikalarına göre işleyebilir."]),
         ("Haklarınız", ["6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızla ilgili her türlü soru için Bize Ulaşın sayfasındaki kanallardan bize yazabilirsiniz."]),
@@ -1283,11 +1285,11 @@ def test_sayfalari():
 <h1 class="ca-baslik">{e(t['baslik'])}</h1>
 <p class="ca-bilgi">{e(bilgi)}</p>
 <div class="ca-ipucu"><span>💡</span><p>Cevaplar <b class="yesil">yeşil</b> ile işaretlendi. Kendi kâğıdınla karşılaştır, yanlışlarını tekrar çöz.</p></div>
-<div class="dugmeler ca-eylemler">{eylemler}</div>
+<div class="dugmeler ca-eylemler" data-say="{kod}" data-say-ad="{e(kitap['ad'])} – Test {no} Cevap Anahtarı">{eylemler}</div>
 </div></section>
 <section class="ca-govde"><div class="kapsayici">{icerik}{gezinme}
 <p class="ca-kitap"><a class="p-link" href="{kitap_link}">{e(kitap['ad'])}: tüm testler →</a></p></div></section>
-{betik("yazdir.js", "../../")}"""
+{betik("yazdir.js", "../../")}{betik("sayac.js", "../../")}"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{t['baslik']} – Cevap Anahtarı",
                                              govde, aktif=CEVAP_TURU, aciklama=f"{bilgi} cevap anahtarı"))
 
@@ -1358,11 +1360,11 @@ def kagit_cevap_sayfalari():
 <p class="ca-bilgi">{e(bilgi)}</p>
 </div></section>
 <section class="yaprak" aria-label="Cevaplı yaprak">
-<div class="yaprak-dugmeler">{dugmeler}<button type="button" class="yaprak-buyut" aria-pressed="false">🔍 Büyüt</button><button type="button" data-yazdir-sayfalar="{baski}">🖨️ Yazdır</button></div>
+<div class="yaprak-dugmeler" data-say="{kod}" data-say-ad="{e(konu['konu'])} – {konu['sinif']}. Sınıf {tur} {no}. Yaprak Cevapları">{dugmeler}<button type="button" class="yaprak-buyut" aria-pressed="false">🔍 Büyüt</button><button type="button" data-yazdir-sayfalar="{baski}">🖨️ Yazdır</button></div>
 <div class="yaprak-govde"><div class="yaprak-sahne"><div class="yaprak-kagit">{yuzler}</div></div>{cevir}</div>
 <p class="yaprak-ipucu">{ipucu}Doğru cevaplar <b class="yesil">yeşil</b> ile gösterildi.</p>
 </section>
-{betik("yazdir.js", "../../")}{betik("yaprak.js", "../../")}"""
+{betik("yazdir.js", "../../")}{betik("yaprak.js", "../../")}{betik("sayac.js", "../../")}"""
             yaz(f"c/{kod}/index.html", sayfa(f"c/{kod}/index.html", f"{konu['konu']} – {tur} {no}. Yaprak Cevapları",
                                              govde, aktif=klasor, aciklama=f"{konu['konu']}: {bilgi} cevap anahtarı"))
             kimlik = f' id="{kod.rsplit("-", 1)[1][0]}"' if no == 1 else ""  # konu sayfasındaki QR ilgili türe iner

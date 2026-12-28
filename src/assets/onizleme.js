@@ -15,7 +15,7 @@
     '<div class="oi-sahne" tabindex="0"><div class="oi-sayfalar"></div></div>' +
     '<div class="oi-alt"><div class="oi-olcek"><button type="button" class="oi-kucult" aria-label="Küçült">−</button>' +
     '<span>🔍 <b class="oi-yuzde"></b></span><button type="button" class="oi-buyut" aria-label="Büyüt">+</button></div>' +
-    '<button type="button" class="pk-dugme oi-yazdir">🖨️ Yazdır</button><a class="pk-dugme pk-ana oi-indir" download>⬇️ İndir</a></div>';
+    '<button type="button" class="pk-dugme oi-yazdir" data-yazdir>🖨️ Yazdır</button><a class="pk-dugme pk-ana oi-indir" download>⬇️ İndir</a></div>';
   document.body.appendChild(p);
   function bul(s) { return p.querySelector(s); }
   var sahne = bul(".oi-sahne"), sayfalar = bul(".oi-sayfalar"), no = bul(".oi-no");
@@ -46,6 +46,7 @@
 
   function ac(kart) {
     acikKart = kart;
+    p.dataset.say = kart.dataset.say; p.dataset.sayAd = kart.dataset.sayAd;  // sayac.js
     bul("#oi-ad").textContent = kart.dataset.ad;
     bul(".oi-indir").href = kart.dataset.pdf;
     sayfalar.textContent = "";
