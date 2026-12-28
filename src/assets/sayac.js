@@ -12,40 +12,42 @@
       path: (indir ? "indir/" : "yazdir/") + kagit.dataset.say,
       title: (indir ? "İndir: " : "Yazdır: ") + kagit.dataset.sayAd
     });
-    if (!indir) artir(kagit);
+    artir(kagit.dataset.say, indir ? "indir" : "yazdir");
   }, true);
 
-  /* Kartlardaki Yazdır düğmesinin altında yazdırma sayısı. Sayı GoatCounter'dan okunur; orada
-     "Allow adding visitor counts on your website" ayarı açık olmalıdır. Hiç yazdırılmamışsa ya da sayı
+  /* Kartlardaki Yazdır ve İndir düğmelerinin altında kaç kez kullanıldıkları. Sayı GoatCounter'dan okunur; orada
+     "Allow adding visitor counts on your website" ayarı açık olmalıdır. Hiç kullanılmamışsa ya da sayı
      okunamazsa hiçbir şey yazmaz. GoatCounter sayıyı 4 saate kadar bekletebilir. */
   var ADRES = "https://atomkafa.goatcounter.com/counter/";
-  function yaz(kart, sayi) {
-    var y = kart.querySelector(".pk-dugmeler [data-yazdir]"), s = kart.querySelector(".pk-sayi");
-    if (!s) {
-      var kutu = document.createElement("span");
-      kutu.className = "pk-sayili";
-      y.replaceWith(kutu);
-      s = document.createElement("small");
-      s.className = "pk-sayi";
-      kutu.append(y, s);
-    }
-    kart.sayi = sayi;
-    s.textContent = sayi.toLocaleString("tr-TR") + " yazdırma";
+  var TURLER = { yazdir: ["[data-yazdir]", " yazdırma"], indir: ["a[download]", " indirme"] };
+  var sayilar = {};  // "yazdir/<kâğıt>" -> { sayi, artti, yazi }
+
+  function goster(s, tur) { s.yazi.textContent = s.sayi.toLocaleString("tr-TR") + TURLER[tur][1]; }
+  function ekle(kart, tur, sayi) {
+    var dugme = kart.querySelector(".pk-dugmeler " + TURLER[tur][0]);
+    var kutu = document.createElement("span"), yazi = document.createElement("small");
+    kutu.className = "pk-sayili";
+    yazi.className = "pk-sayi";
+    dugme.replaceWith(kutu);
+    kutu.append(dugme, yazi);
+    goster(sayilar[tur + "/" + kart.dataset.say] = { sayi: sayi, yazi: yazi }, tur);
   }
-  // Basan kişi sayının arttiğını hemen görsün; aynı sayfada bir kez artar.
-  function artir(kagit) {
-    document.querySelectorAll(".pdf-kart").forEach(function (kart) {
-      if (kart.dataset.say !== kagit.dataset.say || kart.artti || !kart.sayi) return;
-      kart.artti = true;
-      yaz(kart, kart.sayi + 1);
-    });
+  // Basan kişi sayının arttığını hemen görsün; aynı sayfada bir kez artar.
+  function artir(kagit, tur) {
+    var s = sayilar[tur + "/" + kagit];
+    if (!s || s.artti) return;
+    s.artti = true;
+    s.sayi++;
+    goster(s, tur);
   }
   document.querySelectorAll(".pdf-kart[data-say]").forEach(function (kart) {
-    fetch(ADRES + encodeURIComponent("yazdir/" + kart.dataset.say) + ".json").then(function (c) {
-      return c.ok ? c.json() : null;
-    }).then(function (v) {
-      var n = v ? +String(v.count).replace(/\D/g, "") : 0;
-      if (n) yaz(kart, n);
-    }).catch(function () {});
+    Object.keys(TURLER).forEach(function (tur) {
+      fetch(ADRES + encodeURIComponent(tur + "/" + kart.dataset.say) + ".json").then(function (c) {
+        return c.ok ? c.json() : null;
+      }).then(function (v) {
+        var n = v ? +String(v.count).replace(/\D/g, "") : 0;
+        if (n) ekle(kart, tur, n);
+      }).catch(function () {});
+    });
   });
 })();
