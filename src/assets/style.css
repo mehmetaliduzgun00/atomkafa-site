@@ -1399,11 +1399,11 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 .py-yerler i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; transition: transform .2s ease; }
 .py-yerler a:hover i, .py-yerler button:hover i { transform: translateY(-3px); }
 .py-yerler svg { width: 30px; height: 30px; }
-.py-whatsapp { background: #25D366; color: #fff; }
+.py-whatsapp { color: #25D366; }
 /* Facebook ve Telegram simgesinde yuvarlak logonun kendisi; harf ve uçak boşluktan beyaz görünür */
 .py-facebook { background: #fff; color: #0866FF; }
 .py-telegram { background: #fff; color: #26A5E4; }
-.py-yerler .py-facebook svg, .py-yerler .py-telegram svg { width: 60px; height: 60px; }
+.py-yerler .py-whatsapp svg, .py-yerler .py-facebook svg, .py-yerler .py-telegram svg { width: 60px; height: 60px; }
 .py-eposta { background: #FFE3C4; }
 .py-link { background: #DCE7F7; }
 .py-instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); color: #fff; }
