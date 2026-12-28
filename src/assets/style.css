@@ -1400,11 +1400,13 @@ html:not(.ders-secili) .ders-kart:hover { transform: translateY(-3px); }
 .py-yerler a:hover i, .py-yerler button:hover i { transform: translateY(-3px); }
 .py-yerler svg { width: 30px; height: 30px; }
 .py-whatsapp { background: #25D366; color: #fff; }
-.py-facebook { background: #1877F2; color: #fff; }
-.py-telegram { background: #26A5E4; color: #fff; }
+/* Facebook ve Telegram simgesinde yuvarlak logonun kendisi; harf ve uçak boşluktan beyaz görünür */
+.py-facebook { background: #fff; color: #0866FF; }
+.py-telegram { background: #fff; color: #26A5E4; }
+.py-yerler .py-facebook svg, .py-yerler .py-telegram svg { width: 60px; height: 60px; }
 .py-eposta { background: #FFE3C4; }
 .py-link { background: #DCE7F7; }
-.py-instagram { background: #C13584; color: #fff; }
+.py-instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); color: #fff; }
 .py .py-durum { min-height: 1.35em; margin: .8rem 0 0; text-align: center; font-weight: 700; color: #1f6b3a; overflow-wrap: anywhere; }
 .py-gizli { position: fixed; opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .py { width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; } }
