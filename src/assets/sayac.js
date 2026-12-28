@@ -12,5 +12,40 @@
       path: (indir ? "indir/" : "yazdir/") + kagit.dataset.say,
       title: (indir ? "İndir: " : "Yazdır: ") + kagit.dataset.sayAd
     });
+    if (!indir) artir(kagit);
   }, true);
+
+  /* Kartlardaki Yazdır düğmesinin altında yazdırma sayısı. Sayı GoatCounter'dan okunur; orada
+     "Allow adding visitor counts on your website" ayarı açık olmalıdır. Hiç yazdırılmamışsa ya da sayı
+     okunamazsa hiçbir şey yazmaz. GoatCounter sayıyı 4 saate kadar bekletebilir. */
+  var ADRES = "https://atomkafa.goatcounter.com/counter/";
+  function yaz(kart, sayi) {
+    var y = kart.querySelector(".pk-dugmeler [data-yazdir]"), s = kart.querySelector(".pk-sayi");
+    if (!s) {
+      var kutu = document.createElement("span");
+      kutu.className = "pk-sayili";
+      y.replaceWith(kutu);
+      s = document.createElement("small");
+      s.className = "pk-sayi";
+      kutu.append(y, s);
+    }
+    kart.sayi = sayi;
+    s.textContent = sayi.toLocaleString("tr-TR") + " yazdırma";
+  }
+  // Basan kişi sayının arttiğını hemen görsün; aynı sayfada bir kez artar.
+  function artir(kagit) {
+    document.querySelectorAll(".pdf-kart").forEach(function (kart) {
+      if (kart.dataset.say !== kagit.dataset.say || kart.artti || !kart.sayi) return;
+      kart.artti = true;
+      yaz(kart, kart.sayi + 1);
+    });
+  }
+  document.querySelectorAll(".pdf-kart[data-say]").forEach(function (kart) {
+    fetch(ADRES + encodeURIComponent("yazdir/" + kart.dataset.say) + ".json").then(function (c) {
+      return c.ok ? c.json() : null;
+    }).then(function (v) {
+      var n = v ? +String(v.count).replace(/\D/g, "") : 0;
+      if (n) yaz(kart, n);
+    }).catch(function () {});
+  });
 })();
