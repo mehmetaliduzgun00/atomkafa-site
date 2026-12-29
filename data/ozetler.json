@@ -1641,6 +1641,178 @@
           ]
         }
       ]
+    },
+    "2-turkce-kisaltmalar": {
+      "kisa": "Uzun bir adı ya da sözcüğü birkaç harfle yazmaya kısaltma denir. Kurum adları büyük harfle ve noktasız, “Dr.” ve “Cad.” gibi kısaltmalar noktalı, ölçüler ise küçük harfle yazılır.",
+      "bolumler": [
+        {
+          "baslik": "Kısaltma Nedir?",
+          "yazi": [
+            "Uzun bir adı ya da sözcüğü birkaç harfle yazmaya kısaltma denir. Kısaltma yazıda az yer kaplar, çabucak okunur.",
+            "Kurum adını kısaltırken her sözcüğün ilk harfini alır, büyük yazarız. Harflerin arasına boşluk ya da nokta koymayız."
+          ]
+        },
+        {
+          "baslik": "Çevremizdeki Kısaltmalar",
+          "kartlar": [
+            {
+              "ad": "TCDD",
+              "gorsel": "kisaltmalarin-yazimi-tcdd.jpg",
+              "alt": "Garda yan yana duran iki tren",
+              "yazi": "Türkiye Cumhuriyeti Devlet Demiryolları",
+              "renk": "mavi"
+            },
+            {
+              "ad": "THY",
+              "gorsel": "kisaltmalarin-yazimi-thy.jpg",
+              "alt": "Gökyüzünde uçan bir uçak",
+              "yazi": "Türk Hava Yolları",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "TDK",
+              "gorsel": "kisaltmalarin-yazimi-tdk.jpg",
+              "alt": "Açık duran bir sözlük",
+              "yazi": "Türk Dil Kurumu",
+              "renk": "yesil"
+            },
+            {
+              "ad": "kg",
+              "gorsel": "kisaltmalarin-yazimi-kg.jpg",
+              "alt": "Eski bir terazi",
+              "yazi": "Kilogram, küçük harfle ve noktasız yazılır.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Noktalı ve Noktasız Kısaltmalar",
+          "liste": [
+            "Kurum ve ülke adları: TBMM, MEB, KKTC. Büyük harfli, noktasız.",
+            "Yönler: K, G, D, B, KD. Büyük harfli, noktasız.",
+            "Adres ve unvan: Dr., Cad., Sok., Mah., Apt. Büyük başlar, noktayla biter.",
+            "Türkiye Cumhuriyeti: T.C. İki harften sonra da nokta konur.",
+            "Ölçüler: m, cm, kg. Küçük harfli, noktasız."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Posta ve Telgraf Teşkilatı neden PTT diye kısaltılır?",
+              "cevap": "Çünkü kısaltma yaparken “ve” sözcüğünün harfini almayız."
+            },
+            {
+              "soru": "TDK mı, Tdk mı?",
+              "cevap": "Doğrusu TDK’dir. Kurum kısaltmalarında bütün harfler büyük olur."
+            },
+            {
+              "soru": "Kilogram nasıl kısaltılır?",
+              "cevap": "kg diye kısaltılır. Küçük harfle yazılır, sonuna nokta konmaz."
+            },
+            {
+              "soru": "Kısaltmayı ilk kez kullanırken ne yaparız?",
+              "cevap": "Önce uzun adını yazar, yanına kısaltmasını ekleriz: Türk Dil Kurumu (TDK)."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Dört harfin arkasındaki sözcükleri tahmin etme",
+            "Sık gördüğümüz kısaltmalar ve açılımları tablosu",
+            "Pusulada yön kısaltmaları",
+            "Zarf üzerinde adres kısaltmaları",
+            "Yanlışı gör, doğruyu yaz tablosu",
+            "Kısaltma avı ve kavram haritası"
+          ]
+        }
+      ]
+    },
+    "2-turkce-metnin-konusu": {
+      "kisa": "Bir metinde anlatılan şeye o metnin konusu denir. Konuyu bulmak için metni sonuna kadar okur, “Bu metin bana neyi anlatıyor?” diye sorarız.",
+      "bolumler": [
+        {
+          "baslik": "Metnin Konusu Nedir?",
+          "yazi": [
+            "Bir metinde anlatılan şeye o metnin konusu denir. Konuyu bulmak için kendimize “Bu metin bana neyi anlatıyor?” diye sorarız.",
+            "Konu bütün metni anlatmalıdır. Çok geniş bir söz ya da küçük bir ayrıntı konu olmaz."
+          ]
+        },
+        {
+          "baslik": "Metin ve Konusu",
+          "kartlar": [
+            {
+              "ad": "Raftaki Küçük Misafir",
+              "gorsel": "metnin-konusu-kedi.jpg",
+              "alt": "Dışarıda oturan tüylü bir kedi",
+              "yazi": "Konusu: Kütüphanede karşılaşılan bir kedi",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Dedemin Telefonu",
+              "gorsel": "metnin-konusu-telefon.jpg",
+              "alt": "Çevirmeli eski bir telefon",
+              "yazi": "Konusu: Dedemin eski telefonu",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Zürafalar",
+              "gorsel": "metnin-konusu-zurafa.jpg",
+              "alt": "Yan yana duran üç zürafa",
+              "yazi": "Konusu: Zürafanın nasıl beslendiği",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Susayan Güvercin",
+              "gorsel": "metnin-konusu-guvercin.jpg",
+              "alt": "Musluktan su içen bir güvercin",
+              "yazi": "Konusu: Kerim’in susayan kuşa su vermesi",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Konuyu Bulmanın Üç Adımı",
+          "liste": [
+            "Sonuna kadar oku: Yalnız ilk cümleye bakıp karar verme.",
+            "Tekrar edeni bul: En çok kimden ya da neden söz ediliyor?",
+            "Sor ve söyle: “Bu metin neyi anlatıyor?” sorusunu yanıtla."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Metni okumadan önce ne yaparız?",
+              "cevap": "Başlığa ve görsellere bakar, metnin neyi anlatacağını tahmin ederiz."
+            },
+            {
+              "soru": "Metinle ilgili bir sorunun cevabını nasıl buluruz?",
+              "cevap": "Metne geri döner, cevabın geçtiği cümleyi bulup altını çizeriz."
+            },
+            {
+              "soru": "Bilmediğimiz bir sözcükle karşılaşınca ne yaparız?",
+              "cevap": "Cümledeki ipuçlarından anlamını tahmin eder, sonra sözlükten kontrol ederiz."
+            },
+            {
+              "soru": "Tablo ve afiş de okunur mu?",
+              "cevap": "Evet. Gün, saat ve yer gibi bilgiler çoğu zaman tabloda ya da afişte yazar."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Başlığa ve fotoğrafa bakıp tahmin etme",
+            "Metnin konusunu üç adımda bulma",
+            "Kim, ne, nereye, ne zaman, neden soruları",
+            "Sözcüğün anlamını cümleden tahmin etme",
+            "Kütüphane broşürünü okuma",
+            "Kütüphane kuralları ve kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }

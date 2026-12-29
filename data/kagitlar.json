@@ -112,6 +112,20 @@
       "sinif": 3,
       "ders": "Türkçe",
       "yapraklar": { "e": 3, "t": 2, "n": 2 }
+    },
+    {
+      "kod": "2-turkce-kisaltmalar",
+      "konu": "Kısaltmaların Yazımı",
+      "sinif": 2,
+      "ders": "Türkçe",
+      "yapraklar": { "e": 3, "t": 2, "n": 2 }
+    },
+    {
+      "kod": "2-turkce-metnin-konusu",
+      "konu": "Okuduğunu Anlama ve Metnin Konusu",
+      "sinif": 2,
+      "ders": "Türkçe",
+      "yapraklar": { "e": 5, "t": 2, "n": 2 }
     }
   ]
 }
