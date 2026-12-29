@@ -1994,6 +1994,116 @@
           ]
         }
       ]
+    },
+    "3-hayat-yardimlasma": {
+      "kisa": "Yardımlaşma, birbirimizin ihtiyacını fark edip destek olmaktır. Yaşlı, özel gereksinimli, hasta ya da afet yaşamış kişiler desteğe ihtiyaç duyabilir. Yardım fikrimizi planlar, uygular ve değerlendiririz.",
+      "bolumler": [
+        {
+          "baslik": "Yardımlaşma Nedir?",
+          "yazi": [
+            "İnsanların birbirinin ihtiyacını fark edip destek olmasına yardımlaşma denir. Bir kapıyı tutmak, bir kitabı sesli okumak, üzgün bir arkadaşın yanına oturmak da yardımdır.",
+            "Yangın, sel ve deprem gibi zor günlerde aynı amaç için bir araya gelmeye dayanışma denir. “Bir elin nesi var, iki elin sesi var.” atasözü birlikte yapılan işlerin kolaylaştığını anlatır."
+          ]
+        },
+        {
+          "baslik": "Kimler Yardıma İhtiyaç Duyabilir?",
+          "kartlar": [
+            {
+              "ad": "Yaşlı Bireyler",
+              "gorsel": "yardimlasma-yasli.jpg",
+              "alt": "Yürüteçle yürüyen yaşlı bir kadın ve yanındaki görevli",
+              "yazi": "Ağır eşya taşırken ve merdiven çıkarken zorlanabilirler.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Görme Yetersizliği Olanlar",
+              "gorsel": "yardimlasma-gorme.jpg",
+              "alt": "Beyaz bastonu ve rehber köpeğiyle yürüyen kişi",
+              "yazi": "Beyaz baston ve rehber köpek yollarını bulmalarına yardım eder.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Tekerlekli Sandalye Kullananlar",
+              "gorsel": "yardimlasma-sandalye.jpg",
+              "alt": "Tekerlekli sandalyede oturan yaşlı bir adam",
+              "yazi": "Rampa ve asansör rahatça geçmelerini sağlar.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Ekonomik Desteğe İhtiyacı Olanlar",
+              "gorsel": "yardimlasma-koli.jpg",
+              "alt": "Gıda kolisine yiyecek koyan eller",
+              "yazi": "Yiyecek, giysi ya da okul eşyası almakta zorlanabilirler.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Nasıl Yardım Ederiz?",
+          "yazi": [
+            "Önce fark ederiz, sonra “Yardım edebilir miyim?” diye sorarız. Karşımızdakini dinler, sabırlı ve şefkatli davranırız. Kendimizi onun yerine koyup ne hissettiğini anlamaya çalışmaya empati denir.",
+            "Tanımadığımız birine yardım edeceksek yanımızda bir büyüğümüz olur. Acil durumda 112’yi ararız."
+          ]
+        },
+        {
+          "baslik": "Engelsiz Yaşam",
+          "kartlar": [
+            {
+              "ad": "Rampa ve Asansör",
+              "gorsel": "yardimlasma-levha.jpg",
+              "alt": "Tekerlekli sandalye yolunu gösteren mavi levha",
+              "yazi": "Tekerlekli sandalye, bebek arabası ve yürüteç kullananlar rahatça geçer.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Kabartma Yazı",
+              "gorsel": "yardimlasma-kabartma.jpg",
+              "alt": "Kabartma yazılı kitabı okuyan eller",
+              "yazi": "Görme yetersizliği olanlar bu yazıyı parmak uçlarıyla okur.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "İlgi ve Sohbet",
+              "gorsel": "yardimlasma-ziyaret.jpg",
+              "alt": "Bahçede sohbet eden üç kişi",
+              "yazi": "Yalnız yaşayan büyüklerimizi ziyaret etmek de yardımdır.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Yardım projesi hangi adımlarla yapılır?",
+              "cevap": "Önce plan yaparız, sonra planı uygularız, en sonunda nasıl gittiğini değerlendiririz."
+            },
+            {
+              "soru": "Geçici destek ile sürekli destek arasındaki fark nedir?",
+              "cevap": "Geçici destek kısa süre gerekir, kolu kırılan birine yardım gibi. Sürekli destek uzun süre ya da yaşam boyu gerekir."
+            },
+            {
+              "soru": "Rehber köpek görevdeyken neden sevilmez?",
+              "cevap": "Dikkati dağılırsa sahibine doğru yol gösteremez."
+            },
+            {
+              "soru": "Yardım eden kişi ne kazanır?",
+              "cevap": "Mutlu olur; sorumluluk almayı, sabrı ve şefkati öğrenir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Çınar Apartmanı’nın yardım ekibiyle ilerleyen konu anlatımı",
+            "Kime, nasıl destek olunacağını gösteren tablo",
+            "Engelsiz yaşam ve destek olan kurumlar",
+            "Örnek yardım planı ve kontrol listesi",
+            "Çözümlü örnekler ve “Sen ne dersin?” soruları",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }
