@@ -79,6 +79,13 @@
       "yapraklar": { "e": 5, "t": 5, "n": 5 }
     },
     {
+      "kod": "3-hayat-yardimlasma",
+      "konu": "Yardımlaşma",
+      "sinif": 3,
+      "ders": "Hayat Bilgisi",
+      "yapraklar": { "e": 4, "t": 3, "n": 3 }
+    },
+    {
       "kod": "2-hayat-zaman-yonetimi",
       "konu": "Zaman Yönetimi",
       "sinif": 2,
