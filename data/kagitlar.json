@@ -126,6 +126,20 @@
       "sinif": 2,
       "ders": "Türkçe",
       "yapraklar": { "e": 7, "t": 5, "n": 2 }
+    },
+    {
+      "kod": "2-mat-toplama-cikarma-problemleri",
+      "konu": "Toplama ve Çıkarma İşlemleriyle İlgili Problemler",
+      "sinif": 2,
+      "ders": "Matematik",
+      "yapraklar": { "e": 21, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "2-mat-tahmin-zihinden-islem",
+      "konu": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem",
+      "sinif": 2,
+      "ders": "Matematik",
+      "yapraklar": { "e": 10, "t": 5, "n": 5 }
     }
   ]
 }

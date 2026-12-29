@@ -1813,6 +1813,187 @@
           ]
         }
       ]
+    },
+    "2-mat-toplama-cikarma-problemleri": {
+      "kisa": "Problem bize bilgi verir ve bir soru sorar. Verilenleri ve isteneni bulur, uygun işlemi seçer, sonucu tahmin eder, çözer ve kontrol ederiz.",
+      "bolumler": [
+        {
+          "baslik": "Problem Nedir, Nasıl Çözülür?",
+          "yazi": [
+            "Bilgi verip bizden cevap bekleyen soruya problem denir. “52 fidan geldi, 43 fidan dikildi. Kaç fidan kaldı?” bir problemdir.",
+            "Problemi beş adımda çözeriz: Anla, planla, tahmin et, çöz ve kontrol et. Elimizdeki beş parmak bu adımları hatırlatır."
+          ]
+        },
+        {
+          "baslik": "Hangi İşlemi Yaparız?",
+          "kartlar": [
+            {
+              "ad": "Toplama",
+              "gorsel": "toplama-cikarma-problemleri-toplama.jpg",
+              "alt": "Hasır sepetin içinde kırmızı elmalar",
+              "yazi": "Üzerine ekleniyorsa ya da bir araya getiriliyorsa toplarız.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Çıkarma",
+              "gorsel": "toplama-cikarma-problemleri-cikarma.jpg",
+              "alt": "Fırın tepsisinde kurabiyeler",
+              "yazi": "Eksiliyorsa, azalıyorsa ya da aradaki fark soruluyorsa çıkarırız.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Karşılaştırma",
+              "gorsel": "toplama-cikarma-problemleri-karsilastirma.jpg",
+              "alt": "Tahtayı metreyle ölçen eller",
+              "yazi": "“Fazla” sözcüğü bizi yanıltmasın. Önce kimin çok olduğunu buluruz.",
+              "renk": "mor"
+            },
+            {
+              "ad": "İki Adımlı",
+              "gorsel": "toplama-cikarma-problemleri-iki-adimli.jpg",
+              "alt": "Topraktan çıkan küçük bir fidan",
+              "yazi": "“Önce neyi bulmalıyım?” diye sorar, işlemleri sırayla yaparız.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Eldeli Toplama ve Onluk Bozarak Çıkarma",
+          "yazi": [
+            "47 + 28 işleminde 7 + 8 = 15 eder. 5’i yazar, 1 onluğu elde tutarız. 4 + 2 + 1 = 7 onluk olur. Sonuç 75’tir.",
+            "43 − 18 işleminde 3 birlikten 8 birlik çıkmaz. 1 onluğu bozarız. 13 − 8 = 5 birlik, 3 − 1 = 2 onluk olur. Sonuç 25’tir."
+          ]
+        },
+        {
+          "baslik": "Sonucu Nasıl Kontrol Ederiz?",
+          "yazi": [
+            "Çıkarmada sonuç ile çıkardığımız sayıyı toplarız: 25 + 18 = 43. İlk sayıya döndüysek işlemimiz doğrudur.",
+            "Cevabın yanına TL, tane, santimetre gibi birimini yazmayı unutmayız."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Verilen ve istenen ne demektir?",
+              "cevap": "Verilen, problemde bildiğimiz bilgidir. İstenen, bulmamız gereken şeydir."
+            },
+            {
+              "soru": "1 deste ve 1 düzine kaç tanedir?",
+              "cevap": "1 deste 10 tane, 1 düzine 12 tanedir."
+            },
+            {
+              "soru": "Problemde işe yaramayan bilgi olabilir mi?",
+              "cevap": "Evet. Soruyu cevaplamak için gerekmeyen bilgiyi kullanmayız."
+            },
+            {
+              "soru": "Art arda iki sayı çıkaracaksak kısa yol var mı?",
+              "cevap": "İki sayıyı önce toplar, sonra çıkarırız: 64 − 23 − 17 yerine 64 − 40 = 24."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Köye gelen fidanları anlatan Fidan Günü hikâyesi",
+            "Beş adımı gösteren Problem Eli",
+            "Şerit ve sayı doğrusuyla problem çözme",
+            "Eldeli toplama ve onluk bozarak çıkarma",
+            "İki adımlı problemler ve kendi problemini kurma",
+            "“Sen ne dersin?” ve “Sıra sende” soruları, kavram haritası"
+          ]
+        }
+      ]
+    },
+    "2-mat-tahmin-zihinden-islem": {
+      "kisa": "Sonucu yaklaşık olarak söylemeye tahmin etmek denir. Kâğıt ve kalem kullanmadan yaptığımız işleme zihinden işlem denir. Tahminimizi sonuçla karşılaştırırız.",
+      "bolumler": [
+        {
+          "baslik": "Tahmin Etmek Nedir?",
+          "yazi": [
+            "Sonucu yaklaşık olarak söylemeye tahmin etmek denir. Bunun için sayıların yerine en yakın onlukları kullanırız.",
+            "42 + 29 işleminde 42 yerine 40, 29 yerine 30 düşünürüz. 40 + 30 = 70 eder. Gerçek sonuç 71’dir, tahminimiz 1 eksiktir."
+          ]
+        },
+        {
+          "baslik": "Tahmin ve Zihinden İşlem Ne İşe Yarar?",
+          "kartlar": [
+            {
+              "ad": "Alışverişte",
+              "gorsel": "tahmin-zihinden-islem-alisveris.jpg",
+              "alt": "Gün batımında uçurtma uçuran iki çocuğun gölgesi",
+              "yazi": "Uçurtma 38 TL, topaç 21 TL. Paramız yeter mi, hemen anlarız.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Çıkarmada",
+              "gorsel": "tahmin-zihinden-islem-cikarma.jpg",
+              "alt": "Limon dilimleriyle bir kavanoz limonata",
+              "yazi": "81 bardaktan 48’i satıldı. 80 − 50 = 30, yaklaşık 30 bardak kaldı.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Yer Değiştirme",
+              "gorsel": "tahmin-zihinden-islem-yer-degistirme.jpg",
+              "alt": "Beyaz zeminde karpuz dilimleri",
+              "yazi": "8 + 34 yerine 34 + 8 yaparız. Toplananların yeri değişince toplam değişmez.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Para Üstünde",
+              "gorsel": "tahmin-zihinden-islem-para-ustu.jpg",
+              "alt": "Açık duran bir kitap",
+              "yazi": "29 TL’lik kitaba 30 TL veririz, 1 TL geri alırız.",
+              "renk": "mor"
+            }
+          ]
+        },
+        {
+          "baslik": "Zihinden Toplama ve Çıkarma Yolları",
+          "yazi": [
+            "Onlukları ve birlikleri ayırırız: 34 + 25 için 50 + 9 = 59. Onluğa tamamlarız: 28 + 15 yerine 30 + 13 = 43.",
+            "Yuvarlar, sonra düzeltiriz: 46 + 29 için 46 + 30 − 1 = 75, 63 − 29 için 63 − 30 + 1 = 34."
+          ]
+        },
+        {
+          "baslik": "İşlemdeki Sayıların Adları",
+          "yazi": [
+            "Toplama işleminde toplananlar ve toplam vardır. Çıkarma işleminde eksilen, çıkan ve fark vardır. 59 − 21 = 38 işleminde 59 eksilen, 21 çıkan, 38 farktır."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "38’e en yakın onluk hangisidir?",
+              "cevap": "40’tır. 38’den 40’a 2 adım, 30’a 8 adım vardır."
+            },
+            {
+              "soru": "Tahminimiz sonuçla aynı çıkmak zorunda mı?",
+              "cevap": "Hayır. Tahminimiz sonuçtan eksik ya da fazla olabilir, yakın olması yeterlidir."
+            },
+            {
+              "soru": "Tahmin, hatamızı bulmamıza nasıl yardım eder?",
+              "cevap": "Sonuç tahminimizden çok uzaksa işlemimize yeniden bakarız."
+            },
+            {
+              "soru": "Çıkarmada sayıların yerini değiştirebilir miyiz?",
+              "cevap": "Hayır. Yalnız toplamada sayıların yeri değişebilir."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Parası yetecek mi diye düşünen Kağan’ın şenlik hikâyesi",
+            "İşlemdeki sayıların adları ve ilişkileri",
+            "En yakın onluğu gösteren sayı doğruları",
+            "Zihinden toplama ve çıkarma yolları",
+            "“Sen ne dersin?” ve “Sıra sende” soruları",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }
