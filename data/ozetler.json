@@ -2104,6 +2104,124 @@
           ]
         }
       ]
+    },
+    "4-sosyal-afetlere-hazirlik": {
+      "kisa": "Canlılara büyük zarar veren, günlük yaşamı durduran olaylara afet denir. Afetten önce hazırlanır, afet sırasında korunur, afetten sonra toplanma alanında buluşuruz.",
+      "bolumler": [
+        {
+          "baslik": "Afet Nedir?",
+          "yazi": [
+            "İnsanlara, canlılara ve çevreye büyük zarar veren, günlük yaşamı durduran olaylara afet denir. Dere biraz kabarırsa bu bir doğa olayıdır. Dere taşar, evleri su basarsa bu bir afettir.",
+            "Deprem, sel, heyelan, çığ ve orman yangını ülkemizde görülen afetlerdir. Ağaç dikmek sel, heyelan ve çığ tehlikesini azaltır."
+          ]
+        },
+        {
+          "baslik": "Ülkemizde Hangi Afetler Görülür?",
+          "kartlar": [
+            {
+              "ad": "Deprem",
+              "gorsel": "afetlere-hazirlik-deprem.jpg",
+              "alt": "Depremde yıkılmış bir bina",
+              "yazi": "Yer kabuğundaki kırılmalarla yer sarsılır. Dayanıksız binalar zararı artırır.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Sel",
+              "gorsel": "afetlere-hazirlik-sel.jpg",
+              "alt": "Su basmış bir evin bahçesi",
+              "yazi": "Çok yağmur yağınca ya da karlar eriyince sular taşar.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Heyelan",
+              "gorsel": "afetlere-hazirlik-heyelan.jpg",
+              "alt": "Yamaçtan kaymış toprak ve ağaçlar",
+              "yazi": "Yamaçtaki toprak ve taşlar aşağı kayar.",
+              "renk": "yesil"
+            },
+            {
+              "ad": "Çığ",
+              "gorsel": "afetlere-hazirlik-cig.jpg",
+              "alt": "Dik yamaçtan aşağı kayan kar",
+              "yazi": "Dik yamaçta biriken kar birden aşağı kayar.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Orman Yangını",
+              "gorsel": "afetlere-hazirlik-yangin.jpg",
+              "alt": "Alevler içinde çalılar ve ağaçlar",
+              "yazi": "Ağaçlar ve otlar tutuşur, ateş hızla yayılır. Ormanda ateş yakmayız.",
+              "renk": "turuncu"
+            }
+          ]
+        },
+        {
+          "baslik": "Afet Öncesi, Sırası ve Sonrası",
+          "yazi": [
+            "Önce hazırlanırız: Dolapları duvara sabitler, afet çantamızı ve aile planımızı hazırlar, tatbikat yaparız.",
+            "Deprem sırasında çöker, kapanır, tutunuruz. Selde yüksek yere çıkar, suya girmeyiz.",
+            "Sonra asansöre binmeden dışarı çıkar, toplanma alanına yürürüz. Hasarlı binaya geri girmeyiz."
+          ]
+        },
+        {
+          "baslik": "Afet ve Acil Durum Çantasında Neler Olur?",
+          "kartlar": [
+            {
+              "ad": "Su ve Yiyecek",
+              "gorsel": "afetlere-hazirlik-su.jpg",
+              "alt": "Mavi zeminde su şişeleri",
+              "yazi": "Su, konserve, bisküvi ve kuru meyve ilk üç gün yetmelidir.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Sağlık",
+              "gorsel": "afetlere-hazirlik-ilk-yardim.jpg",
+              "alt": "İlk yardım çantası",
+              "yazi": "İlk yardım çantası, sürekli kullanılan ilaçlar ve sabun koyarız.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Haberleşme",
+              "gorsel": "afetlere-hazirlik-radyo.jpg",
+              "alt": "Pilli bir radyo",
+              "yazi": "Pilli radyodan haberleri dinler, düdükle yerimizi belli ederiz.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "Afet çantası bize kaç gün yetmelidir?",
+              "cevap": "İlk üç gün, yani 72 saat yetmelidir."
+            },
+            {
+              "soru": "Çantayı ne zaman kontrol ederiz?",
+              "cevap": "Altı ayda bir açar, son kullanma tarihlerine bakarız."
+            },
+            {
+              "soru": "Sığ sel suyundan yürüyerek geçebilir miyiz?",
+              "cevap": "Hayır. Hızlı akan su sığ olsa bile bizi sürükleyebilir."
+            },
+            {
+              "soru": "112’yi ararken hangi bilgileri veririz?",
+              "cevap": "Adımızı, ne olduğunu ve bulunduğumuz adresi söyleriz."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Avizesi sallanan Zeynep’in ailesinin hikâyesi",
+            "Evdeki tehlikeleri bulma sayfası",
+            "Çök, kapan, tutun hareketinin çizimleri",
+            "Afet çantası ve örnek aile afet planı",
+            "“Sen ne dersin?” ve “Sıra sende” soruları",
+            "Kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }
