@@ -392,7 +392,7 @@
               "yazi": "Çok ağır varlıkları ölçeriz.",
               "maddeler": [
                 "1 ton 1000 kilogramdır.",
-                "Yarım ton 500 kilogramdır."
+                "Ton, çok ağır yüklerde kullanılır."
               ],
               "ornek": "fil, tır, gemi",
               "renk": "mor"
@@ -432,8 +432,8 @@
           "liste": [
             "Uzunluk ve kütle için iki ayrı bölüm",
             "Cetvel, mezura, şerit metre ve terazi kullanma",
-            "Santimetre, metre ve kilometre dönüşümleri",
-            "Gram, kilogram ve ton dönüşümleri",
+            "Metre ve santimetre dönüşümleri",
+            "Kilogram ve gram dönüşümleri",
             "Uzunluk ve kütleyle toplama ve çıkarma",
             "Adım adım çözülen problemler",
             "Kavram haritası ve 15 “Sıra sende” çalışması"
