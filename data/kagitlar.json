@@ -154,6 +154,20 @@
       "sinif": 4,
       "ders": "Sosyal Bilgiler",
       "yapraklar": { "e": 5, "t": 3, "n": 3 }
+    },
+    {
+      "kod": "2-mat-toplama-cikarma-iliskisi",
+      "konu": "Toplama ve Çıkarma İşlemlerinin İlişkisi",
+      "sinif": 2,
+      "ders": "Matematik",
+      "yapraklar": { "e": 12, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "2-mat-carpma-bolme",
+      "konu": "Çarpma ve Bölme İşlemleri",
+      "sinif": 2,
+      "ders": "Matematik",
+      "yapraklar": { "e": 16, "t": 5, "n": 5 }
     }
   ]
 }

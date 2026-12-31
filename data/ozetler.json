@@ -2222,6 +2222,185 @@
           ]
         }
       ]
+    },
+    "2-mat-toplama-cikarma-iliskisi": {
+      "kisa": "Toplama ile çıkarma birbirinin ters işlemidir. Birinin yaptığını öbürü geri alır. Bu ilişkiyle gizli sayıları bulur, işlemlerimizi kontrol ederiz.",
+      "bolumler": [
+        {
+          "baslik": "Toplama ve Çıkarma Nasıl İlişkilidir?",
+          "yazi": [
+            "26 taşa 12 taş eklersek 38 olur. 38 taştan 12 taşı geri alırsak yine 26 taşa döneriz. Toplama ile çıkarma ters işlemlerdir.",
+            "35, 24 ve 59 birbirine bağlıdır: 35 + 24 = 59, 24 + 35 = 59, 59 − 35 = 24 ve 59 − 24 = 35. 59 bütündür, 35 ile 24 parçalardır."
+          ]
+        },
+        {
+          "baslik": "Gizli Sayıyı Nasıl Buluruz?",
+          "kartlar": [
+            {
+              "ad": "Gizli Toplanan",
+              "gorsel": "toplama-cikarma-iliskisi-toplanan.jpg",
+              "alt": "Üst üste duran renkli deniz taşları",
+              "yazi": "27 + ? = 63 ise toplamdan bildiğimiz toplananı çıkarırız: 63 − 27 = 36.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Gizli Eksilen",
+              "gorsel": "toplama-cikarma-iliskisi-eksilen.jpg",
+              "alt": "Fırından çıkan bir tepsi kurabiye",
+              "yazi": "? − 18 = 34 ise fark ile çıkanı toplarız: 34 + 18 = 52.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Gizli Çıkan",
+              "gorsel": "toplama-cikarma-iliskisi-cikan.jpg",
+              "alt": "Gökyüzünde renkli sıcak hava balonu",
+              "yazi": "81 − ? = 46 ise eksilenden farkı çıkarırız: 81 − 46 = 35.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Para Üstü",
+              "gorsel": "toplama-cikarma-iliskisi-para-ustu.jpg",
+              "alt": "Elden ele verilen alışveriş torbası",
+              "yazi": "80 TL verdik, 57 TL tuttu, 23 TL geri aldık. 57 + 23 = 80, doğru.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Toplasam mı, Çıkarsam mı?",
+          "yazi": [
+            "Kendimize sorarız: Gizli olan bütün mü, parça mı? Bütün gizliyse toplarız, parça gizliyse çıkarırız."
+          ]
+        },
+        {
+          "baslik": "İşlemimizi Nasıl Kontrol Ederiz?",
+          "yazi": [
+            "Çıkarmadan sonra fark ile çıkanı toplarız. Eksilene dönersek işlemimiz doğrudur. 74 − 36 = 38 işleminde 38 + 36 = 74 olduğu için sonuç doğrudur."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "38 + 45 = 83 ise 83 − 45 kaçtır?",
+              "cevap": "38’dir. Çıkarma, toplamanın yaptığını geri alır."
+            },
+            {
+              "soru": "Gizli toplananın başta ya da sonda olması sonucu değiştirir mi?",
+              "cevap": "Hayır. İkisinde de toplamdan bildiğimiz toplananı çıkarırız."
+            },
+            {
+              "soru": "Bulduğumuz eksilen, çıkandan küçükse ne anlarız?",
+              "cevap": "Bir yanlış yaptığımızı anlarız. Eksilen bütündür, çıkandan küçük olamaz."
+            },
+            {
+              "soru": "91 − 48 = 33 işlemi doğru mu?",
+              "cevap": "Hayır. 33 + 48 = 81 eder, 91’e dönmez. Doğru sonuç 43’tür."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Tuna’nın kapalı kumbarasının hikâyesi",
+            "Bütün ve parçalarla dört kardeş işlem",
+            "Bir işlemi tersine çevirme",
+            "Gizli toplananı, eksileni ve çıkanı bulma",
+            "Ters işlemle kontrol",
+            "“Sen ne dersin?” ve “Sıra sende” soruları, kavram haritası"
+          ]
+        }
+      ]
+    },
+    "2-mat-carpma-bolme": {
+      "kisa": "Çarpma, aynı sayıyı tekrar tekrar toplamanın kısa yoludur. Bölme, bir bütünü eşit gruplara ayırmaktır. İkisi de eşit gruplarla yapılır.",
+      "bolumler": [
+        {
+          "baslik": "Çarpma Nedir?",
+          "yazi": [
+            "4 tabağın her birinde 5 çilek varsa 5 + 5 + 5 + 5 = 20 eder. Bunu kısaca 4 × 5 = 20 diye yazarız. 4 ile 5 çarpan, 20 çarpımdır.",
+            "Çarpanların yeri değişirse çarpım değişmez: 3 × 5 = 15 ve 5 × 3 = 15."
+          ]
+        },
+        {
+          "baslik": "Eşit Gruplar Nerede Karşımıza Çıkar?",
+          "kartlar": [
+            {
+              "ad": "Çarpma",
+              "gorsel": "carpma-bolme-carpma.jpg",
+              "alt": "Beyaz kutuda altı yumurta",
+              "yazi": "Bir kutuda 6 yumurta varsa 3 kutuda 3 × 6 = 18 yumurta olur.",
+              "renk": "turuncu"
+            },
+            {
+              "ad": "Düzenli Sıralar",
+              "gorsel": "carpma-bolme-siralar.jpg",
+              "alt": "Kapta sıra sıra dizilmiş kekler",
+              "yazi": "Sıra sayısı ile bir sıradaki kek sayısını çarparız.",
+              "renk": "mor"
+            },
+            {
+              "ad": "Deste ve Düzine",
+              "gorsel": "carpma-bolme-deste.jpg",
+              "alt": "Kutusunda dizili boya kalemleri",
+              "yazi": "1 deste 10, 1 düzine 12 tanedir. 3 deste kalem 3 × 10 = 30 kalemdir.",
+              "renk": "mavi"
+            },
+            {
+              "ad": "Bölme",
+              "gorsel": "carpma-bolme-bolme.jpg",
+              "alt": "Tahta kâsede çilekler",
+              "yazi": "18 çileği 3 kâseye eşit paylaştırırsak her kâseye 18 ÷ 3 = 6 çilek düşer.",
+              "renk": "yesil"
+            }
+          ]
+        },
+        {
+          "baslik": "Bölme Nedir?",
+          "yazi": [
+            "12 elmayı 3 tabağa eşit paylaştırırsak her tabağa 4 elma düşer: 12 ÷ 3 = 4. 12 bölünen, 3 bölen, 4 bölümdür. Hiç artmadığı için kalan 0’dır.",
+            "Bölme, aynı sayıyı tekrar tekrar çıkarmanın kısa yoludur: 12 − 4 = 8, 8 − 4 = 4, 4 − 4 = 0. Üç kez çıkardık, 12 ÷ 4 = 3."
+          ]
+        },
+        {
+          "baslik": "0 ve 1 ile Çarpma",
+          "yazi": [
+            "Bir sayıyı 1 ile çarparsak sonuç o sayının kendisi olur: 5 × 1 = 5. Bir sayıyı 0 ile çarparsak sonuç 0 olur: 5 × 0 = 0."
+          ]
+        },
+        {
+          "baslik": "Birlikte Düşünelim",
+          "sorular": [
+            {
+              "soru": "3 + 3 + 4 toplamını çarpma olarak yazabilir miyiz?",
+              "cevap": "Hayır. Çarpma için bütün grupların eşit olması gerekir."
+            },
+            {
+              "soru": "Çarpacağımızı ya da böleceğimizi nasıl anlarız?",
+              "cevap": "Bütünü arıyorsak çarparız. Bütün belliyse ve eşit gruplara ayırıyorsak böleriz."
+            },
+            {
+              "soru": "6 × 4’ü unutursak ne yapabiliriz?",
+              "cevap": "5 × 4 = 20 olduğunu biliyorsak bir 4 daha ekleriz: 24."
+            },
+            {
+              "soru": "4 × 3 ile 4 + 3 aynı mıdır?",
+              "cevap": "Hayır. 4 × 3, dört tane 3 demektir ve 12 eder. 4 + 3 ise 7 eder."
+            }
+          ]
+        },
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Ceren ile dedesinin piknik sofrası hikâyesi",
+            "Tekrarlı toplama, düzenli sıralar ve sayı doğrusu",
+            "1’lerden 5’lere çarpım tablosu",
+            "Eşit paylaştırma, gruplandırma ve ardışık çıkarma",
+            "Bölü çizgisiyle bölme ve sayıların adları",
+            "“Sen ne dersin?” ve “Sıra sende” soruları, kavram haritası"
+          ]
+        }
+      ]
     }
   }
 }
