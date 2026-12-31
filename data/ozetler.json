@@ -2401,6 +2401,32 @@
           ]
         }
       ]
+    },
+    "2-turkce-okuma": {
+      "kisa": "Üç okuma metni, soruları ve etkinlikleri: Kayıp Eldiven, Kirpinin Kış Uykusu, Dedeme Çorba. Her metin önlü arkalı bir yapraktır; olay sıralama, doğru-yanlış, boşluk doldurma ve haritada yol bulma gibi etkinliklerle okuduğunu anlamayı geliştirir.",
+      "bolumler": [
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Kayıp Eldiven: olayları sıralama, doğru-yanlış, metinde cevap arama",
+            "Kirpinin Kış Uykusu: kimlik kartı, boşluk doldurma, cevaba uygun soru yazma",
+            "Dedeme Çorba: haritada yol çizme, neden-sonuç eşleştirme"
+          ]
+        }
+      ]
+    },
+    "3-turkce-okuma": {
+      "kisa": "Üç okuma metni, soruları ve etkinlikleri: Kırık Saksı, Buzun Üstündeki Babalar, Oyuncak Takas Şenliği. Hikâye, bilgi metni, haber ve günlük okunur; ana fikir bulma, paragrafa başlık seçme ve iki metni karşılaştırma çalışılır.",
+      "bolumler": [
+        {
+          "baslik": "Bu PDF'te Neler Var?",
+          "liste": [
+            "Kırık Saksı: duygular, metinden kanıt bulma, ana fikir",
+            "Buzun Üstündeki Babalar: tahmin etme, paragrafa başlık bulma, özet tamamlama",
+            "Oyuncak Takas Şenliği: haber ile günlüğü karşılaştırma, bilgi ve duygu cümleleri"
+          ]
+        }
+      ]
     }
   }
 }

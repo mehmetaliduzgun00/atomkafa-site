@@ -168,6 +168,20 @@
       "sinif": 2,
       "ders": "Matematik",
       "yapraklar": { "e": 16, "t": 5, "n": 5 }
+    },
+    {
+      "kod": "2-turkce-okuma",
+      "konu": "Okuma Metinleri ve Soruları",
+      "sinif": 2,
+      "ders": "Türkçe",
+      "yapraklar": { "e": 3 }
+    },
+    {
+      "kod": "3-turkce-okuma",
+      "konu": "Okuma Metinleri ve Soruları",
+      "sinif": 3,
+      "ders": "Türkçe",
+      "yapraklar": { "e": 3 }
     }
   ]
 }
