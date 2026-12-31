@@ -2425,6 +2425,34 @@
     "3-turkce-okuma-e3": {
       "kisa": "Aynı günü anlatan iki metin: okul gazetesinin haberi ve Defne’nin günlüğü. İki metni karşılaştırma, haber sorularını cevaplama, bilgi ve duygu cümlelerini ayırma etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
       "bolumler": []
+    },
+    "2-sinif-eldesiz-toplama-islemleri": {
+      "kisa": "Eldesiz toplama alıştırmaları: onluk ve birlik bloklarıyla toplama, alt alta toplama, yan yana verilen işlemi alt alta yazma ve sonucu aynı olan işlemleri bulma. Önlü arkalı iki yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-eldeli-toplama-islemleri": {
+      "kisa": "Eldeli toplama alıştırmaları: 10 birliği 1 onluğa çevirme, eldeyi yazarak alt alta toplama ve silinen rakamları bulma. Önlü arkalı iki yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-onluk-bozmadan-cikarma-islemleri": {
+      "kisa": "Onluk bozmadan çıkarma alıştırmaları: blokların üstünü çizerek çıkarma, alt alta çıkarma ve sonucu toplayarak kontrol etme. Önlü arkalı iki yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-onluk-bozarak-cikarma-islemleri": {
+      "kisa": "Onluk bozarak çıkarma alıştırmaları: 1 onluğu 10 birliğe çevirme, alt alta çıkarma ve sonuçları karşılaştırma. Önlü arkalı iki yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-karisik-toplama-cikarma-islemleri": {
+      "kisa": "Karışık işlem alıştırmaları: eldeli ve eldesiz toplama, onluk bozarak ve bozmadan çıkarma, işarete bakarak toplama ya da çıkarma yapma. Önlü arkalı üç yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-carpma-islemleri": {
+      "kisa": "Alt alta çarpma alıştırmaları: 10’a kadar sayıları 5’e kadar sayılarla çarpma. Baştan sona yalnız işlem; önlü arkalı bir yaprak.",
+      "bolumler": []
+    },
+    "2-sinif-bolme-islemleri": {
+      "kisa": "Kalansız bölme alıştırmaları: 20’ye kadar sayıları 2, 3, 4 ve 5’e bölme. Baştan sona yalnız işlem; önlü arkalı bir yaprak.",
+      "bolumler": []
     }
   }
 }

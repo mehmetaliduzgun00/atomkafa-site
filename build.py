@@ -353,10 +353,11 @@ def pdf_yolu(pdf_adi):
 
 
 def cevap_yapraklari(cevap):
-    """Kâğıt kodunun yaprakları: "3-mat-paralar-t" o türün bütün yaprakları, "2-turkce-okuma-e1" yalnız o yaprak."""
+    """Kâğıt kodunun yaprakları: "3-mat-paralar-t" o türün bütün yaprakları, "2-turkce-okuma-e1" yalnız o yaprak,
+    "2-mat-carpma-bolme-e3+4" yalnız 3. ve 4. yaprak."""
     kod, harf = cevap.rsplit("-", 1)
     if harf[1:]:
-        return [cevap]
+        return [f"{kod}-{harf[0]}{no}" for no in harf[1:].split("+")]
     konu = next(k for k in kagit_veri["konular"] if k["kod"] == kod)
     return [f"{cevap}{no}" for no in range(1, konu["yapraklar"][harf] + 1)]
 
@@ -726,10 +727,11 @@ def konu_sayfasi(d, klasor, tur_adi):
         dosya, sayfalar = cevap_pdf(d)
     if cevap_var(d) and not d["cevap"].endswith(".pdf"):
         kod, harf = d["cevap"].rsplit("-", 1)
-        tek = bool(harf[1:])  # yalnız bir yaprağın cevabı: QR doğrudan onu açar, numara seçilmez
+        tek = len(cevap_yapraklari(d["cevap"])) == 1  # yalnız bir yaprağın cevabı: QR doğrudan onu açar, numara seçilmez
+        secme = bool(harf[1:]) and not tek  # konunun birkaç yaprağı: QR bu sayfanın kendi cevap bölümünü açar
         yapraklar = "" if tek else "".join(f'<a href="{k}c/{y}/index.html" aria-label="{no}. yaprağın cevapları">{no}</a>' for no, y in enumerate(cevap_yapraklari(d["cevap"]), 1))
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2, box_size=10)
-        qr.add_data(f"{BASE_URL}/c/{d['cevap']}/" if tek else f"{BASE_URL}/c/{kod}/#{harf}")
+        qr.add_data(f"{BASE_URL}/c/{d['cevap']}/" if tek else f"{BASE_URL}/{yol.removesuffix('index.html')}#cevap" if secme else f"{BASE_URL}/c/{kod}/#{harf}")
         qr.make(fit=True)
         gorsel = f"pdf/sayfalar/{Path(dosya).stem}-qr.svg"
         qr.make_image(image_factory=SvgPathImage).save(str(DIST / gorsel))
@@ -783,12 +785,13 @@ def unite_kutulari(ders, ogeler, klasor):
     """Bir dersin üniteleri ve konu kareleri. Bilgisayarda hep açık; telefonda başlığa dokununca açılır (DERS_BETIGI)."""
     kutular = []
     bolum, bolumun = BOLUM_ADI[ders["ders"]]
-    # "ayri" bölüm (Türkçe, Okuduğunu Anlama) tema değildir: en üstte durur, boşken yalnız etkinlik sayfasında görünür.
+    # "ayri" bölüm (Türkçe, Okuduğunu Anlama; Matematik, 4 İşlem Becerisi) tema değildir: en üstte durur.
+    # Kendi türünün sayfasında hep, öbür türlerde kaydı varsa görünür; Okuduğunu Anlama etkinlik sayfasında boşken de durur.
     for no, u in sorted(enumerate(ders["uniteler"], 1), key=lambda x: not x[1].get("ayri")):
         kayitlar = [d for d in ogeler if d["ders"] == ders["ders"] and d["unite"] == no]
         if klasor in TUR_DERSI and not u.get("ayri"):
             continue
-        if u.get("ayri") and not kayitlar and klasor != "etkinlik-kagitlari" and klasor not in TUR_DERSI:
+        if u.get("ayri") and not kayitlar and klasor not in TUR_DERSI and not (klasor == "etkinlik-kagitlari" and ders["ders"] == "Türkçe"):
             continue
         kareler, sayi = [], 0
         ek_konular = dict.fromkeys(d["konu"] for d in kayitlar)
@@ -802,7 +805,7 @@ def unite_kutulari(ders, ogeler, klasor):
         zemin, vurgu = UNITE_RENK[(no - 1) % len(UNITE_RENK)]
         ic = f'<div class="konu-kareler">{"".join(kareler)}</div>' if kareler else '<p class="unite-bos">Bu ' + ("bölümün" if u.get("ayri") else bolumun) + ' çalışmaları yakında burada.</p>'
         kimlik = f"unite-{arama_kisa(ders['ders'])}-{no}"
-        bilgi = " · ".join(["Okuma Metinleri" if u.get("ayri") else f"{no}. {bolum}"] + ([f"{sayi} konu"] if sayi and not u.get("ayri") else []) + ([f"{len(kayitlar)} hazır"] if kayitlar else []))
+        bilgi = " · ".join([u["etiket"] if u.get("ayri") else f"{no}. {bolum}"] + ([f"{sayi} konu"] if sayi and not u.get("ayri") else []) + ([f"{len(kayitlar)} hazır"] if kayitlar else []))
         kutular.append(f"""<section class="unite" style="--zemin:{zemin};--vurgu:{vurgu}">
 <h2 class="unite-ust"><button type="button" class="unite-ac" aria-expanded="true" aria-controls="{kimlik}" disabled><span class="unite-simge" aria-hidden="true">{u["simge"]}</span><span class="unite-yazi"><small>{bilgi}</small>{e(u["ad"])}</span><span class="unite-ok" aria-hidden="true">▾</span></button></h2>
 <div class="unite-ic" id="{kimlik}">{ic}</div></section>""")
@@ -906,21 +909,22 @@ TURLER = [
     ("yeni-nesil-sorular", "Yeni Nesil Sorular", "yeni-nesil", "yeni nesil soru"),
     ("yaprak-testler", "Yaprak Testler", "yaprak-test", "yaprak test"),
     ("okudugunu-anlama-metinleri", "Okuduğunu Anlama Metinleri", "okuma-metni", "okuduğunu anlama metni"),
+    ("dort-islem-becerisi", "4 İşlem Becerisi", "islem-becerisi", "toplama, çıkarma, çarpma ve bölme alıştırması"),
 ]
 # Yalnız bir dersi olan tür: öbür derslerde görünmez. Metinler Etkinlik Kağıtları'ndaki "ayri" bölümde de listelenir.
-TUR_DERSI = {"okudugunu-anlama-metinleri": "Türkçe"}
+TUR_DERSI = {"okudugunu-anlama-metinleri": "Türkçe", "dort-islem-becerisi": "Matematik"}
 TUR_KLASORU = {tur: klasor for klasor, _, tur, _ in TURLER}
 # Tek bir PDF'nin adı
-TUR_TEKIL = {"konu-anlatimi": "Konu Anlatımı", "defter-notu": "Defter Notu", "etkinlik": "Etkinlik Kağıdı", "yeni-nesil": "Yeni Nesil Sorular", "yaprak-test": "Yaprak Test", "okuma-metni": "Okuduğunu Anlama Metni"}
+TUR_TEKIL = {"konu-anlatimi": "Konu Anlatımı", "defter-notu": "Defter Notu", "etkinlik": "Etkinlik Kağıdı", "yeni-nesil": "Yeni Nesil Sorular", "yaprak-test": "Yaprak Test", "okuma-metni": "Okuduğunu Anlama Metni", "islem-becerisi": "4 İşlem Becerisi"}
 # Her içerik türünün kendi rengi (menü noktası, kart şeridi, sınıf düğmeleri)
 TUR_RENK = {
     "konu-anlatimi": "#2F6FDB", "defter-notlari": "#2BA36B", "etkinlik-kagitlari": "#F28C28",
-    "yeni-nesil-sorular": "#7A52C7", "yaprak-testler": "#D64541", "okudugunu-anlama-metinleri": "#0E8C9B",
+    "yeni-nesil-sorular": "#7A52C7", "yaprak-testler": "#D64541", "okudugunu-anlama-metinleri": "#0E8C9B", "dort-islem-becerisi": "#C2570C",
 }
 TUR_SIMGE = {"konu-anlatimi": "📘", "defter-notlari": "📒", "etkinlik-kagitlari": "✂️",
-             "yeni-nesil-sorular": "🧩", "yaprak-testler": "📝", "okudugunu-anlama-metinleri": "🔖"}
+             "yeni-nesil-sorular": "🧩", "yaprak-testler": "📝", "okudugunu-anlama-metinleri": "🔖", "dort-islem-becerisi": "🧮"}
 TUR_PASTEL = {"konu-anlatimi": "#CFE0FB", "defter-notlari": "#CDEFDD", "etkinlik-kagitlari": "#FFE0BF",
-              "yeni-nesil-sorular": "#E3D8F8", "yaprak-testler": "#FAD4D4", "okudugunu-anlama-metinleri": "#C9EEF0"}
+              "yeni-nesil-sorular": "#E3D8F8", "yaprak-testler": "#FAD4D4", "okudugunu-anlama-metinleri": "#C9EEF0", "dort-islem-becerisi": "#FFD9BF"}
 OGRETMEN_SAYFALARI = [
     ("haftalik-ders-defteri", "Haftalık Ders Defteri", "📓", "#C9DCFB", "Haftanın ders defteri yazıları"),
     ("gunluk-planlar", "Günlük Planlar", "🗓️", "#C7EDD9", "Her ders için hazır plan"),
@@ -1035,7 +1039,7 @@ def tur_sayfalari():
             govde = f"""<section class="p-sayfa-ust unite-sayfa"><div class="kapsayici">
 <nav class="ekmek"><a href="../index.html">{e(ad)}</a></nav>
 <h1 class="p-baslik">{n}. Sınıf <span class="bas-ders"></span>{e(ad)}</h1>
-<p class="p-giris">{"Metne dokun" if klasor in TUR_DERSI else "Dersini seç, konuya dokun"}: ön izle, yazdır, indir.</p>
+<p class="p-giris">{("Metne" if klasor == "okudugunu-anlama-metinleri" else "Konuya") + " dokun" if klasor in TUR_DERSI else "Dersini seç, konuya dokun"}: ön izle, yazdır, indir.</p>
 <div class="filtreler sinif-gecis">{diger_siniflar}</div>{tur_gecis(n, "../../", klasor)}{dersler}</div></section>
 <section class="p-bolum" style="padding-top:.6rem"><div class="kapsayici">{icerik}</div></section>{ek}
 {DERS_BETIGI}"""
@@ -1604,14 +1608,14 @@ def dogrula():
         cevap = d.get("cevap")
         if d.get("tur") not in TUR_TEKIL:
             raise SystemExit(f"Bilinmeyen tür: {d.get('tur')} ({d['ad']})")
-        if cevap and not ((SRC / "pdf" / cevap).exists() if cevap.endswith(".pdf") else cevap in kagitlar):
+        if cevap and not ((SRC / "pdf" / cevap).exists() if cevap.endswith(".pdf") else cevap in kagitlar or "+" in cevap and set(cevap_yapraklari(cevap)) <= kagitlar):
             raise SystemExit(f"Cevap anahtarı bulunamadı: {cevap} ({d['ad']})")
         ders = next((x for x in unite_veri if x["sinif"] == int(d["sinif"]) and x["ders"] == d.get("ders")), None)
         if not ders:
             raise SystemExit(f"data/uniteler.json içinde bu ders yok: {d['sinif']}. sınıf {d.get('ders')} ({d['ad']})")
         if konu_sayfasi_var(d) and d.get("ozet") not in ozet_veri:
             print(f"::warning file=data/pdfler.json::özet yazılmamış: {d['ad']} ({d['tur']}). data/ozetler.json'a konunun özetini ekle (README: Konu özeti).")
-        if not d.get("aranan") and d["tur"] != "okuma-metni":  # türün adı zaten aranan ad
+        if not d.get("aranan") and d["tur"] not in ("okuma-metni", "islem-becerisi"):  # kendi adı zaten aranan ad
             # "::warning::" satırını GitHub Actions sarı uyarı olarak gösterir; yayın durmaz.
             print(f"::warning file=data/pdfler.json::aranan yazılmamış: {d['ad']} ({d['tur']}). İnsanların Google'da aradığı konu adını ekle (README: Google'da bulunma).")
         if not d.get("konu") or d.get("unite") not in range(1, len(ders["uniteler"]) + 1):

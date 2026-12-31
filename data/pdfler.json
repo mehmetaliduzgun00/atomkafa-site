@@ -1584,6 +1584,90 @@
       "tarih": "2026-12-31",
       "unite": 9,
       "konu": "Oyuncak Takas Şenliği"
+    },
+    {
+      "ad": "Eldesiz Toplama",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-eldesiz-toplama-islemleri",
+      "dosya": "2-sinif-eldesiz-toplama-islemleri.pdf",
+      "cevap": "2-mat-toplama-cikarma-problemleri-e1+2",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Eldesiz Toplama"
+    },
+    {
+      "ad": "Eldeli Toplama",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-eldeli-toplama-islemleri",
+      "dosya": "2-sinif-eldeli-toplama-islemleri.pdf",
+      "cevap": "2-mat-toplama-cikarma-problemleri-e3+4",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Eldeli Toplama"
+    },
+    {
+      "ad": "Onluk Bozmadan Çıkarma",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-onluk-bozmadan-cikarma-islemleri",
+      "dosya": "2-sinif-onluk-bozmadan-cikarma-islemleri.pdf",
+      "cevap": "2-mat-toplama-cikarma-problemleri-e5+6",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Onluk Bozmadan Çıkarma"
+    },
+    {
+      "ad": "Onluk Bozarak Çıkarma",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-onluk-bozarak-cikarma-islemleri",
+      "dosya": "2-sinif-onluk-bozarak-cikarma-islemleri.pdf",
+      "cevap": "2-mat-toplama-cikarma-problemleri-e7+8",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Onluk Bozarak Çıkarma"
+    },
+    {
+      "ad": "Karışık Toplama ve Çıkarma",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-karisik-toplama-cikarma-islemleri",
+      "dosya": "2-sinif-karisik-toplama-cikarma-islemleri.pdf",
+      "cevap": "2-mat-toplama-cikarma-problemleri-e9+10+11",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Karışık Toplama ve Çıkarma"
+    },
+    {
+      "ad": "Alt Alta Çarpma",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-carpma-islemleri",
+      "dosya": "2-sinif-carpma-islemleri.pdf",
+      "cevap": "2-mat-carpma-bolme-e15",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Alt Alta Çarpma"
+    },
+    {
+      "ad": "Alt Alta Bölme",
+      "sinif": 2,
+      "tur": "islem-becerisi",
+      "ders": "Matematik",
+      "ozet": "2-sinif-bolme-islemleri",
+      "dosya": "2-sinif-bolme-islemleri.pdf",
+      "cevap": "2-mat-carpma-bolme-e16",
+      "tarih": "2026-12-31",
+      "unite": 7,
+      "konu": "Alt Alta Bölme"
     }
   ]
 }

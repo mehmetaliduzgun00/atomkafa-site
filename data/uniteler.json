@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); Sayfada bölümler MEB'in o derste kullandığı adla yazılır (build.py BOLUM_ADI): Türkçe ve Matematik tema, Hayat Bilgisi ve Sosyal Bilgiler öğrenme alanı, Fen Bilimleri ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur. ayri: true olan bölüm MEB teması değildir (Türkçe, Okuduğunu Anlama): tema sayısına girmez, etkinlik sayfasında en üstte durur; her zaman listenin sonuna yazılır ki temaların sırası kaymasın.",
+  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); Sayfada bölümler MEB'in o derste kullandığı adla yazılır (build.py BOLUM_ADI): Türkçe ve Matematik tema, Hayat Bilgisi ve Sosyal Bilgiler öğrenme alanı, Fen Bilimleri ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur. ayri: true olan bölüm MEB teması değildir (Türkçe, Okuduğunu Anlama; Matematik, 4 İşlem Becerisi): tema sayısına girmez, listede en üstte durur, etiket küçük üst yazısıdır; her zaman listenin sonuna yazılır ki temaların sırası kaymasın.",
   "dersler": [
     {"sinif": 1, "ders": "Türkçe", "uniteler": [
       {"ad": "Güzel Davranışlarımız", "simge": "😊", "konular": []},
@@ -10,7 +10,7 @@
       {"ad": "Minik Kâşifler", "simge": "🔍", "konular": []},
       {"ad": "Atalarımızın İzleri", "simge": "🏺", "konular": []},
       {"ad": "Sorumluluklarımızın Farkındayız", "simge": "📋", "konular": []},
-      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "etiket": "Okuma Metinleri", "konular": []}
     ]},
     {"sinif": 1, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Rakamlar ve Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sıra Sayıları", "simge": "🥇"}, {"ad": "Büyüklükleri Karşılaştırma", "simge": "⚖️"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -19,7 +19,8 @@
       {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "➕", "konular": [{"ad": "Toplama ve Çıkarma İşlemlerini Çözümleme", "simge": "➕"}, {"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerinde Eşitlik", "simge": "🟰"}, {"ad": "Toplama ve Çıkarma İşlemlerinin İlişkisi", "simge": "🔄"}]},
       {"ad": "Nesnelerin Geometrisi (1)", "simge": "🧩", "konular": [{"ad": "Uzamsal İlişkiler", "simge": "📍"}, {"ad": "Eş Nesneler", "simge": "👯"}]},
       {"ad": "Nesnelerin Geometrisi (2)", "simge": "🔺", "konular": [{"ad": "Nesnelerin Biçimsel Özellikleri", "simge": "📦"}, {"ad": "Geometrik Yapılardaki Geometrik Şekiller", "simge": "🏠"}, {"ad": "Geometrik Şekilleri Sınıflandırma", "simge": "🔺"}]},
-      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]},
+      {"ad": "4 İşlem Becerisi", "simge": "🧮", "ayri": true, "etiket": "İşlem Kâğıtları", "konular": []}
     ]},
     {"sinif": 1, "ders": "Hayat Bilgisi", "uniteler": [
       {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Öğretmen ve Arkadaşlar", "simge": "👩‍🏫"}, {"ad": "Okul Ortamı", "simge": "🏫"}, {"ad": "Sınıf ve Okul Kuralları", "simge": "📋"}, {"ad": "Bireysel Özellikler", "simge": "🙋"}]},
@@ -38,7 +39,7 @@
       {"ad": "Mucit Çocuk", "simge": "💡", "konular": []},
       {"ad": "Kültür Hazinemiz", "simge": "🏺", "konular": []},
       {"ad": "Haklarımızı Biliyoruz", "simge": "⚖️", "konular": []},
-      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "etiket": "Okuma Metinleri", "konular": []}
     ]},
     {"sinif": 2, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -46,7 +47,8 @@
       {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "➕", "konular": [{"ad": "Toplama ve Çıkarma İşlemleriyle İlgili Problemler", "simge": "🤔"}, {"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerinin İlişkisi", "simge": "🔄"}, {"ad": "Çarpma ve Bölme İşlemleri", "simge": "✖️"}, {"ad": "Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "🎯"}, {"ad": "Dört İşlemde Eşitlik", "simge": "🟰"}]},
       {"ad": "Nesnelerin Geometrisi (1)", "simge": "🧊", "konular": [{"ad": "Geometrik Cisimler", "simge": "🧊"}, {"ad": "Geometrik Cisim Modelleri", "simge": "📦"}, {"ad": "Geometrik Şekil Modelleri", "simge": "🔺"}, {"ad": "Geometrik Şekil ve Cisimlerin Biçimsel Özellikleri", "simge": "🔍"}, {"ad": "Sıvı Miktarını Tahmin Etme", "simge": "🥛"}]},
       {"ad": "Nesnelerin Geometrisi (2)", "simge": "🦋", "konular": [{"ad": "Yer ve Yön Bulma", "simge": "🧭"}, {"ad": "Simetri", "simge": "🦋"}]},
-      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]},
+      {"ad": "4 İşlem Becerisi", "simge": "🧮", "ayri": true, "etiket": "İşlem Kâğıtları", "konular": [{"ad": "Eldesiz Toplama", "simge": "➕"}, {"ad": "Eldeli Toplama", "simge": "➕"}, {"ad": "Onluk Bozmadan Çıkarma", "simge": "➖"}, {"ad": "Onluk Bozarak Çıkarma", "simge": "➖"}, {"ad": "Karışık Toplama ve Çıkarma", "simge": "🔀"}, {"ad": "Alt Alta Çarpma", "simge": "✖️"}, {"ad": "Alt Alta Bölme", "simge": "➗"}]}
     ]},
     {"sinif": 2, "ders": "Hayat Bilgisi", "uniteler": [
       {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Zaman Yönetimi", "simge": "⏰"}, {"ad": "İletişim Kuralları", "simge": "💬"}, {"ad": "Arkadaşlık İlişkilerini Etkileyen Davranışlar", "simge": "🤝"}, {"ad": "Sınıf İçi Karar Alma Süreçleri", "simge": "🗳️"}]},
@@ -65,7 +67,7 @@
       {"ad": "Bilim Yolculuğu", "simge": "🔬", "konular": []},
       {"ad": "Millî Kültürümüz", "simge": "🏺", "konular": []},
       {"ad": "Hak ve Sorumluluklarımız", "simge": "⚖️", "konular": []},
-      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "etiket": "Okuma Metinleri", "konular": []}
     ]},
     {"sinif": 3, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Tek ve Çift Sayılar", "simge": "🧦"}, {"ad": "Tek ve Çift Sayıların Toplamı", "simge": "➕"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -73,7 +75,8 @@
       {"ad": "İşlemlerden Cebirsel Düşünmeye", "simge": "🧮", "konular": [{"ad": "Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "💭"}, {"ad": "Toplama ve Çıkarma İşlemlerini Çözümleme", "simge": "➕"}, {"ad": "Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem", "simge": "🎯"}, {"ad": "Çarpma ve Bölme İşlemlerini Çözümleme", "simge": "✖️"}, {"ad": "Dört İşlemi Yönergelere Göre Yorumlama", "simge": "📋"}, {"ad": "Dört İşlem Gerektiren Problemleri Çözme", "simge": "🤔"}, {"ad": "Dört İşlem Gerektiren Problemleri Yapılandırma", "simge": "🛠️"}, {"ad": "Dört İşlemde Eşitlik", "simge": "🟰"}]},
       {"ad": "Nesnelerin Geometrisi (1)", "simge": "📐", "konular": [{"ad": "Geometrik Cisimlerin Özellikleri", "simge": "🧊"}, {"ad": "Geometrik Şekilleri Sınıflandırma", "simge": "🔺"}, {"ad": "Geometrik Şekiller ve Cisimler Çizme", "simge": "✏️"}, {"ad": "Geometrik Şekillerin Çevre Uzunluklarını Tahmin Etme", "simge": "📏"}, {"ad": "Sıvı Miktarını Tahmin Etme", "simge": "🥛"}]},
       {"ad": "Nesnelerin Geometrisi (2)", "simge": "🦋", "konular": [{"ad": "Simetri Doğrusu", "simge": "🦋"}, {"ad": "Simetrik Şekli Tamamlama", "simge": "🧩"}, {"ad": "Simetrik Şekil Oluşturma", "simge": "🎨"}]},
-      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+      {"ad": "Veriye Dayalı Araştırma", "simge": "📊", "konular": [{"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]},
+      {"ad": "4 İşlem Becerisi", "simge": "🧮", "ayri": true, "etiket": "İşlem Kâğıtları", "konular": []}
     ]},
     {"sinif": 3, "ders": "Hayat Bilgisi", "uniteler": [
       {"ad": "Ben ve Okulum", "simge": "🏫", "konular": [{"ad": "Güçlü ve Gelişime Açık Alanlar", "simge": "💪"}, {"ad": "Okuldaki Hak ve Sorumluluklar", "simge": "⚖️"}, {"ad": "Çocuk Hakları", "simge": "🧒"}]},
@@ -102,7 +105,7 @@
       {"ad": "Bilim ve Teknoloji", "simge": "💻", "konular": []},
       {"ad": "Geçmişten Geleceğe Mirasımız", "simge": "🏺", "konular": []},
       {"ad": "Demokratik Yaşam", "simge": "🗳️", "konular": []},
-      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "etiket": "Okuma Metinleri", "konular": []}
     ]},
     {"sinif": 4, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}]},
@@ -111,7 +114,8 @@
       {"ad": "Nesnelerin Geometrisi (1)", "simge": "📐", "konular": [{"ad": "Geometrik Cisimlerin Açınımları", "simge": "📦"}, {"ad": "Geometrik Şekiller", "simge": "🔺"}, {"ad": "Geometrik Şekillerin Çevre Uzunluğu", "simge": "📏"}, {"ad": "Geometrik Şekillerin Alanlarını Tahmin Etme", "simge": "🟦"}]},
       {"ad": "Nesnelerin Geometrisi (2)", "simge": "📐", "konular": [{"ad": "Açı", "simge": "📐"}, {"ad": "Açı Ölçümü", "simge": "🧭"}, {"ad": "Dar ve Geniş Açı", "simge": "📏"}]},
       {"ad": "Nesnelerin Geometrisi (3)", "simge": "🦋", "konular": [{"ad": "Doğruya Göre Simetriyi Yorumlama", "simge": "🦋"}, {"ad": "Doğruya Göre Simetriyi Yapılandırma", "simge": "🧩"}, {"ad": "Geometrik Şekil ve Yapı", "simge": "🏗️"}]},
-      {"ad": "Olayların Olasılığı ve Veriye Dayalı Araştırma", "simge": "🎲", "konular": [{"ad": "Olasılık", "simge": "🎲"}, {"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]}
+      {"ad": "Olayların Olasılığı ve Veriye Dayalı Araştırma", "simge": "🎲", "konular": [{"ad": "Olasılık", "simge": "🎲"}, {"ad": "Veriyle Çalışma ve Veriye Dayalı Karar Verme", "simge": "📊"}]},
+      {"ad": "4 İşlem Becerisi", "simge": "🧮", "ayri": true, "etiket": "İşlem Kâğıtları", "konular": []}
     ]},
     {"sinif": 4, "ders": "Fen Bilimleri", "uniteler": [
       {"ad": "Bilime Yolculuk", "simge": "🔬", "konular": [{"ad": "Bilimin Özellikleri", "simge": "🔬"}, {"ad": "Bilgi Kaynaklarının Güvenilirliği", "simge": "📚"}]},
