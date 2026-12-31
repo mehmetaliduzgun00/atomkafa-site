@@ -48,6 +48,10 @@ Site haritasındaki tarihler kendiliğinden yazılır, elle bir şey yapılmaz. 
 - Önceki yayının kaydı sitenin kendisindedir: `/tarihler.json`. `data/tarihler.json` yalnız başlangıç ve yedektir, güncellenmesi gerekmez.
 - `build.py` içindeki `sayfa_izi` değişirse `IZ_SURUMU` bir artırılır; yoksa bütün sayfalar o gün güncellenmiş görünür.
 
+### Okuduğunu Anlama bölümü
+
+Türkçede temalardan ayrı bir bölümdür (1-4. sınıf, etkinlik sayfasında en üstte). Okuma kâğıtları buraya girer: `data/pdfler.json` kaydına `"unite": 9` yazılır. Bölüm `data/uniteler.json` içinde `"ayri": true` ile işaretlidir ve hep listenin sonunda durur.
+
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
 
 - Cevap anahtarı: `/c/<kitapkodu>-<NN>/`

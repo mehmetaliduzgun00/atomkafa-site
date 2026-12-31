@@ -1514,7 +1514,7 @@
       "konu": "Çarpma ve Bölme İşlemleri"
     },
     {
-      "ad": "Okuma Metinleri ve Soruları",
+      "ad": "Okuduğunu Anlama Kâğıtları",
       "aranan": "Okuma Anlama Metinleri",
       "sinif": 2,
       "tur": "etkinlik",
@@ -1523,11 +1523,11 @@
       "dosya": "2-turkce-okuma-etkinlik-kagitlari.pdf",
       "cevap": "2-turkce-okuma-e",
       "tarih": "2026-12-31",
-      "unite": 4,
-      "konu": "Okuma Metinleri ve Soruları"
+      "unite": 9,
+      "konu": "Okuduğunu Anlama Kâğıtları"
     },
     {
-      "ad": "Okuma Metinleri ve Soruları",
+      "ad": "Okuduğunu Anlama Kâğıtları",
       "aranan": "Okuma Anlama Metinleri",
       "sinif": 3,
       "tur": "etkinlik",
@@ -1536,8 +1536,8 @@
       "dosya": "3-turkce-okuma-etkinlik-kagitlari.pdf",
       "cevap": "3-turkce-okuma-e",
       "tarih": "2026-12-31",
-      "unite": 4,
-      "konu": "Okuma Metinleri ve Soruları"
+      "unite": 9,
+      "konu": "Okuduğunu Anlama Kâğıtları"
     }
   ]
 }

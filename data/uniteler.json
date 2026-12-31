@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); Sayfada bölümler MEB'in o derste kullandığı adla yazılır (build.py BOLUM_ADI): Türkçe ve Matematik tema, Hayat Bilgisi ve Sosyal Bilgiler öğrenme alanı, Fen Bilimleri ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur.",
+  "_aciklama": "Sınıf sayfalarındaki ünite başlıkları ve konu kareleri. Kaynak: MEB, tymm.meb.gov.tr öğretim programları (25.12.2026); Sayfada bölümler MEB'in o derste kullandığı adla yazılır (build.py BOLUM_ADI): Türkçe ve Matematik tema, Hayat Bilgisi ve Sosyal Bilgiler öğrenme alanı, Fen Bilimleri ünite. Bir PDF'yi kareye bağlamak için data/pdfler.json kaydına unite (sıra numarası) ve konu (buradaki adın aynısı) yazılır. Türkçe programında ünitelerin konu listesi yok; konular boş bırakıldı, yazılan konu kendiliğinden kare olur. ayri: true olan bölüm MEB teması değildir (Türkçe, Okuduğunu Anlama): tema sayısına girmez, etkinlik sayfasında en üstte durur; her zaman listenin sonuna yazılır ki temaların sırası kaymasın.",
   "dersler": [
     {"sinif": 1, "ders": "Türkçe", "uniteler": [
       {"ad": "Güzel Davranışlarımız", "simge": "😊", "konular": []},
@@ -9,7 +9,8 @@
       {"ad": "Yeteneklerimizi Keşfediyoruz", "simge": "🎨", "konular": []},
       {"ad": "Minik Kâşifler", "simge": "🔍", "konular": []},
       {"ad": "Atalarımızın İzleri", "simge": "🏺", "konular": []},
-      {"ad": "Sorumluluklarımızın Farkındayız", "simge": "📋", "konular": []}
+      {"ad": "Sorumluluklarımızın Farkındayız", "simge": "📋", "konular": []},
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
     ]},
     {"sinif": 1, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Rakamlar ve Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sıra Sayıları", "simge": "🥇"}, {"ad": "Büyüklükleri Karşılaştırma", "simge": "⚖️"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -36,7 +37,8 @@
       {"ad": "Yeteneklerimizi Tanıyoruz", "simge": "🎨", "konular": []},
       {"ad": "Mucit Çocuk", "simge": "💡", "konular": []},
       {"ad": "Kültür Hazinemiz", "simge": "🏺", "konular": []},
-      {"ad": "Haklarımızı Biliyoruz", "simge": "⚖️", "konular": []}
+      {"ad": "Haklarımızı Biliyoruz", "simge": "⚖️", "konular": []},
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
     ]},
     {"sinif": 2, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -62,7 +64,8 @@
       {"ad": "Yeteneklerimizi Kullanıyoruz", "simge": "🎨", "konular": []},
       {"ad": "Bilim Yolculuğu", "simge": "🔬", "konular": []},
       {"ad": "Millî Kültürümüz", "simge": "🏺", "konular": []},
-      {"ad": "Hak ve Sorumluluklarımız", "simge": "⚖️", "konular": []}
+      {"ad": "Hak ve Sorumluluklarımız", "simge": "⚖️", "konular": []},
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
     ]},
     {"sinif": 3, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Tek ve Çift Sayılar", "simge": "🧦"}, {"ad": "Tek ve Çift Sayıların Toplamı", "simge": "➕"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}, {"ad": "Nesne Sayısını Tahmin Etme", "simge": "🫙"}]},
@@ -98,7 +101,8 @@
       {"ad": "Kendimizi Geliştiriyoruz", "simge": "🌱", "konular": []},
       {"ad": "Bilim ve Teknoloji", "simge": "💻", "konular": []},
       {"ad": "Geçmişten Geleceğe Mirasımız", "simge": "🏺", "konular": []},
-      {"ad": "Demokratik Yaşam", "simge": "🗳️", "konular": []}
+      {"ad": "Demokratik Yaşam", "simge": "🗳️", "konular": []},
+      {"ad": "Okuduğunu Anlama", "simge": "🔖", "ayri": true, "konular": []}
     ]},
     {"sinif": 4, "ders": "Matematik", "uniteler": [
       {"ad": "Sayılar ve Nicelikler (1)", "simge": "🔢", "konular": [{"ad": "Sayılar", "simge": "1️⃣"}, {"ad": "Sayıları Çözümleme", "simge": "🧱"}, {"ad": "Sayıları Sıralama", "simge": "📶"}, {"ad": "Ritmik Sayma", "simge": "👣"}, {"ad": "Sayı ve Şekil Örüntüleri", "simge": "🔷"}]},
