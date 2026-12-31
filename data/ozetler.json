@@ -2402,31 +2402,29 @@
         }
       ]
     },
-    "2-turkce-okuma": {
-      "kisa": "Üç okuma metni, soruları ve etkinlikleri: Kayıp Eldiven, Kirpinin Kış Uykusu, Dedeme Çorba. Her metin önlü arkalı bir yapraktır; olay sıralama, doğru-yanlış, boşluk doldurma ve haritada yol bulma gibi etkinliklerle okuduğunu anlamayı geliştirir.",
-      "bolumler": [
-        {
-          "baslik": "Bu PDF'te Neler Var?",
-          "liste": [
-            "Kayıp Eldiven: olayları sıralama, doğru-yanlış, metinde cevap arama",
-            "Kirpinin Kış Uykusu: kimlik kartı, boşluk doldurma, cevaba uygun soru yazma",
-            "Dedeme Çorba: haritada yol çizme, neden-sonuç eşleştirme"
-          ]
-        }
-      ]
+    "2-turkce-okuma-e1": {
+      "kisa": "İkra’nın kaybolan kırmızı eldiveninin hikâyesi. Metinde cevap arama, olayları sıralama, doğru-yanlış ve kardan adamı konuşturma etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
     },
-    "3-turkce-okuma": {
-      "kisa": "Üç okuma metni, soruları ve etkinlikleri: Kırık Saksı, Buzun Üstündeki Babalar, Oyuncak Takas Şenliği. Hikâye, bilgi metni, haber ve günlük okunur; ana fikir bulma, paragrafa başlık seçme ve iki metni karşılaştırma çalışılır.",
-      "bolumler": [
-        {
-          "baslik": "Bu PDF'te Neler Var?",
-          "liste": [
-            "Kırık Saksı: duygular, metinden kanıt bulma, ana fikir",
-            "Buzun Üstündeki Babalar: tahmin etme, paragrafa başlık bulma, özet tamamlama",
-            "Oyuncak Takas Şenliği: haber ile günlüğü karşılaştırma, bilgi ve duygu cümleleri"
-          ]
-        }
-      ]
+    "2-turkce-okuma-e2": {
+      "kisa": "Kirpinin kışa nasıl hazırlandığını anlatan bilgi metni. Kimlik kartı, boşluk doldurma, metinde yazıyor mu ve cevaba uygun soru yazma etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
+    },
+    "2-turkce-okuma-e3": {
+      "kisa": "İki kardeşin hasta dedelerine çorba götürmesinin hikâyesi. Metne göre haritada yol çizme, soruları cevaplama ve neden-sonuç eşleştirme etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
+    },
+    "3-turkce-okuma-e1": {
+      "kisa": "Sınıftaki saksıyı kıran Nehir’in hikâyesi. Duyguları bulma, metinden kanıt gösterme, sözün anlamı ve ana fikir etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
+    },
+    "3-turkce-okuma-e2": {
+      "kisa": "İmparator penguenlerin yavrularını nasıl büyüttüğünü anlatan bilgi metni. Önce tahmin etme, paragrafa başlık bulma, özet tamamlama ve çizimi yorumlama etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
+    },
+    "3-turkce-okuma-e3": {
+      "kisa": "Aynı günü anlatan iki metin: okul gazetesinin haberi ve Defne’nin günlüğü. İki metni karşılaştırma, haber sorularını cevaplama, bilgi ve duygu cümlelerini ayırma etkinlikleriyle okuduğunu anlama çalışması; önlü arkalı bir yaprak.",
+      "bolumler": []
     }
   }
 }

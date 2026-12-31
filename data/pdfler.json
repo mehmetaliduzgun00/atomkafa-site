@@ -1514,30 +1514,76 @@
       "konu": "Çarpma ve Bölme İşlemleri"
     },
     {
-      "ad": "Okuduğunu Anlama Kâğıtları",
-      "aranan": "Okuma Anlama Metinleri",
+      "ad": "Kayıp Eldiven",
       "sinif": 2,
-      "tur": "etkinlik",
+      "tur": "okuma-metni",
       "ders": "Türkçe",
-      "ozet": "2-turkce-okuma",
-      "dosya": "2-turkce-okuma-etkinlik-kagitlari.pdf",
-      "cevap": "2-turkce-okuma-e",
+      "ozet": "2-turkce-okuma-e1",
+      "dosya": "kayip-eldiven.pdf",
+      "cevap": "2-turkce-okuma-e1",
       "tarih": "2026-12-31",
       "unite": 9,
-      "konu": "Okuduğunu Anlama Kâğıtları"
+      "konu": "Kayıp Eldiven"
     },
     {
-      "ad": "Okuduğunu Anlama Kâğıtları",
-      "aranan": "Okuma Anlama Metinleri",
-      "sinif": 3,
-      "tur": "etkinlik",
+      "ad": "Kirpinin Kış Uykusu",
+      "sinif": 2,
+      "tur": "okuma-metni",
       "ders": "Türkçe",
-      "ozet": "3-turkce-okuma",
-      "dosya": "3-turkce-okuma-etkinlik-kagitlari.pdf",
-      "cevap": "3-turkce-okuma-e",
+      "ozet": "2-turkce-okuma-e2",
+      "dosya": "kirpinin-kis-uykusu.pdf",
+      "cevap": "2-turkce-okuma-e2",
       "tarih": "2026-12-31",
       "unite": 9,
-      "konu": "Okuduğunu Anlama Kâğıtları"
+      "konu": "Kirpinin Kış Uykusu"
+    },
+    {
+      "ad": "Dedeme Çorba",
+      "sinif": 2,
+      "tur": "okuma-metni",
+      "ders": "Türkçe",
+      "ozet": "2-turkce-okuma-e3",
+      "dosya": "dedeme-corba.pdf",
+      "cevap": "2-turkce-okuma-e3",
+      "tarih": "2026-12-31",
+      "unite": 9,
+      "konu": "Dedeme Çorba"
+    },
+    {
+      "ad": "Kırık Saksı",
+      "sinif": 3,
+      "tur": "okuma-metni",
+      "ders": "Türkçe",
+      "ozet": "3-turkce-okuma-e1",
+      "dosya": "kirik-saksi.pdf",
+      "cevap": "3-turkce-okuma-e1",
+      "tarih": "2026-12-31",
+      "unite": 9,
+      "konu": "Kırık Saksı"
+    },
+    {
+      "ad": "Buzun Üstündeki Babalar",
+      "sinif": 3,
+      "tur": "okuma-metni",
+      "ders": "Türkçe",
+      "ozet": "3-turkce-okuma-e2",
+      "dosya": "buzun-ustundeki-babalar.pdf",
+      "cevap": "3-turkce-okuma-e2",
+      "tarih": "2026-12-31",
+      "unite": 9,
+      "konu": "Buzun Üstündeki Babalar"
+    },
+    {
+      "ad": "Oyuncak Takas Şenliği",
+      "sinif": 3,
+      "tur": "okuma-metni",
+      "ders": "Türkçe",
+      "ozet": "3-turkce-okuma-e3",
+      "dosya": "oyuncak-takas-senligi.pdf",
+      "cevap": "3-turkce-okuma-e3",
+      "tarih": "2026-12-31",
+      "unite": 9,
+      "konu": "Oyuncak Takas Şenliği"
     }
   ]
 }

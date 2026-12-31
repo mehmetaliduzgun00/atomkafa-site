@@ -50,7 +50,7 @@ Site haritasındaki tarihler kendiliğinden yazılır, elle bir şey yapılmaz. 
 
 ### Okuduğunu Anlama bölümü
 
-Türkçede temalardan ayrı bir bölümdür (1-4. sınıf, etkinlik sayfasında en üstte). Okuma kâğıtları buraya girer: `data/pdfler.json` kaydına `"unite": 9` yazılır. Bölüm `data/uniteler.json` içinde `"ayri": true` ile işaretlidir ve hep listenin sonunda durur.
+"Okuduğunu Anlama Metinleri" yalnız Türkçede görünen bir içerik türüdür (1-4. sınıf). Aynı metinler Türkçe Etkinlik Kağıtları sayfasının en üstündeki ayrı bölümde de listelenir; sayfaları tektir. `data/pdfler.json` kaydına `"tur": "okuma-metni"`, `"unite": 9` yazılır, `aranan` gerekmez. Her metin ayrı PDF ve ayrı kayıttır; `ad` ile `konu` metnin adıdır (Kayıp Eldiven), `cevap` o yaprağın kodudur (`2-turkce-okuma-e1`), yaprağın adı `data/kagitlar.json` içinde `adlar`a da eklenir. Yeni metin sıradaki yaprak numarasını alır (e4, e5 ...). Bölüm `data/uniteler.json` içinde `"ayri": true` ile işaretlidir ve hep listenin sonunda durur.
 
 Kitap basıldıktan sonra kitap kodu ve test numarası **değiştirilmez**; QR kodlar bu linklere gider:
 

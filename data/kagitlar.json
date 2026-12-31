@@ -174,14 +174,16 @@
       "konu": "Okuduğunu Anlama Kâğıtları",
       "sinif": 2,
       "ders": "Türkçe",
-      "yapraklar": { "e": 3 }
+      "yapraklar": { "e": 3 },
+      "adlar": { "e": ["Kayıp Eldiven", "Kirpinin Kış Uykusu", "Dedeme Çorba"] }
     },
     {
       "kod": "3-turkce-okuma",
       "konu": "Okuduğunu Anlama Kâğıtları",
       "sinif": 3,
       "ders": "Türkçe",
-      "yapraklar": { "e": 3 }
+      "yapraklar": { "e": 3 },
+      "adlar": { "e": ["Kırık Saksı", "Buzun Üstündeki Babalar", "Oyuncak Takas Şenliği"] }
     }
   ]
 }
