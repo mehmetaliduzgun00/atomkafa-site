@@ -1088,10 +1088,6 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .as-qr-ic{display:flex;gap:18px;align-items:center;margin-bottom:auto}
 .as-qr-ic svg{flex:none;width:124px;background:#fff;border-radius:18px;padding:12px}
 .as-qr-ic p{font-size:17px;line-height:1.5}
-.as-kod label{display:block;font-size:15px;margin:18px 0 6px}
-.as-kod div{display:flex;gap:8px}
-.as-kod input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 18px;font:400 17px Andika,sans-serif}
-.as-kod button{border:0;border-radius:999px;padding:12px 24px;background:#F28C28;color:#14213D;font:700 17px Andika,sans-serif}
 .as-sag{grid-column:span 5;display:flex;flex-direction:column;gap:18px}.as-sag .as-qr{flex:1}
 .as-son{display:flex;flex-direction:column}.as-son .as-liste{flex:1}
 .as-fikir{background:#FFE3C4;border:3px solid #F7B871}
@@ -1118,7 +1114,6 @@ h1, h2, h3, h4, .logo, .btn { font-family: "Andika", system-ui, sans-serif; }
 .as-ara:hover{border-color:#F28C28}
 .as-ek>span{flex:1}.as-ek-s{display:flex;gap:8px;margin-top:10px}
 .as-ek-s a{width:44px;height:44px;display:grid;place-items:center;background:#fff;border-radius:50%;font-weight:700;font-size:17px}.as-ek-s a:hover{background:#FFE3C4}
-.as-kod-yok{font-size:15px;margin-top:10px!important;color:#FFD9AE}
 @media(max-width:1000px){.as-siniflar{grid-template-columns:1fr 1fr}.as-7,.as-5,.as-ek,.as-sag{grid-column:span 12}.as-kiz{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
 .as-giris{padding:22px 0 24px}.as-giris p:not(.as-uyum){font-size:17px}.as-giris .as-uyum{font-size:15px;border-radius:18px}

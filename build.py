@@ -222,7 +222,7 @@ def sayfa(yol, baslik, govde, aktif="", aciklama="", noindex=False):
 <button class="ara-ac ara-simge" type="button" aria-label="Sitede ara"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14.8 14.8 L19.8 19.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 </div><svg class="tepe-dalga" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1200 60 960 4 720 30S240 56 0 26Z"/></svg></header>
 <div class="arama-katman" id="arama" hidden><div class="arama-kutu" role="dialog" aria-label="Sitede ara">
-<div class="arama-ust"><input id="arama-girdi" type="search" placeholder="Ne arıyorsunuz? ör. 3. sınıf yaprak test, m3-01" autocomplete="off">
+<div class="arama-ust"><input id="arama-girdi" type="search" placeholder="Ne arıyorsunuz? ör. 3. sınıf yaprak test" autocomplete="off">
 <button class="arama-kapat" type="button" aria-label="Kapat">✕</button></div>
 <ul class="arama-sonuc" id="arama-sonuc"></ul></div></div>
 <script>
@@ -518,10 +518,7 @@ def ana_sayfa():
 <section class="as-bant"><div class="kapsayici as-moz">
 <div class="as-k as-7 as-son"><p class="as-ust">YENİ İÇERİKLER</p><h2>Son Eklenenler</h2><div class="as-liste">{son_eklenenler()}</div></div>
 <div class="as-sag">{fikir_kutusu()}<div class="as-k as-qr"><div><p class="as-ust">CEVAP ANAHTARI</p><h2>Okut, karşılaştır, öğren.</h2>
-<div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div>
-<form class="as-kod" action="#" autocomplete="off"><label for="test-kodu">QR'ın altındaki kodu da yazabilirsin</label>
-<div><input id="test-kodu" name="kod" placeholder="ör. m3-01" required><button type="submit">Aç</button></div>
-<p class="as-kod-yok" role="status" hidden>Bu kodu bulamadık. QR'ın altındaki kodu bir daha kontrol eder misin?</p></form></div></div>
+<div class="as-qr-ic">{QR_SIMGE}<p>Sayfadaki QR kodu telefonla okut, cevaplar yeşille işaretli açılsın.</p></div></div></div></div>
 <div class="as-k as-7 as-ogr"><p class="as-ust" style="color:#2459B8">ÖĞRETMENLER İÇİN</p><h2>Planlar ve Panolar</h2>
 <div class="as-liste as-iki">{satirlar("ogretmenler", OGRETMEN_SAYFALARI)}</div></div>
 <div class="as-k as-5 as-ogc"><p class="as-ust">ÖĞRENCİLER İÇİN</p><h2>Boya, Oyna, Öğren</h2>
@@ -539,18 +536,6 @@ def ana_sayfa():
   document.querySelectorAll(".as-satir em[data-tarih]").forEach(function (r) {{
     var gun = (Date.now() - Date.parse(r.dataset.tarih)) / 864e5;
     if (gun < 14) r.hidden = false;
-  }});
-  var form = document.querySelector(".as-kod"), yok = form.querySelector(".as-kod-yok");
-  form.addEventListener("submit", function (ev) {{
-    ev.preventDefault();
-    var kod = document.getElementById("test-kodu").value.trim().toLocaleLowerCase("tr")
-      .replace(/ı/g, "i").replace(/\\s+/g, "").replace(/[^a-z0-9-]/g, "");
-    yok.hidden = true;
-    if (!kod) {{ yok.hidden = false; return; }}
-    var adres = "c/" + kod + "/index.html";
-    fetch(adres, {{ method: "HEAD" }}).then(function (y) {{
-      if (y.status === 404) yok.hidden = false; else location.href = adres;
-    }}, function () {{ location.href = adres; }});
   }});
 }})();
 </script>
